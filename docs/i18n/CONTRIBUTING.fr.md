@@ -25,7 +25,7 @@ Par exemple, si quelqu'un remarque que « le regard ne colle pas » et que vous 
 
 ## 1. Où placer votre modification ?
 
-Le dépôt repose sur **6 skills plats** compatibles avec `npx skills` (`skills/<name>/SKILL.md`) :
+Le dépôt repose sur **7 skills plats** compatibles avec `npx skills` (`skills/<name>/SKILL.md`) :
 
 | Ce que vous souhaitez ajouter ou améliorer | Emplacement |
 | :--- | :--- |
@@ -35,6 +35,7 @@ Le dépôt repose sur **6 skills plats** compatibles avec `npx skills` (`skills/
 | Torse bipède et articulations, pattes/griffes, queue, vêtements multicouches | [`skills/ovm-body-wardrobe/`](../../skills/ovm-body-wardrobe/SKILL.md) (`SKILL.md` & `references/`) |
 | Topologie des plis articulaires, transitions 3-vers-1, rig, poids, corrective shape keys & `pose_audit.py` | [`skills/ovm-rig-deform/`](../../skills/ovm-rig-deform/SKILL.md) (`SKILL.md`, `references/` & `scripts/`) |
 | Revue visuelle, report d'annotations 2D sur la cage et scripts `check_mesh.py` | [`skills/ovm-review/`](../../skills/ovm-review/SKILL.md) (`SKILL.md`, `references/` & `scripts/`) |
+| Mode tuteur modélisation manuelle & character design, bacs à sable et modèles d'étude | [`skills/ovm-teach/`](../../skills/ovm-teach/SKILL.md) (`SKILL.md` & `references/`) |
 | Études de cas et visuels partageables (WebP `q90` recommandé) | `examples/` ([CC BY-NC-SA 4.0](../../examples/LICENSE)) & [docs/lessons.md](../../docs/lessons.md) |
 | Tutoriels, articles ou références externes | [docs/sources.md](../../docs/sources.md) |
 | Textes README / Contributing et traductions i18n | [README.md](../../README.md), [CONTRIBUTING.md](../../CONTRIBUTING.md) & `docs/i18n/` |

@@ -10,7 +10,7 @@
 
 [![Code & Skills: MIT](https://img.shields.io/badge/Code%20%26%20Skills-MIT-2563eb?style=flat-square)](LICENSE)
 [![Examples: CC BY-NC-SA 4.0](https://img.shields.io/badge/Examples-CC%20BY--NC--SA%204.0-64748b?style=flat-square)](examples/LICENSE)
-[![npx skills](https://img.shields.io/badge/npx%20skills-6%20skills-10b981?style=flat-square)](#快速开始)
+[![npx skills](https://img.shields.io/badge/npx%20skills-7%20skills-10b981?style=flat-square)](#快速开始)
 [![CI](https://img.shields.io/github/actions/workflow/status/Somiona/OpenVibeModel/check.yml?style=flat-square&label=CI)](https://github.com/Somiona/OpenVibeModel/actions/workflows/check.yml)
 
 <br />
@@ -19,7 +19,7 @@
 
 <br />
 
-[快速开始](#快速开始) &nbsp;·&nbsp; [工作流与技能](#6-个工作流技能) &nbsp;·&nbsp; [常用插件](BLENDER_ADDONS.md) &nbsp;·&nbsp; [白虎案例](examples/snow/README.md) &nbsp;·&nbsp; [踩坑复盘](docs/lessons.md) &nbsp;·&nbsp; [参与贡献](CONTRIBUTING.md)
+[快速开始](#快速开始) &nbsp;·&nbsp; [工作流与技能](#7-个工作流技能) &nbsp;·&nbsp; [常用插件](BLENDER_ADDONS.md) &nbsp;·&nbsp; [白虎案例](examples/snow/README.md) &nbsp;·&nbsp; [踩坑复盘](docs/lessons.md) &nbsp;·&nbsp; [参与贡献](CONTRIBUTING.md)
 
 </div>
 
@@ -78,7 +78,7 @@
 >
 > 接到用户的 Blender 角色建模、局部修形或网格体检请求后，请严格按以下 4 步执行：
 >
-> 1. **装技能或直读入口**：运行 `npx skills add Somiona/OpenVibeModel` 安装全部 6 个平级工作流技能；若已在本仓库目录内，先读 [`AGENTS.md`](AGENTS.md) 与 [`skills/ovm-native/SKILL.md`](skills/ovm-native/SKILL.md)。
+> 1. **装技能或直读入口**：运行 `npx skills add Somiona/OpenVibeModel` 安装全部 7 个平级工作流技能；若已在本仓库目录内，先读 [`AGENTS.md`](AGENTS.md) 与 [`skills/ovm-native/SKILL.md`](skills/ovm-native/SKILL.md)（若用户想自己学手动建模或角色设计，切入 [`ovm-teach`](skills/ovm-teach/SKILL.md)）。
 > 2. **开工前验环境并引导配置双 MCP**：运行 `blender --version` 确认本地 Blender 可执行，并确认参考图与任务范围（新建全身 / 只做头部 / 局部修形 / 仅做质检）。若未配置 Blender MCP，按 [`blender-mcp.md`](skills/ovm-native/references/blender-mcp.md) 征得同意后协助用户安装：**官方 MCP** 端口开到 **`9876`**、配置名为 **`blender-official`**；**社区 MCP**（`mcp-for-blender`）端口调到 **`9877`**、配置名为 **`blender-community`**。
 > 3. **打开目标项目实时编辑，严守原生四边面底线**：建模过程中用 Blender 界面打开目标 `.blend` 工程，**优先通过 MCP 结合 `bpy` / `bmesh` 或脚本**实时编辑模型（建网、布线、调形、修改器、形态键、姿态与截屏，无 MCP 时也可退回纯离线 CLI）；若具备 **Computer Use** 能力，可按需配合操作 Blender GUI（如启用插件、调端口或视口交互）。**禁止**导入现成第三方模型、调用社区 MCP 内的一键 3D 生成或外部素材库下载、体素重构（Remesh）或拿饰品遮盖裂缝。
 > 4. **每轮必做双验收**：渲染同机位正/斜/侧视图与原画对照，并在 `.blend` 副本上跑 [`ovm-review`](skills/ovm-review/SKILL.md) 里的 `check_mesh.py`（涉及绑定/权重/动态形变时配合 [`ovm-rig-deform`](skills/ovm-rig-deform/SKILL.md) 里的 `pose_audit.py`），分开汇报拓扑统计、视觉相似度与未测试姿势。
@@ -93,7 +93,7 @@
 npx skills add Somiona/OpenVibeModel
 ```
 
-这会安装 **6 个按工作流拆分的平级技能**。每个技能自带清晰的 YAML `description` 触发条件——日常聊天直接提建模、修耳根、调关节绑骨权重或检查 `.blend` 拓扑时，Agent 会按需自动加载，不会把整套文档硬塞进上下文。
+这会安装 **7 个按工作流拆分的平级技能**。每个技能自带清晰的 YAML `description` 触发条件——日常聊天直接提建模、修耳根、调关节绑骨权重、检查 `.blend` 拓扑，或者想让 Agent 教你自己手动建模与角色设计时，Agent 会按需自动加载，不会把整套文档硬塞进上下文。
 
 <details>
 <summary><b>推荐联动：配置 Blender 双 MCP（官方 <code>9876</code> + 社区 <code>9877</code>，打开目标项目实时编辑模型）</b></summary>
@@ -136,7 +136,7 @@ npx skills add Somiona/OpenVibeModel --skill ovm-review
 # 不用 npx：直接克隆仓库，把路径告诉 Agent
 git clone https://github.com/Somiona/OpenVibeModel.git
 
-# 或导出干净的 6 个技能目录（纯 Python 3.9+ 标准库，无任何外部依赖）
+# 或导出干净的 7 个技能目录（纯 Python 3.9+ 标准库，无任何外部依赖）
 python3 tools/export.py dist/
 ```
 
@@ -162,6 +162,12 @@ python3 tools/export.py dist/
 用 ovm-review 检查 model.blend 的网格质量，列出开边、非流形、翻面和细分求值差异，并告诉我要优先修哪里。
 ```
 
+**想自己学手动建模或角色设计（导师带练模式）**
+
+```text
+我想自己学手动拉眼眶环线和耳根接缝，别直接帮我改主工程——用 ovm-teach 从当前 character.blend 复制一个安全练习副本（或帮我建个从零练习场），出个 15 分钟的小练习，我手改完再帮我批改。
+```
+
 ---
 
 ## 为什么不用 AI 一键生成 3D？
@@ -177,9 +183,9 @@ Tripo、Meshy 这类一键 3D 生成工具适合快速看概念草模，但输�
 
 ---
 
-## 6 个工作流技能
+## 7 个工作流技能
 
-6 个平级技能首尾衔接，组成一条从建网到绑骨形变验收的闭环：
+6 个生产与验收技能组成闭环，另配 1 个跨会话交互导师技能 [`ovm-teach`](skills/ovm-teach/SKILL.md) 支持随时转入手工带练：
 
 ```mermaid
 flowchart LR
@@ -190,6 +196,7 @@ flowchart LR
     C --> E["ovm-review · 视觉对照与质检"]
     D --> E
     F --> E
+    T["ovm-teach · 手动建模与设计导师"] -. 安全副本 / 练习场批改 .-> E
 ```
 
 | 技能 | 自动触发场景 | 核心内容 |
@@ -200,6 +207,7 @@ flowchart LR
 | [**`ovm-body-wardrobe`**](skills/ovm-body-wardrobe/SKILL.md) | 建双足躯干四肢、关节夹面、手爪尾巴、服装穿插 | 关节桥接与增线算例、手足肉垫与尾巴、分层衣物与接触区处理 |
 | [**`ovm-rig-deform`**](skills/ovm-rig-deform/SKILL.md) | 关节折叠布线、局部增减线与极点、绑骨权重、姿势修正与动态形变 | 3-to-1 全四边面收线（含 4 张 SVG 示意）、跨物种运动链（双足/四足/多肢/有翼）、权重与 Corrective Shape Keys、多帧动态诊断脚本 [`pose_audit.py`](skills/ovm-rig-deform/scripts/pose_audit.py) |
 | [**`ovm-review`**](skills/ovm-review/SKILL.md) | 对照原画与红线批注修形、对 `.blend` 做网格体检 | 同机位视觉复查、批注回映射底笼、[`check_mesh.py`](skills/ovm-review/scripts/check_mesh.py) 与 [`test_mesh.py`](skills/ovm-review/scripts/test_mesh.py) |
+| [**`ovm-teach`**](skills/ovm-teach/SKILL.md) | 用户明确想学手动建模、拓扑/绑骨或角色与模型设计原理 | 独立学习工作区（`MISSION.md` / 学习记录 / 术语表）、主工程安全练习副本与微型 `.blend` 练习场、Markdown 课单、角色设计课程地图与 MCP/脚本作业批改 |
 
 > [!NOTE]
 > **当前覆盖范围**：一线实测经验主要来自双足猫科兽人（Snow 案例由 **Astra 6.3** 在 Blender 5.4.0 Alpha 下迭代打磨）；动漫人脸、长吻兽面与 Q 版为通用方法推演出的试作指南，欢迎用更多角色来验证和补充。脚本只依赖标准 `bpy`/`bmesh` API，仓库本身不包含模型推理服务。

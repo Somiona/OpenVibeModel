@@ -25,7 +25,7 @@
 
 ## 1. Куда вносить изменения?
 
-Репозиторий состоит из **6 плоских навыков**, совместимых с `npx skills` (`skills/<name>/SKILL.md`):
+Репозиторий состоит из **7 плоских навыков**, совместимых с `npx skills` (`skills/<name>/SKILL.md`):
 
 | Что вы хотите добавить или улучшить | Куда положить |
 | :--- | :--- |
@@ -35,6 +35,7 @@
 | Двуногое тело и суставы, лапы/когти, хвост, слои одежды и контакты | [`skills/ovm-body-wardrobe/`](../../skills/ovm-body-wardrobe/SKILL.md) (`SKILL.md` и `references/`) |
 | Топология сгибов суставов, переходы 3-к-1, риг, веса, corrective shape keys и `pose_audit.py` | [`skills/ovm-rig-deform/`](../../skills/ovm-rig-deform/SKILL.md) (`SKILL.md`, `references/` и `scripts/`) |
 | Визуальное ревью, перенос 2D-пометок на cage и скрипты `check_mesh.py` | [`skills/ovm-review/`](../../skills/ovm-review/SKILL.md) (`SKILL.md`, `references/` и `scripts/`) |
+| Режим наставника по ручному моделированию и дизайну персонажей, песочницы и шаблоны | [`skills/ovm-teach/`](../../skills/ovm-teach/SKILL.md) (`SKILL.md` и `references/`) |
 | Примеры и сравнения с правом публикации (рекомендуется WebP `q90`) | `examples/` ([CC BY-NC-SA 4.0](../../examples/LICENSE)) и [docs/lessons.md](../../docs/lessons.md) |
 | Внешние статьи, курсы и источники | [docs/sources.md](../../docs/sources.md) |
 | Текст README / Contributing и переводы i18n | [README.md](../../README.md), [CONTRIBUTING.md](../../CONTRIBUTING.md) и `docs/i18n/` |

@@ -25,7 +25,7 @@
 
 ## 1. 改哪里？目录速查
 
-本仓库采用兼容 `npx skills` 的 **6 个平级工作流技能**架构（`skills/<name>/SKILL.md`），按你想补充的内容直接对应修改：
+本仓库采用兼容 `npx skills` 的 **7 个平级工作流技能**架构（`skills/<name>/SKILL.md`），按你想补充的内容直接对应修改：
 
 | 你想贡献的内容 | 对应位置 |
 | :--- | :--- |
@@ -35,6 +35,7 @@
 | 躯干关节、手足尾巴、分层服装与接触防穿插 | [`skills/ovm-body-wardrobe/`](skills/ovm-body-wardrobe/SKILL.md)（`SKILL.md` 与 `references/`） |
 | 关节折叠布线、局部增减线、绑骨权重、姿势修正与 `pose_audit.py` | [`skills/ovm-rig-deform/`](skills/ovm-rig-deform/SKILL.md)（`SKILL.md`、`references/` 与 `scripts/`） |
 | 视觉对照、红线批注回溯与 `check_mesh.py` 质检脚本 | [`skills/ovm-review/`](skills/ovm-review/SKILL.md)（`SKILL.md`、`references/` 与 `scripts/`） |
+| 手动建模与角色设计导师模式、练习场方案与学习模板 | [`skills/ovm-teach/`](skills/ovm-teach/SKILL.md)（`SKILL.md` 与 `references/`） |
 | 有权公开的角色案例对照图（推荐 WebP `q90`） | `examples/`（[CC BY-NC-SA 4.0](examples/LICENSE)）与 [docs/lessons.md](docs/lessons.md) |
 | 外部参考教程或论文出处 | [docs/sources.md](docs/sources.md) |
 | README / 贡献指南文案与多语言翻译 | [README.md](README.md)、[CONTRIBUTING.md](CONTRIBUTING.md) 与 `docs/i18n/` |

@@ -20,10 +20,12 @@ description: 根据角色参考图在 Blender 中用原生点、边、面从零�
 | 身体、手足尾与服装 | [ovm-body-wardrobe](../ovm-body-wardrobe/SKILL.md) | 双足躯干与关节、手掌兽爪、尾巴、分层衣物与接触防穿插 |
 | 关节布线、绑骨权重与动态形变 | [ovm-rig-deform](../ovm-rig-deform/SKILL.md) | 深层关节折叠布线、局部增减线与极点、骨轴与蒙皮权重、姿势修正（含四足/多肢/有翼）与 `pose_audit.py` 动态体检 |
 | 视觉对照与网格验收 | [ovm-review](../ovm-review/SKILL.md) | 同机位对照、红线批注回控制笼、`check_mesh.py` 自动质检 |
+| 手动建模与角色设计导师 | [ovm-teach](../ovm-teach/SKILL.md) | 用户明确想自己学手动建模、拓扑/绑骨或角色设计原理时，用主工程安全副本或微型练习场跨会话带练 |
 
 ## 先确认该做什么
 
 - **准备 Blender 与 MCP（推荐实时联动）**　优先检查 `blender --version` 以及是否已连通 `blender-official`（端口 `9876`）和 `blender-community`（端口 `9877`）。尚未配置且用户希望实时查看/协作时，按 [Blender 双 MCP 指南](references/blender-mcp.md) 征得同意后协助安装配置。开工时用 Blender 打开目标 `.blend` 项目，**优先通过 MCP 结合 `bpy`/`bmesh` 或脚本实时编辑模型**（建网、布线、调形、修改器、形态键、姿态与出图）；若 Agent 具备 **Computer Use** 能力，也可配合操作 Blender GUI 处理插件启用、端口设置、视口切换等界面交互；未启用 MCP 时也可全程用后台 CLI 离线完成。
+- **教学与带练**　若用户明确表示想自己动手学手动建模、理解布线/绑骨原理或学习角色与模型设计，而不是让 Agent 直接代建/代修，转入 [ovm-teach](../ovm-teach/SKILL.md)，在独立学习目录中通过主工程安全副本或微型练习场引导练习（绝不直接破坏主生产文件）。
 - **新建**　看用户给的图。按 [读图与测量](references/reference.md) 确定主视图、姿态、保留特征和看不见的部分。多张图按用途分工。手绘中有冲突的点保留各自的证据。
 - **修形**　先查当前工作副本、视角和已认可版本。对照 [视觉复查与批注](../ovm-review/references/visual-review.md) 圈定改动区与保护区。保留手改和原文件。只要求分析时停在观察与建议。
 - 只有单张图时，把深度、背面和被遮挡的结构写成可回退的假设。先试最小改动，在转面中检查。可逆的取舍自行推进。看不到参考图时明确缺了哪一张。没有 Blender 时可以交付构建脚本并写清未经运行。

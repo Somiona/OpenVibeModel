@@ -25,7 +25,7 @@
 
 ## 1. どこを編集すればいい？
 
-本リポジトリは `npx skills` に対応した **6 つのフラットなワークフロースキル**（`skills/<name>/SKILL.md`）で構成されています：
+本リポジトリは `npx skills` に対応した **7 つのフラットなワークフロースキル**（`skills/<name>/SKILL.md`）で構成されています：
 
 | 追加・改善したい内容 | 編集先 |
 | :--- | :--- |
@@ -35,6 +35,7 @@
 | 二足体幹と関節、手足と尻尾、レイヤー衣装と干渉対策 | [`skills/ovm-body-wardrobe/`](../../skills/ovm-body-wardrobe/SKILL.md)（`SKILL.md`・`references/`） |
 | 関節折りたたみ布線、3-to-1 増減線、リグ・ウェイト、ポーズ補正と `pose_audit.py` | [`skills/ovm-rig-deform/`](../../skills/ovm-rig-deform/SKILL.md)（`SKILL.md`・`references/`・`scripts/`） |
 | 視覚チェック・赤入れ逆算と `check_mesh.py` 検査スクリプト | [`skills/ovm-review/`](../../skills/ovm-review/SKILL.md)（`SKILL.md`・`references/`・`scripts/`） |
+| 手動モデリング＆キャラ設計メンター、練習場レシピと学習テンプレート | [`skills/ovm-teach/`](../../skills/ovm-teach/SKILL.md)（`SKILL.md`・`references/`） |
 | 公開権限のある作例比較画像（WebP `q90` 推奨） | `examples/`（[CC BY-NC-SA 4.0](../../examples/LICENSE)）と [docs/lessons.md](../../docs/lessons.md) |
 | 参考にした外部記事・講座・資料の出典 | [docs/sources.md](../../docs/sources.md) |
 | README・コントリビュートガイド本文および翻訳 | [README.md](../../README.md)・[CONTRIBUTING.md](../../CONTRIBUTING.md)・`docs/i18n/` |

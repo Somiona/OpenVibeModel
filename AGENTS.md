@@ -8,6 +8,7 @@
 - 躯干关节、手足尾巴与分层服装：[skills/ovm-body-wardrobe/SKILL.md](skills/ovm-body-wardrobe/SKILL.md)
 - 关节布线、绑骨权重与动态形变（含 `pose_audit.py`）：[skills/ovm-rig-deform/SKILL.md](skills/ovm-rig-deform/SKILL.md)
 - 视觉对照批注与 `check_mesh.py` 验收：[skills/ovm-review/SKILL.md](skills/ovm-review/SKILL.md)
+- 手动建模与角色设计带练（导师模式）：[skills/ovm-teach/SKILL.md](skills/ovm-teach/SKILL.md)
 
 ## 执行约定
 
@@ -18,6 +19,7 @@
 2. **模型编辑方式（优先 MCP/脚本，可选配合 Computer Use）**：已启用 MCP 时，优先用 Blender GUI 打开目标 `.blend` 工程，通过 MCP 结合 `bpy`、`bmesh`、修改器、形态键与 `cage.py` 实时编辑模型、调整拓扑与视口出图（不只是铺线，覆盖全流程模型编辑）；如果当前 Agent 具备 **Computer Use** 能力，也可按需配合操作 Blender 界面（如启用插件、调整视口显示、处理界面交互）；若未安装或用户拒绝安装 MCP，则全程使用本地 Blender 自带的 `bpy` / `bmesh` 脚本（无需下载任何外部组件）完成。
 3. **坚持原生四边面底线**：不导入第三方成品网格，不调用社区 MCP 里的一键 AI 生成 3D 或外部资产库下载来替代手建模型，不用体素重构或遮挡掩盖裂缝，保留 `examples/` 仅作范例对照。
 4. **双验收交付**：每次关键修改后保存 `.blend` 副本，用同机位视图（或 MCP 视口截屏/渲染）对照原画，并运行 `skills/ovm-review/scripts/check_mesh.py`（涉及绑定/权重/动态形变时配合 `skills/ovm-rig-deform/scripts/pose_audit.py`）汇报实测结果与未覆盖限制。
+5. **教学带练安全边界**：当用户明确提出想学习手动 Blender 建模或角色/模型设计知识时，切入 [ovm-teach](skills/ovm-teach/SKILL.md) 在独立学习目录中操作，优先复制主工程安全副本或生成微型练习 `.blend` 供用户亲手练习并客观批改，绝不直接覆写主工程。
 
 ## 维护本仓库
 

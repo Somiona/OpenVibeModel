@@ -10,7 +10,7 @@
 
 [![Code & Skills: MIT](https://img.shields.io/badge/Code%20%26%20Skills-MIT-2563eb?style=flat-square)](../../LICENSE)
 [![Examples: CC BY-NC-SA 4.0](https://img.shields.io/badge/Examples-CC%20BY--NC--SA%204.0-64748b?style=flat-square)](../../examples/LICENSE)
-[![npx skills](https://img.shields.io/badge/npx%20skills-6%20skills-10b981?style=flat-square)](#démarrage-rapide)
+[![npx skills](https://img.shields.io/badge/npx%20skills-7%20skills-10b981?style=flat-square)](#démarrage-rapide)
 [![CI](https://img.shields.io/github/actions/workflow/status/Somiona/OpenVibeModel/check.yml?style=flat-square&label=CI)](https://github.com/Somiona/OpenVibeModel/actions/workflows/check.yml)
 
 <br />
@@ -19,7 +19,7 @@
 
 <br />
 
-[Démarrage rapide](#démarrage-rapide) &nbsp;·&nbsp; [Les 6 skills](#les-6-skills-du-workflow) &nbsp;·&nbsp; [Add-ons Blender](../../BLENDER_ADDONS.md) &nbsp;·&nbsp; [Cas Snow](../../examples/snow/README.md) &nbsp;·&nbsp; [Retours d'expérience](../../docs/lessons.md) &nbsp;·&nbsp; [Contribuer](CONTRIBUTING.fr.md)
+[Démarrage rapide](#démarrage-rapide) &nbsp;·&nbsp; [Les 7 skills](#les-7-skills-du-workflow) &nbsp;·&nbsp; [Add-ons Blender](../../BLENDER_ADDONS.md) &nbsp;·&nbsp; [Cas Snow](../../examples/snow/README.md) &nbsp;·&nbsp; [Retours d'expérience](../../docs/lessons.md) &nbsp;·&nbsp; [Contribuer](CONTRIBUTING.fr.md)
 
 </div>
 
@@ -78,7 +78,7 @@ Analyse complète dans l'[étude de cas Snow](../../examples/snow/README.md) et 
 >
 > Pour toute demande de modélisation, retouche ou audit Blender, suivez ces 4 étapes :
 >
-> 1. **Installez ou chargez le skill d'entrée** : exécutez `npx skills add Somiona/OpenVibeModel` pour installer les 6 skills plats ; si vous êtes déjà dans ce dépôt, commencez par [`AGENTS.md`](../../AGENTS.md) et [`skills/ovm-native/SKILL.md`](../../skills/ovm-native/SKILL.md).
+> 1. **Installez ou chargez le skill d'entrée** : exécutez `npx skills add Somiona/OpenVibeModel` pour installer les 7 skills plats ; si vous êtes déjà dans ce dépôt, commencez par [`AGENTS.md`](../../AGENTS.md) et [`skills/ovm-native/SKILL.md`](../../skills/ovm-native/SKILL.md) (passez à [`ovm-teach`](../../skills/ovm-teach/SKILL.md) si l'utilisateur souhaite apprendre la modélisation manuelle).
 > 2. **Vérifiez l'environnement, le périmètre et le double MCP Blender** : lancez `blender --version` et confirmez la référence ainsi que l'objectif exact. Si aucun MCP Blender n'est configuré, demandez l'accord de l'utilisateur et guidez l'installation via [`blender-mcp.md`](../../skills/ovm-native/references/blender-mcp.md) : **MCP officiel** sur le port **`9876`** nommé **`blender-official`**, et **MCP communautaire** (`mcp-for-blender`) sur le port **`9877`** nommé **`blender-community`**.
 > 3. **Ouvrez le `.blend` cible en direct et restez 100 % natif** : ouvrez le projet cible dans Blender pendant la modélisation et **privilégiez MCP + `bpy` / `bmesh` ou les scripts** pour éditer le modèle en direct (maillage, topologie, modificateurs, shape keys, poses et rendus ; repli CLI hors ligne possible sans MCP) ; si vous disposez de **Computer Use**, vous pouvez le combiner en complément pour piloter l'interface GUI de Blender (activation d'extensions, réglages viewport). **Interdiction** d'importer un modèle tiers, d'utiliser les générateurs 3D ou banques d'assets du MCP communautaire à la place des quads natifs, de faire un voxel remesh ou de cacher un défaut derrière un accessoire.
 > 4. **Double validation à chaque jalon** : rendez face / 3/4 / profil à caméra fixe face au concept, puis exécutez `check_mesh.py` d'[`ovm-review`](../../skills/ovm-review/SKILL.md) sur une copie du `.blend` (et `pose_audit.py` d'[`ovm-rig-deform`](../../skills/ovm-rig-deform/SKILL.md) dès qu'il y a rig/poids/poses). Rapportez séparément topologie, fidélité visuelle et poses non testées.
@@ -93,7 +93,7 @@ Assurez-vous que **Blender** est installé localement (`blender` dans le `PATH`,
 npx skills add Somiona/OpenVibeModel
 ```
 
-Vous obtenez **6 skills plats par étape de workflow** : grâce à leur champ YAML `description`, votre agent ne charge automatiquement que le skill utile, sans encombrer son contexte.
+Vous obtenez **7 skills plats par étape de workflow** : grâce à leur champ YAML `description`, votre agent ne charge automatiquement que le skill utile, sans encombrer son contexte.
 
 <details>
 <summary><b>Recommandé : configurer le double MCP Blender (officiel <code>9876</code> + communautaire <code>9877</code>) pour éditer en direct</b></summary>
@@ -134,7 +134,7 @@ npx skills add Somiona/OpenVibeModel --skill ovm-review
 # Sans npx : cloner le dépôt et indiquer le dossier à votre agent
 git clone https://github.com/Somiona/OpenVibeModel.git
 
-# Ou exporter les 6 dossiers de skills propres (Python 3.9+ stdlib uniquement)
+# Ou exporter les 7 dossiers de skills propres (Python 3.9+ stdlib uniquement)
 python3 tools/export.py dist/
 ```
 
@@ -160,6 +160,12 @@ Ouvre character.blend dans ce dossier. À partir de la référence et des annota
 Lance ovm-review sur model.blend, liste les arêtes ouvertes, la géométrie non-manifold, les normales inversées et les écarts cage vs maillage évalué, puis indique quoi corriger en priorité.
 ```
 
+**Apprendre la modélisation manuelle et le character design (mode tuteur)**
+
+```text
+Je veux apprendre à tracer moi-même les boucles d'yeux et la racine des oreilles sans toucher à mon projet principal. Utilise ovm-teach pour créer une copie d'exercice sécurisée de character.blend (ou un mini bac à sable), donne-moi un exercice de 15 minutes et corrige mon travail ensuite.
+```
+
 ---
 
 ## Pourquoi pas un générateur 3D IA en un clic ?
@@ -175,9 +181,9 @@ Les outils comme Tripo ou Meshy sont pratiques pour un aperçu rapide, mais prod
 
 ---
 
-## Les 6 skills du workflow
+## Les 7 skills du workflow
 
-Les 6 skills s'enchaînent en une boucle complète de modélisation, rigging et contrôle qualité :
+6 skills forment une boucle complète de modélisation, rigging et contrôle qualité, accompagnés d'[`ovm-teach`](../../skills/ovm-teach/SKILL.md) dès que vous souhaitez pratiquer manuellement :
 
 ```mermaid
 flowchart LR
@@ -188,6 +194,7 @@ flowchart LR
     C --> E["ovm-review · Revue & check_mesh.py"]
     D --> E
     F --> E
+    T["ovm-teach · Tuteur Modélisation & Design"] -. Copie d'exercice / Correction .-> E
 ```
 
 | Skill | Déclenchement automatique | Contenu principal |
@@ -198,6 +205,7 @@ flowchart LR
 | [**`ovm-body-wardrobe`**](../../skills/ovm-body-wardrobe/SKILL.md) | Torse/articulations, pattes/queue, vêtements | Ponts articulaires et densité, pattes & queue, vêtements & zones de contact |
 | [**`ovm-rig-deform`**](../../skills/ovm-rig-deform/SKILL.md) | Topologie des plis articulaires, transitions 3-vers-1, rig, poids, corrective shape keys | Topologie d'articulations (4 schémas SVG), chaînes multi-espèces (bipède/quadrupède/ailé), skinning & poses correctives, script [`pose_audit.py`](../../skills/ovm-rig-deform/scripts/pose_audit.py) |
 | [**`ovm-review`**](../../skills/ovm-review/SKILL.md) | Comparaison visuelle, annotations 2D, audit `.blend` | Revue à caméra fixe, report sur cage, [`check_mesh.py`](../../skills/ovm-review/scripts/check_mesh.py) & [`test_mesh.py`](../../skills/ovm-review/scripts/test_mesh.py) |
+| [**`ovm-teach`**](../../skills/ovm-teach/SKILL.md) | Apprendre la modélisation manuelle Blender, la topologie/rigging ou le character design | Dossier d'étude isolé (`MISSION.md`, journal d'acquis, glossaire), copies `.blend` sécurisées & bacs à sable, leçons Markdown, programme design et correction via MCP/scripts |
 
 > [!NOTE]
 > **Périmètre & langue des skills** : L'expérience terrain de cette première version vient surtout d'un personnage kemono félin bipède (Snow validé avec **Astra 6.3** sous Blender 5.4.0 Alpha). Les guides anime, museau long et chibi sont des bases de travail ouvertes aux PR. Les fichiers de skills sont rédigés en chinois, ce que les Coding Agents modernes lisent sans effort même lorsque vous promptez en français. Aucun service d'inférence n'est inclus.

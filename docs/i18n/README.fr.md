@@ -206,7 +206,7 @@ flowchart LR
 
 ## Sélection d'add-ons Blender gratuits pour la modélisation de personnages
 
-> Cette liste est un **guide compagnon pour les artistes humains, et non un Agent Skill** (les skills OpenVibeModel fonctionnent de manière autonome sans aucun de ces plugins).
+> Cette liste est un **guide compagnon pour les artistes humains, et non un Agent Skill** (les skills OpenVibeModel fonctionnent de manière autonome sans aucun de ces plugins). Si l'utilisateur les a déjà installés — ou souhaite les installer après discussion avec le Coding Agent — l'agent peut aussi appeler leurs opérateurs ou réutiliser leur code pour accélérer des tâches comme la symétrie, le poids des sommets ou la vérification des clés d'expression et de pose.
 
 | Étape | Sélection gratuite / open-source (⭐⭐⭐) |
 | :--- | :--- |

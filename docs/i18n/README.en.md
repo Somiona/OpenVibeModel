@@ -206,7 +206,7 @@ flowchart LR
 
 ## Curated Free Blender Add-ons for Character Modeling
 
-> This list is a **non-skill companion reference for human modelers** (OpenVibeModel's Agent Skills work standalone without installing any of these add-ons).
+> This list is a **non-skill companion reference for human modelers** (OpenVibeModel's Agent Skills work standalone without installing any of these add-ons). If the user already has them installed — or agrees to install them after discussing with the Coding Agent — the agent may also invoke their operators or reuse their code to speed up tasks like mirroring/symmetry, weight painting & auditing, or checking expression and pose shape keys.
 
 | Stage | Core Free / Open-Source Picks (⭐⭐⭐) |
 | :--- | :--- |

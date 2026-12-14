@@ -25,7 +25,7 @@
 
 ## 1. Куда вносить изменения?
 
-Репозиторий состоит из **5 плоских навыков**, совместимых с `npx skills` (`skills/<name>/SKILL.md`):
+Репозиторий состоит из **6 плоских навыков**, совместимых с `npx skills` (`skills/<name>/SKILL.md`):
 
 | Что вы хотите добавить или улучшить | Куда положить |
 | :--- | :--- |
@@ -33,6 +33,7 @@
 | Построение сетки в Edit Mode / BMesh / Python и `cage.py` | [`skills/ovm-native-mesh/`](../../skills/ovm-native-mesh/SKILL.md) (`SKILL.md` и `scripts/`) |
 | Череп, петли глаз/рта и моргание, стыки ушей, пряди волос, типажи | [`skills/ovm-head-face/`](../../skills/ovm-head-face/SKILL.md) (`SKILL.md` и `references/`) |
 | Двуногое тело и суставы, лапы/когти, хвост, слои одежды и контакты | [`skills/ovm-body-wardrobe/`](../../skills/ovm-body-wardrobe/SKILL.md) (`SKILL.md` и `references/`) |
+| Топология сгибов суставов, переходы 3-к-1, риг, веса, corrective shape keys и `pose_audit.py` | [`skills/ovm-rig-deform/`](../../skills/ovm-rig-deform/SKILL.md) (`SKILL.md`, `references/` и `scripts/`) |
 | Визуальное ревью, перенос 2D-пометок на cage и скрипты `check_mesh.py` | [`skills/ovm-review/`](../../skills/ovm-review/SKILL.md) (`SKILL.md`, `references/` и `scripts/`) |
 | Примеры и сравнения с правом публикации (рекомендуется WebP `q90`) | `examples/` ([CC BY-NC-SA 4.0](../../examples/LICENSE)) и [docs/lessons.md](../../docs/lessons.md) |
 | Внешние статьи, курсы и источники | [docs/sources.md](../../docs/sources.md) |

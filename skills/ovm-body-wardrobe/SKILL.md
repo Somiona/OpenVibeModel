@@ -19,4 +19,5 @@ description: 建立或修复双足角色连续躯干与关节、手掌兽爪、�
 
 1. 先保存可独立检查的净身体（[body-joints.md](references/body-joints.md) → [paws-tail.md](references/paws-tail.md)），再用内层外表面约束外层衣片（[wardrobe.md](references/wardrobe.md)）。
 2. 点边面建网与脚本见 [ovm-native-mesh](../ovm-native-mesh/SKILL.md)；坐标约束与造型判断见 [ovm-native](../ovm-native/SKILL.md)。
-3. 关闭身体遮罩和描边外壳，在静止、中间过渡帧与复位状态下用 [ovm-review](../ovm-review/SKILL.md) 检查拓扑与跨层穿插。
+3. 涉及深层关节折叠布线、局部 3-to-1 增减线、绑骨权重、姿势空间修正（Corrective Shape Keys）或四足/多肢/有翼动态形变时，转入 [ovm-rig-deform](../ovm-rig-deform/SKILL.md)。
+4. 关闭身体遮罩和描边外壳，在静止、中间过渡帧与复位状态下用 [ovm-review](../ovm-review/SKILL.md) 检查拓扑与跨层穿插。

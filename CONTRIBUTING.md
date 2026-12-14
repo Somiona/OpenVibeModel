@@ -25,7 +25,7 @@
 
 ## 1. 改哪里？目录速查
 
-本仓库采用兼容 `npx skills` 的 **5 个平级工作流技能**架构（`skills/<name>/SKILL.md`），按你想补充的内容直接对应修改：
+本仓库采用兼容 `npx skills` 的 **6 个平级工作流技能**架构（`skills/<name>/SKILL.md`），按你想补充的内容直接对应修改：
 
 | 你想贡献的内容 | 对应位置 |
 | :--- | :--- |
@@ -33,6 +33,7 @@
 | 编辑模式 / BMesh / Python 建网手法与 `cage.py` | [`skills/ovm-native-mesh/`](skills/ovm-native-mesh/SKILL.md)（`SKILL.md` 与 `scripts/`） |
 | 颅面后脑、眼口环线与眨眼、耳根毛发、各角色面型 | [`skills/ovm-head-face/`](skills/ovm-head-face/SKILL.md)（`SKILL.md` 与 `references/`） |
 | 躯干关节、手足尾巴、分层服装与接触防穿插 | [`skills/ovm-body-wardrobe/`](skills/ovm-body-wardrobe/SKILL.md)（`SKILL.md` 与 `references/`） |
+| 关节折叠布线、局部增减线、绑骨权重、姿势修正与 `pose_audit.py` | [`skills/ovm-rig-deform/`](skills/ovm-rig-deform/SKILL.md)（`SKILL.md`、`references/` 与 `scripts/`） |
 | 视觉对照、红线批注回溯与 `check_mesh.py` 质检脚本 | [`skills/ovm-review/`](skills/ovm-review/SKILL.md)（`SKILL.md`、`references/` 与 `scripts/`） |
 | 有权公开的角色案例对照图（推荐 WebP `q90`） | `examples/`（[CC BY-NC-SA 4.0](examples/LICENSE)）与 [docs/lessons.md](docs/lessons.md) |
 | 外部参考教程或论文出处 | [docs/sources.md](docs/sources.md) |

@@ -10,7 +10,7 @@
 
 [![Code & Skills: MIT](https://img.shields.io/badge/Code%20%26%20Skills-MIT-2563eb?style=flat-square)](../../LICENSE)
 [![Examples: CC BY-NC-SA 4.0](https://img.shields.io/badge/Examples-CC%20BY--NC--SA%204.0-64748b?style=flat-square)](../../examples/LICENSE)
-[![npx skills](https://img.shields.io/badge/npx%20skills-5%20skills-10b981?style=flat-square)](#クイックスタート)
+[![npx skills](https://img.shields.io/badge/npx%20skills-6%20skills-10b981?style=flat-square)](#クイックスタート)
 [![CI](https://img.shields.io/github/actions/workflow/status/Somiona/OpenVibeModel/check.yml?style=flat-square&label=CI)](https://github.com/Somiona/OpenVibeModel/actions/workflows/check.yml)
 
 <br />
@@ -19,7 +19,7 @@
 
 <br />
 
-[クイックスタート](#クイックスタート) &nbsp;·&nbsp; [5 つのスキル](#5-つのワークフロースキル) &nbsp;·&nbsp; [おすすめアドオン](../../BLENDER_ADDONS.md) &nbsp;·&nbsp; [白虎サンプル](../../examples/snow/README.md) &nbsp;·&nbsp; [振り返り](../../docs/lessons.md) &nbsp;·&nbsp; [コントリビュート](CONTRIBUTING.ja.md)
+[クイックスタート](#クイックスタート) &nbsp;·&nbsp; [6 つのスキル](#6-つのワークフロースキル) &nbsp;·&nbsp; [おすすめアドオン](../../BLENDER_ADDONS.md) &nbsp;·&nbsp; [白虎サンプル](../../examples/snow/README.md) &nbsp;·&nbsp; [振り返り](../../docs/lessons.md) &nbsp;·&nbsp; [コントリビュート](CONTRIBUTING.ja.md)
 
 </div>
 
@@ -78,10 +78,10 @@
 >
 > ユーザーから Blender のキャラクターモデリング・局所修正・メッシュ検査を依頼されたら、次の 4 ステップを徹底してください：
 >
-> 1. **まずスキルを導入または読み込む**：`npx skills add Somiona/OpenVibeModel` で 5 つのフラットスキルを導入します。すでに本リポジトリ内なら [`AGENTS.md`](../../AGENTS.md) と [`skills/ovm-native/SKILL.md`](../../skills/ovm-native/SKILL.md) を最初に読んでください。
+> 1. **まずスキルを導入または読み込む**：`npx skills add Somiona/OpenVibeModel` で 6 つのフラットスキルを導入します。すでに本リポジトリ内なら [`AGENTS.md`](../../AGENTS.md) と [`skills/ovm-native/SKILL.md`](../../skills/ovm-native/SKILL.md) を最初に読んでください。
 > 2. **着手前に環境・範囲とデュアル MCP を確認する**：`blender --version` と参考画像・作業範囲を確認すること。Blender MCP が未導入なら [`blender-mcp.md`](../../skills/ovm-native/references/blender-mcp.md) に沿ってユーザーの同意を得たうえで導入を支援します：**公式 MCP** はポート **`9876`**・設定名 **`blender-official`**、**コミュニティ MCP**（`mcp-for-blender`）はポート **`9877`**・設定名 **`blender-community`**。
 > 3. **対象プロジェクトを Blender で開いて直接編集し、四角面原則を厳守する**：制作中は対象 `.blend` を Blender で開き、**MCP + `bpy` / `bmesh` やスクリプトを優先して**モデル編集（メッシュ構築・トポロジ調整・モディファイア・シェイプキー・ポーズ・撮影）を進めます（MCP なしでも CLI 単独で動作可）。**Computer Use** 機能がある場合は、アドオン有効化やビューポート操作などの補助として Blender GUI 操作を併用できます。既成モデル読込、コミュニティ MCP 内のワンクリック 3D 生成や外部アセット取得による代用、ボクセルリメッシュ、小物で隙間を隠す対処は**禁止**です。
-> 4. **各マイルストーンで二重検証する**：正面・斜め・側面を同一カメラで設定画と比較し、別名保存した `.blend` で [`ovm-review`](../../skills/ovm-review/SKILL.md) の `check_mesh.py` を実行します。トポロジ統計・再現度・未検証ポーズは分けて報告してください。
+> 4. **各マイルストーンで二重検証する**：正面・斜め・側面を同一カメラで設定画と比較し、別名保存した `.blend` で [`ovm-review`](../../skills/ovm-review/SKILL.md) の `check_mesh.py`（リグ・ウェイト・動的変形を含む場合は [`ovm-rig-deform`](../../skills/ovm-rig-deform/SKILL.md) の `pose_audit.py` も併用）を実行します。トポロジ統計・再現度・未検証ポーズは分けて報告してください。
 
 ---
 
@@ -93,7 +93,7 @@
 npx skills add Somiona/OpenVibeModel
 ```
 
-ワークフロー別に整理された **5 つのフラットなスキル** が入り、YAML の `description` により必要なスキルだけが会話内容から自動トリガーされます。
+ワークフロー別に整理された **6 つのフラットなスキル** が入り、YAML の `description` により必要なスキルだけが会話内容から自動トリガーされます。
 
 <details>
 <summary><b>おすすめ連携：Blender デュアル MCP 設定（公式 <code>9876</code> + コミュニティ <code>9877</code> でリアルタイム編集）</b></summary>
@@ -134,7 +134,7 @@ npx skills add Somiona/OpenVibeModel --skill ovm-review
 # npx を使わずにリポジトリを直接クローン
 git clone https://github.com/Somiona/OpenVibeModel.git
 
-# クリーンな 5 スキルフォルダを書き出す（Python 3.9+ 標準ライブラリのみ）
+# クリーンな 6 スキルフォルダを書き出す（Python 3.9+ 標準ライブラリのみ）
 python3 tools/export.py dist/
 ```
 
@@ -175,17 +175,19 @@ Tripo や Meshy などは素早いプロトタイプ確認に便利ですが、�
 
 ---
 
-## 5 つのワークフロースキル
+## 6 つのワークフロースキル
 
-5 つのスキルが連携し、制作から検証まで一気通貫で回ります：
+6 つのスキルが連携し、モデリングからリグ・変形検証まで一気通貫で回ります：
 
 ```mermaid
 flowchart LR
     A["ovm-native · 読図と計画"] --> B["ovm-native-mesh · 四角面構築"]
     B --> C["ovm-head-face · 頭部と顔型"]
     B --> D["ovm-body-wardrobe · 体幹と衣装"]
+    B --> F["ovm-rig-deform · 関節布線とリグ変形"]
     C --> E["ovm-review · 視覚比較と検査"]
     D --> E
+    F --> E
 ```
 
 | スキル | 自動トリガー場面 | 主な内容 |
@@ -194,6 +196,7 @@ flowchart LR
 | [**`ovm-native-mesh`**](../../skills/ovm-native-mesh/SKILL.md) | 編集モード・BMesh・Python での面張りやミラー | ネイティブ構築手順、オフライン動作する [`cage.py`](../../skills/ovm-native-mesh/scripts/cage.py) |
 | [**`ovm-head-face`**](../../skills/ovm-head-face/SKILL.md) | 頭部・顔、まばたき貫通、耳根段差、房髪、顔型 | 頭蓋・後頭部、目口ループと半閉じ補正、耳と髪、猫科ケモノ / アニメ / 長マズル / ちび指針 |
 | [**`ovm-body-wardrobe`**](../../skills/ovm-body-wardrobe/SKILL.md) | 二足体幹と関節、肉球・爪・尻尾、服の貫通対策 | 関節の橋渡しと辺数調整、手足と尻尾、レイヤー衣装と干渉エリア対策 |
+| [**`ovm-rig-deform`**](../../skills/ovm-rig-deform/SKILL.md) | 関節折りたたみ布線、3-to-1 増減線、ボーン・ウェイト、補正シェイプキーと動的変形 | 関節トポロジ（SVG 図解 4 点）、二足/四足/多肢/有翼の運動鎖、スキニングとポーズ補正、マルチフレーム検査 [`pose_audit.py`](../../skills/ovm-rig-deform/scripts/pose_audit.py) |
 | [**`ovm-review`**](../../skills/ovm-review/SKILL.md) | 設定画・赤入れ照合、任意の `.blend` 品質チェック | 同一カメラ比較、赤入れのケージ逆算、[`check_mesh.py`](../../skills/ovm-review/scripts/check_mesh.py) & [`test_mesh.py`](../../skills/ovm-review/scripts/test_mesh.py) |
 
 > [!NOTE]

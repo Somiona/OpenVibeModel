@@ -10,7 +10,7 @@
 
 [![Code & Skills: MIT](https://img.shields.io/badge/Code%20%26%20Skills-MIT-2563eb?style=flat-square)](../../LICENSE)
 [![Examples: CC BY-NC-SA 4.0](https://img.shields.io/badge/Examples-CC%20BY--NC--SA%204.0-64748b?style=flat-square)](../../examples/LICENSE)
-[![npx skills](https://img.shields.io/badge/npx%20skills-5%20skills-10b981?style=flat-square)](#quick-start)
+[![npx skills](https://img.shields.io/badge/npx%20skills-6%20skills-10b981?style=flat-square)](#quick-start)
 [![CI](https://img.shields.io/github/actions/workflow/status/Somiona/OpenVibeModel/check.yml?style=flat-square&label=CI)](https://github.com/Somiona/OpenVibeModel/actions/workflows/check.yml)
 
 <br />
@@ -19,7 +19,7 @@
 
 <br />
 
-[Quick Start](#quick-start) &nbsp;·&nbsp; [The 5 Skills](#the-5-workflow-skills) &nbsp;·&nbsp; [Blender Add-ons](../../BLENDER_ADDONS.md) &nbsp;·&nbsp; [Snow Showcase](../../examples/snow/README.md) &nbsp;·&nbsp; [Lessons Learned](../../docs/lessons.md) &nbsp;·&nbsp; [Contributing](CONTRIBUTING.en.md)
+[Quick Start](#quick-start) &nbsp;·&nbsp; [The 6 Skills](#the-6-workflow-skills) &nbsp;·&nbsp; [Blender Add-ons](../../BLENDER_ADDONS.md) &nbsp;·&nbsp; [Snow Showcase](../../examples/snow/README.md) &nbsp;·&nbsp; [Lessons Learned](../../docs/lessons.md) &nbsp;·&nbsp; [Contributing](CONTRIBUTING.en.md)
 
 </div>
 
@@ -78,10 +78,10 @@ Full breakdown in the [Snow Showcase](../../examples/snow/README.md) and [Lesson
 >
 > Whenever a user asks you to model, refine, or audit a character in Blender, follow these 4 steps:
 >
-> 1. **Install or load the entry skill**: Run `npx skills add Somiona/OpenVibeModel` to install the 5 flat workflow skills; if already inside this repository, read [`AGENTS.md`](../../AGENTS.md) and [`skills/ovm-native/SKILL.md`](../../skills/ovm-native/SKILL.md) first.
+> 1. **Install or load the entry skill**: Run `npx skills add Somiona/OpenVibeModel` to install the 6 flat workflow skills; if already inside this repository, read [`AGENTS.md`](../../AGENTS.md) and [`skills/ovm-native/SKILL.md`](../../skills/ovm-native/SKILL.md) first.
 > 2. **Check environment, scope & dual Blender MCP**: Run `blender --version` to verify local Blender access and confirm the reference image(s) plus exact scope (full body / head only / localized fix / mesh QA). If Blender MCP is not set up yet, ask for consent and guide installation via [`blender-mcp.md`](../../skills/ovm-native/references/blender-mcp.md): **Official MCP** on port **`9876`** named **`blender-official`**, and **Community MCP** (`mcp-for-blender`) on port **`9877`** named **`blender-community`**.
 > 3. **Open the target `.blend` live & stay strictly native**: Open the target `.blend` project in Blender during modeling and **prefer MCP + `bpy` / `bmesh` or scripts** to interactively edit meshes, topology, modifiers, shape keys, poses, and renders (falls back cleanly to headless CLI without MCP); if **Computer Use** is available, you may optionally pair it to operate Blender's GUI for add-on setup or viewport controls. **Never** import ready-made third-party meshes, use community MCP's one-click AI 3D generators or asset-library downloads in place of native quads, voxel-remesh over flaws, or hide gaps behind props.
-> 4. **Run dual verification every iteration**: Render matching front / 3/4 / side views against the concept art, and run `check_mesh.py` from [`ovm-review`](../../skills/ovm-review/SKILL.md) on a saved copy of the `.blend`. Report topology stats, visual fidelity, and untested poses separately.
+> 4. **Run dual verification every iteration**: Render matching front / 3/4 / side views against the concept art, and run `check_mesh.py` from [`ovm-review`](../../skills/ovm-review/SKILL.md) on a saved copy of the `.blend` (plus `pose_audit.py` from [`ovm-rig-deform`](../../skills/ovm-rig-deform/SKILL.md) when rigging/weights/poses are involved). Report topology stats, visual fidelity, and untested poses separately.
 
 ---
 
@@ -93,7 +93,7 @@ Make sure **Blender** is installed locally (`blender` in `PATH`, or pass its pat
 npx skills add Somiona/OpenVibeModel
 ```
 
-This installs **5 flat, workflow-scoped skills** with clean YAML `description` frontmatter — your agent auto-triggers only the skill it needs (modeling a head, fixing ear seams, or auditing a `.blend`) without bloating its context window.
+This installs **6 flat, workflow-scoped skills** with clean YAML `description` frontmatter — your agent auto-triggers only the skill it needs (modeling a head, fixing joint deformation/weights, or auditing a `.blend`) without bloating its context window.
 
 <details>
 <summary><b>Recommended: Set up dual Blender MCP (Official <code>9876</code> + Community <code>9877</code>) for live project editing</b></summary>
@@ -134,7 +134,7 @@ npx skills add Somiona/OpenVibeModel --skill ovm-review
 # Without npx: clone directly and point your agent to the folder
 git clone https://github.com/Somiona/OpenVibeModel.git
 
-# Or export all 5 clean skill directories (Python 3.9+ stdlib only, zero dependencies)
+# Or export all 6 clean skill directories (Python 3.9+ stdlib only, zero dependencies)
 python3 tools/export.py dist/
 ```
 
@@ -175,17 +175,19 @@ Tools like Tripo or Meshy are handy for fast concept previews, but they output d
 
 ---
 
-## The 5 Workflow Skills
+## The 6 Workflow Skills
 
-The 5 flat skills connect cleanly into an end-to-end modeling loop:
+The 6 flat skills connect cleanly into an end-to-end modeling, rigging, and QA loop:
 
 ```mermaid
 flowchart LR
     A["ovm-native · Reference & Planning"] --> B["ovm-native-mesh · Native Quads"]
     B --> C["ovm-head-face · Head & Archetypes"]
     B --> D["ovm-body-wardrobe · Body & Clothes"]
+    B --> F["ovm-rig-deform · Joints, Rigging & Deform"]
     C --> E["ovm-review · Visual & Mesh QA"]
     D --> E
+    F --> E
 ```
 
 | Skill | Auto-Trigger Scope | What's Inside |
@@ -194,6 +196,7 @@ flowchart LR
 | [**`ovm-native-mesh`**](../../skills/ovm-native-mesh/SKILL.md) | Building native quads via Edit Mode, BMesh, or Python | Step-by-step native mesh guide + offline [`cage.py`](../../skills/ovm-native-mesh/scripts/cage.py) |
 | [**`ovm-head-face`**](../../skills/ovm-head-face/SKILL.md) | Head/face shaping, blink clipping, ear seams, hair locks | Cranium, eye/mouth loops & mid-blink fixes, ears/hair, Feline / Anime / Long-Muzzle / Chibi guides |
 | [**`ovm-body-wardrobe`**](../../skills/ovm-body-wardrobe/SKILL.md) | Bipedal torso/joints, paws/claws, tails, layered clothing | Joint bridges & density stepping, paws & tails, layered garments & contact zones |
+| [**`ovm-rig-deform`**](../../skills/ovm-rig-deform/SKILL.md) | Joint folding topology, 3-to-1 transitions, rigging, weights, pose-space deformation | Quad joint topology (4 SVG diagrams), multi-species motion chains (biped/quadruped/winged), skinning & corrective shape keys, multi-frame [`pose_audit.py`](../../skills/ovm-rig-deform/scripts/pose_audit.py) |
 | [**`ovm-review`**](../../skills/ovm-review/SKILL.md) | Visual comparison, redline-to-cage mapping, `.blend` QA | Same-camera visual checks, cage back-mapping, [`check_mesh.py`](../../skills/ovm-review/scripts/check_mesh.py) & [`test_mesh.py`](../../skills/ovm-review/scripts/test_mesh.py) |
 
 > [!NOTE]

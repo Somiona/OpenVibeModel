@@ -10,7 +10,7 @@
 
 [![Code & Skills: MIT](https://img.shields.io/badge/Code%20%26%20Skills-MIT-2563eb?style=flat-square)](../../LICENSE)
 [![Examples: CC BY-NC-SA 4.0](https://img.shields.io/badge/Examples-CC%20BY--NC--SA%204.0-64748b?style=flat-square)](../../examples/LICENSE)
-[![npx skills](https://img.shields.io/badge/npx%20skills-5%20skills-10b981?style=flat-square)](#быстрый-старт)
+[![npx skills](https://img.shields.io/badge/npx%20skills-6%20skills-10b981?style=flat-square)](#быстрый-старт)
 [![CI](https://img.shields.io/github/actions/workflow/status/Somiona/OpenVibeModel/check.yml?style=flat-square&label=CI)](https://github.com/Somiona/OpenVibeModel/actions/workflows/check.yml)
 
 <br />
@@ -19,7 +19,7 @@
 
 <br />
 
-[Быстрый старт](#быстрый-старт) &nbsp;·&nbsp; [5 навыков](#5-навыков-рабочего-процесса) &nbsp;·&nbsp; [Аддоны Blender](../../BLENDER_ADDONS.md) &nbsp;·&nbsp; [Кейс Snow](../../examples/snow/README.md) &nbsp;·&nbsp; [Разбор ошибок](../../docs/lessons.md) &nbsp;·&nbsp; [Участие](CONTRIBUTING.ru.md)
+[Быстрый старт](#быстрый-старт) &nbsp;·&nbsp; [6 навыков](#6-навыков-рабочего-процесса) &nbsp;·&nbsp; [Аддоны Blender](../../BLENDER_ADDONS.md) &nbsp;·&nbsp; [Кейс Snow](../../examples/snow/README.md) &nbsp;·&nbsp; [Разбор ошибок](../../docs/lessons.md) &nbsp;·&nbsp; [Участие](CONTRIBUTING.ru.md)
 
 </div>
 
@@ -78,10 +78,10 @@
 >
 > При получении задачи на моделирование, правку или проверку персонажа в Blender соблюдайте 4 шага:
 >
-> 1. **Установите или откройте входной навык**: выполните `npx skills add Somiona/OpenVibeModel` для установки 5 плоских навыков; если вы уже в этом репозитории, начните с [`AGENTS.md`](../../AGENTS.md) и [`skills/ovm-native/SKILL.md`](../../skills/ovm-native/SKILL.md).
+> 1. **Установите или откройте входной навык**: выполните `npx skills add Somiona/OpenVibeModel` для установки 6 плоских навыков; если вы уже в этом репозитории, начните с [`AGENTS.md`](../../AGENTS.md) и [`skills/ovm-native/SKILL.md`](../../skills/ovm-native/SKILL.md).
 > 2. **Проверьте окружение, объём и настройте двойной Blender MCP**: запустите `blender --version` и уточните референсы с границами задачи. Если Blender MCP ещё не настроен, с согласия пользователя помогите установить оба сервера по [`blender-mcp.md`](../../skills/ovm-native/references/blender-mcp.md): **официальный MCP** на порту **`9876`** под именем **`blender-official`** и **комьюнити-MCP** (`mcp-for-blender`) на порту **`9877`** под именем **`blender-community`**.
 > 3. **Откройте целевой `.blend` в Blender и соблюдайте нативные квады**: во время работы открывайте целевой проект в Blender и **в приоритете используйте MCP + `bpy` / `bmesh` или скрипты** для полноценного редактирования модели (сетка, топология, модификаторы, shape keys, позы и рендеры; без MCP всё также работает через CLI); при наличии **Computer Use** его можно подключать как дополнение для GUI-операций Blender (включение аддонов, переключение режимов вьюпорта). **Запрещено** импортировать готовые сторонние модели, использовать генераторы 3D или библиотеки ассетов внутри комьюнити-MCP вместо нативного моделирования, делать воксельный ремеш или прикрывать щели аксессуарами.
-> 4. **Двойная проверка на каждом этапе**: сверяйте рендеры фас / 3/4 / профиль с концептом и запускайте `check_mesh.py` из [`ovm-review`](../../skills/ovm-review/SKILL.md) на копии `.blend`. Отдельно отчитывайтесь по топологии, визуальному сходству и непроверенным позам.
+> 4. **Двойная проверка на каждом этапе**: сверяйте рендеры фас / 3/4 / профиль с концептом и запускайте `check_mesh.py` из [`ovm-review`](../../skills/ovm-review/SKILL.md) на копии `.blend` (при работе с ригом/весами/позами добавляйте `pose_audit.py` из [`ovm-rig-deform`](../../skills/ovm-rig-deform/SKILL.md)). Отдельно отчитывайтесь по топологии, визуальному сходству и непроверенным позам.
 
 ---
 
@@ -93,7 +93,7 @@
 npx skills add Somiona/OpenVibeModel
 ```
 
-Установятся **5 плоских навыков по этапам работы**. Благодаря YAML-описанию `description` агент сам подхватывает нужный навык под конкретный запрос, не перегружая контекст.
+Установятся **6 плоских навыков по этапам работы**. Благодаря YAML-описанию `description` агент сам подхватывает нужный навык под конкретный запрос, не перегружая контекст.
 
 <details>
 <summary><b>Рекомендуется: настройка двух Blender MCP (официальный <code>9876</code> + комьюнити <code>9877</code>) для живого редактирования</b></summary>
@@ -134,7 +134,7 @@ npx skills add Somiona/OpenVibeModel --skill ovm-review
 # Без npx: клонируйте репозиторий и передайте путь агенту
 git clone https://github.com/Somiona/OpenVibeModel.git
 
-# Или экспортируйте 5 чистых папок навыков (только стандартная библиотека Python 3.9+)
+# Или экспортируйте 6 чистых папок навыков (только стандартная библиотека Python 3.9+)
 python3 tools/export.py dist/
 ```
 
@@ -175,17 +175,19 @@ python3 tools/export.py dist/
 
 ---
 
-## 5 навыков рабочего процесса
+## 6 навыков рабочего процесса
 
-Навыки связаны в единый проверяемый цикл:
+Навыки связаны в единый проверяемый цикл моделирования, риггинга и QA:
 
 ```mermaid
 flowchart LR
     A["ovm-native · Референсы и план"] --> B["ovm-native-mesh · Нативные квады"]
     B --> C["ovm-head-face · Голова и типажи"]
     B --> D["ovm-body-wardrobe · Тело и одежда"]
+    B --> F["ovm-rig-deform · Суставы, риг и деформации"]
     C --> E["ovm-review · Ревью и check_mesh.py"]
     D --> E
+    F --> E
 ```
 
 | Навык | Авто-триггер | Что внутри |
@@ -194,6 +196,7 @@ flowchart LR
 | [**`ovm-native-mesh`**](../../skills/ovm-native-mesh/SKILL.md) | Построение квадов в Edit Mode, BMesh или Python | Практика нативного построения + офлайн [`cage.py`](../../skills/ovm-native-mesh/scripts/cage.py) |
 | [**`ovm-head-face`**](../../skills/ovm-head-face/SKILL.md) | Голова/лицо, моргание, стык ушей, пряди, типажи | Череп, петли лица и полузакрытые веки, уши/волосы, гайды: кемено / аниме / длинная морда / чиби |
 | [**`ovm-body-wardrobe`**](../../skills/ovm-body-wardrobe/SKILL.md) | Двуногое тело, суставы, лапы/хвост, слои одежды | Мосты суставов и плотность, лапы и хвост, одежда и контактные зоны |
+| [**`ovm-rig-deform`**](../../skills/ovm-rig-deform/SKILL.md) | Топология сгибов суставов, переходы 3-к-1, риг, веса, corrective shape keys | Топология суставов (4 SVG-схемы), кинематика (двуногие/четвероногие/крылатые), скининг и коррекция поз, скрипт [`pose_audit.py`](../../skills/ovm-rig-deform/scripts/pose_audit.py) |
 | [**`ovm-review`**](../../skills/ovm-review/SKILL.md) | Сверка с концептом, 2D-пометки на cage, аудит `.blend` | Визуальный ревью, перенос пометок, [`check_mesh.py`](../../skills/ovm-review/scripts/check_mesh.py) и [`test_mesh.py`](../../skills/ovm-review/scripts/test_mesh.py) |
 
 > [!NOTE]

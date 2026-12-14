@@ -18,6 +18,7 @@ description: 根据角色参考图在 Blender 中用原生点、边、面从零�
 | 原生网格操作与脚本 | [ovm-native-mesh](../ovm-native-mesh/SKILL.md) | 从空网格放点、连线、铺面、桥接、镜像或用 `cage.py` 落地 |
 | 头部、五官与角色面型 | [ovm-head-face](../ovm-head-face/SKILL.md) | 颅面后脑、眼口环线、耳根毛发，以及猫科/动漫/长吻/Q 版面型 |
 | 身体、手足尾与服装 | [ovm-body-wardrobe](../ovm-body-wardrobe/SKILL.md) | 双足躯干与关节、手掌兽爪、尾巴、分层衣物与接触防穿插 |
+| 关节布线、绑骨权重与动态形变 | [ovm-rig-deform](../ovm-rig-deform/SKILL.md) | 深层关节折叠布线、局部增减线与极点、骨轴与蒙皮权重、姿势修正（含四足/多肢/有翼）与 `pose_audit.py` 动态体检 |
 | 视觉对照与网格验收 | [ovm-review](../ovm-review/SKILL.md) | 同机位对照、红线批注回控制笼、`check_mesh.py` 自动质检 |
 
 ## 先确认该做什么
@@ -43,6 +44,6 @@ description: 根据角色参考图在 Blender 中用原生点、边、面从零�
 1. **定大形**　先画重心、头胸骨盆朝向和负形。头部任务直接从颅面开始。把剪影转折落成少量空间点，标出中线和横截面。见 [造型判断](references/judgment.md)、[颅顶到颈根](../ovm-head-face/references/cranium.md)。
 2. **从点起线**　用 [原生网格操作](../ovm-native-mesh/SKILL.md) 放点、连开链和闭环。正面给宽高，侧面给深度，斜侧检查遮挡。边界和端点先命名，标出带运动的开口、需共享的接口和独立附件。
 3. **从线铺面与实时编辑**　按 [拓扑与分区](references/topology.md) 配段、复用索引、桥接和封面。可直接用 Blender 打开目标 `.blend`，优先通过 `blender-official`（9876）/ `blender-community`（9877）结合 `bpy`、`bmesh`、修改器、形态键或顶点表实时编辑模型（有 Computer Use 能力时可按需配合操作 Blender GUI，无 MCP 时也可退回后台脚本离线构建）。镜像、引导曲线和细分辅助编辑。保留可编辑的基础网格。避免导入成品、自动生成三维网格、体素重构或用遮挡盖住断面。
-4. **分部位做**　头部转入 [头部与面型](../ovm-head-face/SKILL.md)（眼口环线接入颅面，净头成立后再加耳根和毛发）。全身转入 [身体与服装](../ovm-body-wardrobe/SKILL.md)（躯干关节 → 手足尾巴 → 衣服配件）。只建用户要求的范围。
+4. **分部位与动态形变**　头部转入 [头部与面型](../ovm-head-face/SKILL.md)（眼口环线接入颅面，净头成立后再加耳根和毛发）。全身转入 [身体与服装](../ovm-body-wardrobe/SKILL.md)（躯干关节 → 手足尾巴 → 衣服配件）。涉及深层关节折叠布线、局部增减线、绑骨权重、姿势空间修正（Corrective Shape Keys）或四足/多肢/有翼角色动态形变时，转入 [关节布线与绑骨形变](../ovm-rig-deform/SKILL.md)。只建用户要求的范围。
 5. **每个关键版本回看**　用 [视觉复查与批注](../ovm-review/references/visual-review.md) 对照同一机位的原画、净形、开层和线框。把最影响相似度的问题先改一次，再看斜侧、背面和局部动作。大形偏差回到截面，只有细分后夹痕才查邻排，只有遮挡时变样就先改对应层。
-6. **另存并回读**　用 [验收与网格质检](../ovm-review/SKILL.md) 区分底笼、求值和设计开口。在副本上试目标动作的中间态。交付请求的工程、便于判断的实际视图和简短结论。说明哪些结构是推断、哪些状态已测，未覆盖的保留为限制。完整绑定、材质生产、成片与引擎流程按另外的需求处理。
+6. **另存并回读**　用 [验收与网格质检](../ovm-review/SKILL.md) 区分底笼、求值和设计开口；已绑定角色结合 [ovm-rig-deform](../ovm-rig-deform/SKILL.md) 里的 `pose_audit.py` 检查蒙皮权重、镜像对称与多帧动态形变。交付请求的工程、便于判断的实际视图和简短结论。说明哪些结构是推断、哪些状态已测，未覆盖的保留为限制。材质生产、成片与引擎流程按另外的需求处理。

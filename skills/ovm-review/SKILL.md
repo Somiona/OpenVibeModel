@@ -33,5 +33,5 @@ blender -b --factory-startup --disable-autoexec model.blend \
 
 1. **实时截图与落盘体检配合使用**：若已通过 `blender-official`（9876）或 `blender-community`（9877）连接正在打开目标项目的 Blender（见 [Blender 双 MCP 指南](../ovm-native/references/blender-mcp.md)），可直接用 MCP 聚焦对象、截取视口或渲染同机位对比图；但关键版本仍须另存副本到磁盘，再运行无头 `check_mesh.py` 做客观复核。
 2. **禁止把求值三角面号直接当控制笼面号**：细分/修改器后的网格索引只在当次求值有效，必须通过同姿态低模、空间位置和解剖标志回到控制笼。
-3. **脚本不覆盖所有问题**：`check_mesh.py` 不检测自交、跨物体穿插、参考图相似度或连续运动质量；需要分别看同机位截图、中间姿势和跨层相交。
-4. 发现局部需要大改几何时，回到 [ovm-head-face](../ovm-head-face/SKILL.md)、[ovm-body-wardrobe](../ovm-body-wardrobe/SKILL.md) 或 [ovm-native-mesh](../ovm-native-mesh/SKILL.md) 处理。
+3. **脚本不覆盖所有问题**：`check_mesh.py` 不检测自交、跨物体穿插、参考图相似度或连续运动质量；需要分别看同机位截图、中间姿势和跨层相交。若需检查**蒙皮权重归一/孤岛、镜像权重泄漏、多帧边长应变比、滑步锚点或单网自交候选**，请配合 [ovm-rig-deform](../ovm-rig-deform/SKILL.md) 中的 `scripts/pose_audit.py`。
+4. 发现局部需要大改几何时，回到 [ovm-head-face](../ovm-head-face/SKILL.md)、[ovm-body-wardrobe](../ovm-body-wardrobe/SKILL.md)、[ovm-rig-deform](../ovm-rig-deform/SKILL.md) 或 [ovm-native-mesh](../ovm-native-mesh/SKILL.md) 处理。

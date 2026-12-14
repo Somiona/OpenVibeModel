@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 420" width="1024" height="420" role="img" aria-label="铰链侧剖示意。相同的三排点在短弧收拢，在长弧展开。">
+<title>铰链侧剖示意。相同的三排点在短弧收拢，在长弧展开。</title>
+<rect width="1024" height="420" rx="12" fill="#f5f8fb"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="150.00" y="39.00" fill="#152f42" font-size="22" font-weight="600" text-anchor="middle">中立</text>
+<text x="548.00" y="39.00" fill="#152f42" font-size="22" font-weight="600" text-anchor="middle">屈曲</text>
+<polyline points="295.00,24.00 295.00,388.00" stroke="#d6e0e7" stroke-width="1.5" fill="none"/>
+<polygon points="82.00,76.00 82.00,119.00 218.00,119.00 218.00,76.00" stroke="none" stroke-width="0" fill="#ffffff"/>
+<polygon points="82.00,119.00 82.00,158.00 218.00,158.00 218.00,119.00" stroke="none" stroke-width="0" fill="#ffffff"/>
+<polygon points="82.00,158.00 82.00,213.00 218.00,213.00 218.00,158.00" stroke="none" stroke-width="0" fill="#e5edf3"/>
+<polygon points="82.00,213.00 82.00,268.00 218.00,268.00 218.00,213.00" stroke="none" stroke-width="0" fill="#e5edf3"/>
+<polygon points="82.00,268.00 82.00,307.00 218.00,307.00 218.00,268.00" stroke="none" stroke-width="0" fill="#ffffff"/>
+<polygon points="82.00,307.00 82.00,350.00 218.00,350.00 218.00,307.00" stroke="none" stroke-width="0" fill="#ffffff"/>
+<polyline points="82.00,76.00 82.00,119.00 82.00,158.00 82.00,213.00 82.00,268.00 82.00,307.00 82.00,350.00" stroke="#0864ad" stroke-width="3.4" fill="none"/>
+<polyline points="116.00,76.00 116.00,119.00 116.00,158.00 116.00,213.00 116.00,268.00 116.00,307.00 116.00,350.00" stroke="#91a6b5" stroke-width="1.1" fill="none"/>
+<polyline points="150.00,76.00 150.00,119.00 150.00,158.00 150.00,213.00 150.00,268.00 150.00,307.00 150.00,350.00" stroke="#91a6b5" stroke-width="1.1" fill="none"/>
+<polyline points="184.00,76.00 184.00,119.00 184.00,158.00 184.00,213.00 184.00,268.00 184.00,307.00 184.00,350.00" stroke="#91a6b5" stroke-width="1.1" fill="none"/>
+<polyline points="218.00,76.00 218.00,119.00 218.00,158.00 218.00,213.00 218.00,268.00 218.00,307.00 218.00,350.00" stroke="#b04423" stroke-width="3.4" fill="none"/>
+<polyline points="82.00,76.00 116.00,76.00 150.00,76.00 184.00,76.00 218.00,76.00" stroke="#91a6b5" stroke-width="1.3" fill="none"/>
+<circle cx="82.00" cy="76.00" r="4" fill="#0864ad"/>
+<circle cx="116.00" cy="76.00" r="2.3" fill="#476277"/>
+<circle cx="150.00" cy="76.00" r="2.3" fill="#476277"/>
+<circle cx="184.00" cy="76.00" r="2.3" fill="#476277"/>
+<circle cx="218.00" cy="76.00" r="4" fill="#b04423"/>
+<polyline points="82.00,119.00 116.00,119.00 150.00,119.00 184.00,119.00 218.00,119.00" stroke="#91a6b5" stroke-width="1.3" fill="none"/>
+<circle cx="82.00" cy="119.00" r="4" fill="#0864ad"/>
+<circle cx="116.00" cy="119.00" r="2.3" fill="#476277"/>
+<circle cx="150.00" cy="119.00" r="2.3" fill="#476277"/>
+<circle cx="184.00" cy="119.00" r="2.3" fill="#476277"/>
+<circle cx="218.00" cy="119.00" r="4" fill="#b04423"/>
+<polyline points="82.00,158.00 116.00,158.00 150.00,158.00 184.00,158.00 218.00,158.00" stroke="#152f42" stroke-width="2" fill="none"/>
+<circle cx="82.00" cy="158.00" r="4" fill="#0864ad"/>
+<circle cx="116.00" cy="158.00" r="2.3" fill="#476277"/>
+<circle cx="150.00" cy="158.00" r="2.3" fill="#476277"/>
+<circle cx="184.00" cy="158.00" r="2.3" fill="#476277"/>
+<circle cx="218.00" cy="158.00" r="4" fill="#b04423"/>
+<polyline points="82.00,213.00 116.00,213.00 150.00,213.00 184.00,213.00 218.00,213.00" stroke="#152f42" stroke-width="2" fill="none"/>
+<circle cx="82.00" cy="213.00" r="4" fill="#0864ad"/>
+<circle cx="116.00" cy="213.00" r="2.3" fill="#476277"/>
+<circle cx="150.00" cy="213.00" r="2.3" fill="#476277"/>
+<circle cx="184.00" cy="213.00" r="2.3" fill="#476277"/>
+<circle cx="218.00" cy="213.00" r="4" fill="#b04423"/>
+<polyline points="82.00,268.00 116.00,268.00 150.00,268.00 184.00,268.00 218.00,268.00" stroke="#152f42" stroke-width="2" fill="none"/>
+<circle cx="82.00" cy="268.00" r="4" fill="#0864ad"/>
+<circle cx="116.00" cy="268.00" r="2.3" fill="#476277"/>
+<circle cx="150.00" cy="268.00" r="2.3" fill="#476277"/>
+<circle cx="184.00" cy="268.00" r="2.3" fill="#476277"/>
+<circle cx="218.00" cy="268.00" r="4" fill="#b04423"/>
+<polyline points="82.00,307.00 116.00,307.00 150.00,307.00 184.00,307.00 218.00,307.00" stroke="#91a6b5" stroke-width="1.3" fill="none"/>
+<circle cx="82.00" cy="307.00" r="4" fill="#0864ad"/>
+<circle cx="116.00" cy="307.00" r="2.3" fill="#476277"/>
+<circle cx="150.00" cy="307.00" r="2.3" fill="#476277"/>
+<circle cx="184.00" cy="307.00" r="2.3" fill="#476277"/>
+<circle cx="218.00" cy="307.00" r="4" fill="#b04423"/>
+<polyline points="82.00,350.00 116.00,350.00 150.00,350.00 184.00,350.00 218.00,350.00" stroke="#91a6b5" stroke-width="1.3" fill="none"/>
+<circle cx="82.00" cy="350.00" r="4" fill="#0864ad"/>
+<circle cx="116.00" cy="350.00" r="2.3" fill="#476277"/>
+<circle cx="150.00" cy="350.00" r="2.3" fill="#476277"/>
+<circle cx="184.00" cy="350.00" r="2.3" fill="#476277"/>
+<circle cx="218.00" cy="350.00" r="4" fill="#b04423"/>
+<text x="54.00" y="164.00" fill="#152f42" font-size="19" font-weight="600" text-anchor="middle">A</text>
+<text x="54.00" y="219.00" fill="#152f42" font-size="19" font-weight="600" text-anchor="middle">F</text>
+<text x="54.00" y="274.00" fill="#152f42" font-size="19" font-weight="600" text-anchor="middle">B</text>
+<polygon points="355.00,76.00 355.00,119.00 491.00,119.00 491.00,76.00" stroke="none" stroke-width="0" fill="#ffffff"/>
+<polygon points="355.00,119.00 355.00,158.00 491.00,158.00 491.00,119.00" stroke="none" stroke-width="0" fill="#ffffff"/>
+<polygon points="355.00,158.00 400.69,268.31 496.86,172.14 491.00,158.00" stroke="none" stroke-width="0" fill="#e5edf3"/>
+<polygon points="400.69,268.31 511.00,314.00 511.00,178.00 496.86,172.14" stroke="none" stroke-width="0" fill="#e5edf3"/>
+<polygon points="511.00,314.00 552.00,314.00 552.00,178.00 511.00,178.00" stroke="none" stroke-width="0" fill="#ffffff"/>
+<polygon points="552.00,314.00 595.00,314.00 595.00,178.00 552.00,178.00" stroke="none" stroke-width="0" fill="#ffffff"/>
+<polyline points="355.00,76.00 355.00,119.00 355.00,158.00 400.69,268.31 511.00,314.00 552.00,314.00 595.00,314.00" stroke="#0864ad" stroke-width="3.4" fill="none"/>
+<polyline points="389.00,76.00 389.00,119.00 389.00,158.00 424.73,244.27 511.00,280.00 552.00,280.00 595.00,280.00" stroke="#91a6b5" stroke-width="1.1" fill="none"/>
+<polyline points="423.00,76.00 423.00,119.00 423.00,158.00 448.77,220.23 511.00,246.00 552.00,246.00 595.00,246.00" stroke="#91a6b5" stroke-width="1.1" fill="none"/>
+<polyline points="457.00,76.00 457.00,119.00 457.00,158.00 472.82,196.18 511.00,212.00 552.00,212.00 595.00,212.00" stroke="#91a6b5" stroke-width="1.1" fill="none"/>
+<polyline points="491.00,76.00 491.00,119.00 491.00,158.00 496.86,172.14 511.00,178.00 552.00,178.00 595.00,178.00" stroke="#b04423" stroke-width="3.4" fill="none"/>
+<polyline points="355.00,76.00 389.00,76.00 423.00,76.00 457.00,76.00 491.00,76.00" stroke="#91a6b5" stroke-width="1.3" fill="none"/>
+<circle cx="355.00" cy="76.00" r="4" fill="#0864ad"/>
+<circle cx="389.00" cy="76.00" r="2.3" fill="#476277"/>
+<circle cx="423.00" cy="76.00" r="2.3" fill="#476277"/>
+<circle cx="457.00" cy="76.00" r="2.3" fill="#476277"/>
+<circle cx="491.00" cy="76.00" r="4" fill="#b04423"/>
+<polyline points="355.00,119.00 389.00,119.00 423.00,119.00 457.00,119.00 491.00,119.00" stroke="#91a6b5" stroke-width="1.3" fill="none"/>
+<circle cx="355.00" cy="119.00" r="4" fill="#0864ad"/>
+<circle cx="389.00" cy="119.00" r="2.3" fill="#476277"/>
+<circle cx="423.00" cy="119.00" r="2.3" fill="#476277"/>
+<circle cx="457.00" cy="119.00" r="2.3" fill="#476277"/>
+<circle cx="491.00" cy="119.00" r="4" fill="#b04423"/>
+<polyline points="355.00,158.00 389.00,158.00 423.00,158.00 457.00,158.00 491.00,158.00" stroke="#152f42" stroke-width="2" fill="none"/>
+<circle cx="355.00" cy="158.00" r="4" fill="#0864ad"/>
+<circle cx="389.00" cy="158.00" r="2.3" fill="#476277"/>
+<circle cx="423.00" cy="158.00" r="2.3" fill="#476277"/>
+<circle cx="457.00" cy="158.00" r="2.3" fill="#476277"/>
+<circle cx="491.00" cy="158.00" r="4" fill="#b04423"/>
+<polyline points="400.69,268.31 424.73,244.27 448.77,220.23 472.82,196.18 496.86,172.14" stroke="#152f42" stroke-width="2" fill="none"/>
+<circle cx="400.69" cy="268.31" r="4" fill="#0864ad"/>
+<circle cx="424.73" cy="244.27" r="2.3" fill="#476277"/>
+<circle cx="448.77" cy="220.23" r="2.3" fill="#476277"/>
+<circle cx="472.82" cy="196.18" r="2.3" fill="#476277"/>
+<circle cx="496.86" cy="172.14" r="4" fill="#b04423"/>
+<polyline points="511.00,314.00 511.00,280.00 511.00,246.00 511.00,212.00 511.00,178.00" stroke="#152f42" stroke-width="2" fill="none"/>
+<circle cx="511.00" cy="314.00" r="4" fill="#0864ad"/>
+<circle cx="511.00" cy="280.00" r="2.3" fill="#476277"/>
+<circle cx="511.00" cy="246.00" r="2.3" fill="#476277"/>
+<circle cx="511.00" cy="212.00" r="2.3" fill="#476277"/>
+<circle cx="511.00" cy="178.00" r="4" fill="#b04423"/>
+<polyline points="552.00,314.00 552.00,280.00 552.00,246.00 552.00,212.00 552.00,178.00" stroke="#91a6b5" stroke-width="1.3" fill="none"/>
+<circle cx="552.00" cy="314.00" r="4" fill="#0864ad"/>
+<circle cx="552.00" cy="280.00" r="2.3" fill="#476277"/>
+<circle cx="552.00" cy="246.00" r="2.3" fill="#476277"/>
+<circle cx="552.00" cy="212.00" r="2.3" fill="#476277"/>
+<circle cx="552.00" cy="178.00" r="4" fill="#b04423"/>
+<polyline points="595.00,314.00 595.00,280.00 595.00,246.00 595.00,212.00 595.00,178.00" stroke="#91a6b5" stroke-width="1.3" fill="none"/>
+<circle cx="595.00" cy="314.00" r="4" fill="#0864ad"/>
+<circle cx="595.00" cy="280.00" r="2.3" fill="#476277"/>
+<circle cx="595.00" cy="246.00" r="2.3" fill="#476277"/>
+<circle cx="595.00" cy="212.00" r="2.3" fill="#476277"/>
+<circle cx="595.00" cy="178.00" r="4" fill="#b04423"/>
+<text x="334.00" y="163.00" fill="#152f42" font-size="19" font-weight="600" text-anchor="middle">A</text>
+<text x="383.69" y="290.31" fill="#152f42" font-size="19" font-weight="600" text-anchor="middle">F</text>
+<text x="511.00" y="342.00" fill="#152f42" font-size="19" font-weight="600" text-anchor="middle">B</text>
+<polyline points="496.86,172.14 558.00,116.00 611.00,116.00" stroke="#b04423" stroke-width="1.5" fill="none"/>
+<text x="620.00" y="122.00" fill="#b04423" font-size="18" font-weight="600" text-anchor="start">短弧</text>
+<polyline points="400.69,268.31 372.00,321.00 372.00,343.00" stroke="#0864ad" stroke-width="1.5" fill="none"/>
+<text x="372.00" y="368.00" fill="#0864ad" font-size="18" font-weight="600" text-anchor="middle">长弧</text>
+<text x="148.00" y="387.00" fill="#476277" font-size="16" font-weight="400" text-anchor="middle">A、F、B 横跨活动区</text>
+<polyline points="690.00,24.00 690.00,388.00" stroke="#d6e0e7" stroke-width="1.5" fill="none"/>
+<text x="727.00" y="73.00" fill="#152f42" font-size="21" font-weight="600" text-anchor="start">追踪相邻三排</text>
+<text x="727.00" y="117.00" fill="#b04423" font-size="18" font-weight="600" text-anchor="start">短弧 · 折叠</text>
+<text x="727.00" y="145.00" fill="#476277" font-size="16" font-weight="400" text-anchor="start">A 与 B 靠近，F 引导折向。</text>
+<text x="727.00" y="168.00" fill="#476277" font-size="16" font-weight="400" text-anchor="start">留出合拢后能藏住的空间。</text>
+<text x="727.00" y="225.00" fill="#0864ad" font-size="18" font-weight="600" text-anchor="start">长弧 · 展开</text>
+<text x="727.00" y="253.00" fill="#476277" font-size="16" font-weight="400" text-anchor="start">A 到 B 之间形成外轮廓。</text>
+<text x="727.00" y="276.00" fill="#476277" font-size="16" font-weight="400" text-anchor="start">让相邻面共同承担转角。</text>
+<text x="727.00" y="330.00" fill="#152f42" font-size="18" font-weight="600" text-anchor="start">两侧 · 过渡</text>
+<text x="727.00" y="358.00" fill="#476277" font-size="16" font-weight="400" text-anchor="start">同一排线上的点可错位。</text>
+<text x="727.00" y="381.00" fill="#476277" font-size="16" font-weight="400" text-anchor="start">折痕向两侧逐渐变浅。</text>
+</g></svg>

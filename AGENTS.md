@@ -6,6 +6,7 @@
 - Blender 原生点边面建模与 `cage.py`：[skills/ovm-native-mesh/SKILL.md](skills/ovm-native-mesh/SKILL.md)
 - 头部、五官、耳发与角色面型：[skills/ovm-head-face/SKILL.md](skills/ovm-head-face/SKILL.md)
 - 躯干关节、手足尾巴与分层服装：[skills/ovm-body-wardrobe/SKILL.md](skills/ovm-body-wardrobe/SKILL.md)
+- 关节布线、绑骨权重与动态形变（含 `pose_audit.py`）：[skills/ovm-rig-deform/SKILL.md](skills/ovm-rig-deform/SKILL.md)
 - 视觉对照批注与 `check_mesh.py` 验收：[skills/ovm-review/SKILL.md](skills/ovm-review/SKILL.md)
 
 ## 执行约定
@@ -16,7 +17,7 @@
    - **若用户拒绝安装 MCP**：不要强求或重复安装，直接使用本地 Blender 内置的 `bpy`、`bmesh`、修改器、形态键与 `cage.py` 等**无需额外下载**的方式继续完成建模、编辑与出图。
 2. **模型编辑方式（优先 MCP/脚本，可选配合 Computer Use）**：已启用 MCP 时，优先用 Blender GUI 打开目标 `.blend` 工程，通过 MCP 结合 `bpy`、`bmesh`、修改器、形态键与 `cage.py` 实时编辑模型、调整拓扑与视口出图（不只是铺线，覆盖全流程模型编辑）；如果当前 Agent 具备 **Computer Use** 能力，也可按需配合操作 Blender 界面（如启用插件、调整视口显示、处理界面交互）；若未安装或用户拒绝安装 MCP，则全程使用本地 Blender 自带的 `bpy` / `bmesh` 脚本（无需下载任何外部组件）完成。
 3. **坚持原生四边面底线**：不导入第三方成品网格，不调用社区 MCP 里的一键 AI 生成 3D 或外部资产库下载来替代手建模型，不用体素重构或遮挡掩盖裂缝，保留 `examples/` 仅作范例对照。
-4. **双验收交付**：每次关键修改后保存 `.blend` 副本，用同机位视图（或 MCP 视口截屏/渲染）对照原画，并运行 `skills/ovm-review/scripts/check_mesh.py` 汇报实测结果与未覆盖限制。
+4. **双验收交付**：每次关键修改后保存 `.blend` 副本，用同机位视图（或 MCP 视口截屏/渲染）对照原画，并运行 `skills/ovm-review/scripts/check_mesh.py`（涉及绑定/权重/动态形变时配合 `skills/ovm-rig-deform/scripts/pose_audit.py`）汇报实测结果与未覆盖限制。
 
 ## 维护本仓库
 

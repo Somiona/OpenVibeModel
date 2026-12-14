@@ -25,7 +25,7 @@ Say someone notices *"the eyes look off"*, and you discover that locking the eye
 
 ## 1. Where Should Your Change Go?
 
-OpenVibeModel uses **5 flat, `npx skills`-compatible workflow skills** (`skills/<name>/SKILL.md`):
+OpenVibeModel uses **6 flat, `npx skills`-compatible workflow skills** (`skills/<name>/SKILL.md`):
 
 | What You Want to Add or Improve | Location |
 | :--- | :--- |
@@ -33,6 +33,7 @@ OpenVibeModel uses **5 flat, `npx skills`-compatible workflow skills** (`skills/
 | Edit Mode / BMesh / Python native mesh building & `cage.py` | [`skills/ovm-native-mesh/`](../../skills/ovm-native-mesh/SKILL.md) (`SKILL.md` & `scripts/`) |
 | Cranium, eye/mouth loops & blinks, ear seams, hair locks, character archetypes | [`skills/ovm-head-face/`](../../skills/ovm-head-face/SKILL.md) (`SKILL.md` & `references/`) |
 | Bipedal torso/joints, paws/claws, tails, layered clothing & contacts | [`skills/ovm-body-wardrobe/`](../../skills/ovm-body-wardrobe/SKILL.md) (`SKILL.md` & `references/`) |
+| Joint folding topology, 3-to-1 transitions, rigging, weights, corrective shape keys & `pose_audit.py` | [`skills/ovm-rig-deform/`](../../skills/ovm-rig-deform/SKILL.md) (`SKILL.md`, `references/` & `scripts/`) |
 | Visual review, redline-to-cage mapping & `check_mesh.py` QA scripts | [`skills/ovm-review/`](../../skills/ovm-review/SKILL.md) (`SKILL.md`, `references/` & `scripts/`) |
 | Showcase comparisons you have rights to publish (WebP `q90` preferred) | `examples/` ([CC BY-NC-SA 4.0](../../examples/LICENSE)) & [docs/lessons.md](../../docs/lessons.md) |
 | External tutorials, articles, or reference citations | [docs/sources.md](../../docs/sources.md) |

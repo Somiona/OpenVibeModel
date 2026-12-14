@@ -30,4 +30,4 @@
 - [colinurbs 的参考图建模技能](https://github.com/colinurbs/claude-modeling-skills/blob/main/skills/reference-modeling/references/edit-mode-techniques.md)
 - [Scenario 的 Blender 技能目录](https://github.com/scenario-labs/skills/tree/main/skills/dcc/blender)
 
-以上仅作灵感与出处致谢，使用 OpenVibeModel 时不需要下载这些仓库。
+以上仅作灵感与出处致谢，使用 OpenVibeModel 时不需要下载这些仓库，如果对你有帮助也请给他们点个赞。

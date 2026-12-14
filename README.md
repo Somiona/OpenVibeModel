@@ -22,6 +22,12 @@
 
 这组图来自整理技能之前的多轮建模和人工反馈。可在[案例页](examples/snow/README.md)对照开毛、净头和表情。示例只展示图像。新角色从自己的参考图起步。
 
+### 头部拓扑
+
+[![白虎头部四边面布线，上排为正面、斜侧和侧面，下排为耳根、眼睑和口周特写](examples/snow/output/Topology.webp)](examples/snow/output/Topology.webp)
+
+蓝线标出眼睑和眼眶，橙线标出唇缘和吻部。点开[高清原图](examples/snow/output/Topology.webp)可以沿着环线看它们怎样接入面颊。
+
 ## 让 Astra 直接读
 
 下载[仓库 ZIP](https://github.com/Somiona/OpenVibeModel/archive/refs/heads/main.zip) 后解压，或在建模项目旁边运行以下命令。

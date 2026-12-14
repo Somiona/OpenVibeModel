@@ -16,6 +16,12 @@
 
 ![完整外观和净头的正、斜、侧视](output/Face.webp)
 
+## 头部拓扑
+
+[![白虎头部的正面、斜侧和侧面布线，以及耳根、眼睑、口周的局部特写](output/Topology.webp)](output/Topology.webp)
+
+上排从正面转到侧面，沿蓝线看眼尾怎样绕向太阳穴，沿橙线看短吻怎样接入两颊。下排从左到右依次是[耳根](../../skills/techniques/ovm-ears-hair/SKILL.md)、[眨眼中途和张口时的环线](../../skills/techniques/ovm-face-loops/references/patches.md)。这张图来自较早的头部修形阶段，后续版本调整了后脑和耳根的轮廓。
+
 ## 表情
 
 ![不同视线、头部倾斜和口型](output/Expressions.webp)

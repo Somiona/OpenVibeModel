@@ -19,7 +19,7 @@
 
 <br />
 
-[Быстрый старт](#быстрый-старт) &nbsp;·&nbsp; [5 навыков](#5-навыков-рабочего-процесса) &nbsp;·&nbsp; [Кейс Snow](../../examples/snow/README.md) &nbsp;·&nbsp; [Разбор ошибок](../../docs/lessons.md) &nbsp;·&nbsp; [Участие](../../CONTRIBUTING.md)
+[Быстрый старт](#быстрый-старт) &nbsp;·&nbsp; [5 навыков](#5-навыков-рабочего-процесса) &nbsp;·&nbsp; [Кейс Snow](../../examples/snow/README.md) &nbsp;·&nbsp; [Разбор ошибок](../../docs/lessons.md) &nbsp;·&nbsp; [Участие](CONTRIBUTING.ru.md)
 
 </div>
 
@@ -189,6 +189,6 @@ flowchart LR
 | :--- | :--- |
 | **Разбор ошибок** | [docs/lessons.md](../../docs/lessons.md) — реальные кейсы из Snow и [самые востребованные примеры](../../docs/lessons.md#下一批最有用的对照) |
 | **Источники** | [docs/sources.md](../../docs/sources.md) — использованные материалы (навыки работают 100% офлайн) |
-| **Участие** | [CONTRIBUTING.md](../../CONTRIBUTING.md) или [откройте Issue](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |
+| **Участие** | [CONTRIBUTING.ru.md](CONTRIBUTING.ru.md) или [откройте Issue](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |
 | **Код и навыки** | [MIT License](../../LICENSE) (`skills/`, `tools/`, `tests/` и документация) |
 | **Каталог `examples/`** | [CC BY-NC-SA 4.0](../../examples/LICENSE) (весь каталог `examples/`; авторские права на [`examples/snow/`](../../examples/snow/README.md) принадлежат **Gelercatty**) |

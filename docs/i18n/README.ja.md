@@ -19,7 +19,7 @@
 
 <br />
 
-[クイックスタート](#クイックスタート) &nbsp;·&nbsp; [5 つのスキル](#5-つのワークフロースキル) &nbsp;·&nbsp; [白虎サンプル](../../examples/snow/README.md) &nbsp;·&nbsp; [振り返り](../../docs/lessons.md) &nbsp;·&nbsp; [コントリビュート](../../CONTRIBUTING.md)
+[クイックスタート](#クイックスタート) &nbsp;·&nbsp; [5 つのスキル](#5-つのワークフロースキル) &nbsp;·&nbsp; [白虎サンプル](../../examples/snow/README.md) &nbsp;·&nbsp; [振り返り](../../docs/lessons.md) &nbsp;·&nbsp; [コントリビュート](CONTRIBUTING.ja.md)
 
 </div>
 
@@ -189,6 +189,6 @@ flowchart LR
 | :--- | :--- |
 | **失敗と改善の記録** | [docs/lessons.md](../../docs/lessons.md)（白虎プロジェクトの実例と[募集中の比較ケース](../../docs/lessons.md#下一批最有用的对照)） |
 | **参考資料一覧** | [docs/sources.md](../../docs/sources.md)（制作時に参照した公開資料。スキルは完全オフライン） |
-| **コントリビュート** | [CONTRIBUTING.md](../../CONTRIBUTING.md) または [Issue を作成](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |
+| **コントリビュート** | [CONTRIBUTING.ja.md](CONTRIBUTING.ja.md) または [Issue を作成](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |
 | **コード・スキル** | [MIT License](../../LICENSE)（`skills/`・`tools/`・`tests/`・ドキュメント） |
 | **作例・サンプル** | [CC BY-NC-SA 4.0](../../examples/LICENSE)（`examples/` 全体。[`examples/snow/`](../../examples/snow/README.md) の著作権は **Gelercatty** に帰属） |

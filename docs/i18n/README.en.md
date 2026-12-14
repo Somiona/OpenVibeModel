@@ -19,7 +19,7 @@
 
 <br />
 
-[Quick Start](#quick-start) &nbsp;·&nbsp; [The 5 Skills](#the-5-workflow-skills) &nbsp;·&nbsp; [Snow Showcase](../../examples/snow/README.md) &nbsp;·&nbsp; [Lessons Learned](../../docs/lessons.md) &nbsp;·&nbsp; [Contributing](../../CONTRIBUTING.md)
+[Quick Start](#quick-start) &nbsp;·&nbsp; [The 5 Skills](#the-5-workflow-skills) &nbsp;·&nbsp; [Snow Showcase](../../examples/snow/README.md) &nbsp;·&nbsp; [Lessons Learned](../../docs/lessons.md) &nbsp;·&nbsp; [Contributing](CONTRIBUTING.en.md)
 
 </div>
 
@@ -189,6 +189,6 @@ We deeply respect human artists. How a gaze stays alive or why an edge loop turn
 | :--- | :--- |
 | **Lessons Learned** | [docs/lessons.md](../../docs/lessons.md) — real Snow case pitfalls & [most wanted comparisons](../../docs/lessons.md#下一批最有用的对照) |
 | **Study Sources** | [docs/sources.md](../../docs/sources.md) — references consulted during creation (skills run 100% offline) |
-| **Contributing** | [CONTRIBUTING.md](../../CONTRIBUTING.md) or [open an Issue](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |
+| **Contributing** | [CONTRIBUTING.en.md](CONTRIBUTING.en.md) or [open an Issue](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |
 | **Code & Skills License** | [MIT License](../../LICENSE) (`skills/`, `tools/`, `tests/`, and repo docs) |
 | **Examples License** | [CC BY-NC-SA 4.0](../../examples/LICENSE) (all of `examples/`; [`examples/snow/`](../../examples/snow/README.md) copyright **Gelercatty**) |

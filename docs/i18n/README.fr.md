@@ -19,7 +19,7 @@
 
 <br />
 
-[Démarrage rapide](#démarrage-rapide) &nbsp;·&nbsp; [Les 5 skills](#les-5-skills-du-workflow) &nbsp;·&nbsp; [Cas Snow](../../examples/snow/README.md) &nbsp;·&nbsp; [Retours d'expérience](../../docs/lessons.md) &nbsp;·&nbsp; [Contribuer](../../CONTRIBUTING.md)
+[Démarrage rapide](#démarrage-rapide) &nbsp;·&nbsp; [Les 5 skills](#les-5-skills-du-workflow) &nbsp;·&nbsp; [Cas Snow](../../examples/snow/README.md) &nbsp;·&nbsp; [Retours d'expérience](../../docs/lessons.md) &nbsp;·&nbsp; [Contribuer](CONTRIBUTING.fr.md)
 
 </div>
 
@@ -189,6 +189,6 @@ Nous respectons profondément les artistes humains. Savoir comment préserver un
 | :--- | :--- |
 | **Retours d'expérience** | [docs/lessons.md](../../docs/lessons.md) — pièges réels de Snow & [comparaisons recherchées](../../docs/lessons.md#下一批最有用的对照) |
 | **Sources d'étude** | [docs/sources.md](../../docs/sources.md) — références consultées (les skills fonctionnent 100 % hors ligne) |
-| **Contribuer** | [CONTRIBUTING.md](../../CONTRIBUTING.md) ou [ouvrir une Issue](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |
+| **Contribuer** | [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md) ou [ouvrir une Issue](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |
 | **Code & Skills** | [MIT License](../../LICENSE) (`skills/`, `tools/`, `tests/` et documentation) |
 | **Dossier `examples/`** | [CC BY-NC-SA 4.0](../../examples/LICENSE) (tout `examples/` ; droits d'auteur de [`examples/snow/`](../../examples/snow/README.md) : **Gelercatty**) |

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.blend[1-9]*
+/dist/
+/work/
+/ovm-native/
+/eye.blend
+/mesh.json
+/.codex/
+
+# Keep scene files and project archives out of the skill library.
+*.blend
+*.zip

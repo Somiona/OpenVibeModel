@@ -79,8 +79,8 @@ Analyse complète dans l'[étude de cas Snow](../../examples/snow/README.md) et 
 > Pour toute demande de modélisation, retouche ou audit Blender, suivez ces 4 étapes :
 >
 > 1. **Installez ou chargez le skill d'entrée** : exécutez `npx skills add Somiona/OpenVibeModel` pour installer les 5 skills plats ; si vous êtes déjà dans ce dépôt, commencez par [`AGENTS.md`](../../AGENTS.md) et [`skills/ovm-native/SKILL.md`](../../skills/ovm-native/SKILL.md).
-> 2. **Vérifiez l'environnement et le périmètre avant d'agir** : lancez `blender --version` et confirmez la référence ainsi que l'objectif exact (corps entier / tête seule / retouche locale / audit uniquement). Ne devinez pas les spécifications manquantes.
-> 3. **Restez 100 % natif et hors ligne** : construisez des cages en quads éditables dans Blender (Edit Mode, BMesh ou tables Python). **Interdiction** d'importer un modèle tiers, d'appeler une API 3D externe, de faire un voxel remesh ou de cacher un défaut derrière un accessoire.
+> 2. **Vérifiez l'environnement, le périmètre et le double MCP Blender** : lancez `blender --version` et confirmez la référence ainsi que l'objectif exact. Si aucun MCP Blender n'est configuré, demandez l'accord de l'utilisateur et guidez l'installation via [`blender-mcp.md`](../../skills/ovm-native/references/blender-mcp.md) : **MCP officiel** sur le port **`9876`** nommé **`blender-official`**, et **MCP communautaire** (`mcp-for-blender`) sur le port **`9877`** nommé **`blender-community`**.
+> 3. **Ouvrez le `.blend` cible en direct et restez 100 % natif** : ouvrez le projet cible dans Blender pendant la modélisation et combinez MCP + `bpy` / `bmesh` pour éditer le modèle en direct (maillage, topologie, modificateurs, shape keys, poses et rendus ; repli CLI hors ligne possible sans MCP). **Interdiction** d'importer un modèle tiers, d'utiliser les générateurs 3D ou banques d'assets du MCP communautaire à la place des quads natifs, de faire un voxel remesh ou de cacher un défaut derrière un accessoire.
 > 4. **Double validation à chaque jalon** : rendez face / 3/4 / profil à caméra fixe face au concept, puis exécutez `check_mesh.py` d'[`ovm-review`](../../skills/ovm-review/SKILL.md) sur une copie du `.blend`. Rapportez séparément topologie, fidélité visuelle et poses non testées.
 
 ---
@@ -94,6 +94,34 @@ npx skills add Somiona/OpenVibeModel
 ```
 
 Vous obtenez **5 skills plats par étape de workflow** : grâce à leur champ YAML `description`, votre agent ne charge automatiquement que le skill utile, sans encombrer son contexte.
+
+<details>
+<summary><b>Recommandé : configurer le double MCP Blender (officiel <code>9876</code> + communautaire <code>9877</code>) pour éditer en direct</b></summary>
+<br />
+
+Activez les deux extensions sur des ports distincts pour permettre à votre agent d'éditer votre `.blend` ouvert en direct via MCP + `bpy`/`bmesh`, interroger la documentation officielle de l'API Python et capturer le viewport (guide complet et commandes Claude Code / Codex dans [blender-mcp.md](../../skills/ovm-native/references/blender-mcp.md)) :
+
+- **MCP officiel (Blender 5.1+)** : installez l'extension officielle Blender Lab `MCP` sur le port **`9876`**, sous le nom **`blender-official`**.
+- **MCP communautaire (Blender 3.0+)** : exécutez `uvx mcp-for-blender install-addon`, passez le port du panneau latéral `N` sur **`9877`**, et enregistrez-le sous **`blender-community`**.
+
+```json
+{
+  "mcpServers": {
+    "blender-official": {
+      "command": "uvx",
+      "args": ["--from", "git+https://projects.blender.org/lab/blender_mcp.git#subdirectory=mcp", "blender-mcp"],
+      "env": { "BLENDER_MCP_HOST": "localhost", "BLENDER_MCP_PORT": "9876" }
+    },
+    "blender-community": {
+      "command": "uvx",
+      "args": ["mcp-for-blender", "--port", "9877"],
+      "env": { "BLENDER_HOST": "localhost", "BLENDER_PORT": "9877" }
+    }
+  }
+}
+```
+
+</details>
 
 <details>
 <summary>Autres méthodes (skill unique / <code>git clone</code> / export hors ligne)</summary>
@@ -162,7 +190,7 @@ flowchart LR
 
 | Skill | Déclenchement automatique | Contenu principal |
 | :--- | :--- | :--- |
-| [**`ovm-native`**](../../skills/ovm-native/SKILL.md) | Démarrer depuis un concept, planifier, repères | Workflow maître, mesures de référence, diagnostic de forme, topologie |
+| [**`ovm-native`**](../../skills/ovm-native/SKILL.md) | Démarrer depuis un concept, configurer les deux MCP, planifier | Workflow maître, [guide double MCP Blender](../../skills/ovm-native/references/blender-mcp.md), mesures de référence, diagnostic de forme, topologie |
 | [**`ovm-native-mesh`**](../../skills/ovm-native-mesh/SKILL.md) | Construire en quads (Edit Mode, BMesh, Python) | Guide natif étape par étape + utilitaire hors ligne [`cage.py`](../../skills/ovm-native-mesh/scripts/cage.py) |
 | [**`ovm-head-face`**](../../skills/ovm-head-face/SKILL.md) | Tête/visage, clignement, racine d'oreilles, mèches | Crâne, boucles faciales & mi-clignement, oreilles/cheveux, guides Félin / Anime / Museau long / Chibi |
 | [**`ovm-body-wardrobe`**](../../skills/ovm-body-wardrobe/SKILL.md) | Torse/articulations, pattes/queue, vêtements | Ponts articulaires et densité, pattes & queue, vêtements & zones de contact |

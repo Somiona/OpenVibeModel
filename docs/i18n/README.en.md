@@ -79,8 +79,8 @@ Full breakdown in the [Snow Showcase](../../examples/snow/README.md) and [Lesson
 > Whenever a user asks you to model, refine, or audit a character in Blender, follow these 4 steps:
 >
 > 1. **Install or load the entry skill**: Run `npx skills add Somiona/OpenVibeModel` to install the 5 flat workflow skills; if already inside this repository, read [`AGENTS.md`](../../AGENTS.md) and [`skills/ovm-native/SKILL.md`](../../skills/ovm-native/SKILL.md) first.
-> 2. **Check environment & scope before modeling**: Run `blender --version` to verify local Blender access, and confirm the user's reference image(s) and exact scope (full body / head only / localized fix / mesh QA only). Never guess missing specs.
-> 3. **Stay strictly native & offline**: Build editable quad control cages directly in Blender (Edit Mode, BMesh, or Python vertex/face tables). **Never** import ready-made third-party meshes, call external 3D generation APIs, voxel-remesh over flaws, or hide gaps behind props.
+> 2. **Check environment, scope & dual Blender MCP**: Run `blender --version` to verify local Blender access and confirm the reference image(s) plus exact scope (full body / head only / localized fix / mesh QA). If Blender MCP is not set up yet, ask for consent and guide installation via [`blender-mcp.md`](../../skills/ovm-native/references/blender-mcp.md): **Official MCP** on port **`9876`** named **`blender-official`**, and **Community MCP** (`mcp-for-blender`) on port **`9877`** named **`blender-community`**.
+> 3. **Open the target `.blend` live & stay strictly native**: Open the target `.blend` project in Blender during modeling and combine MCP with `bpy` / `bmesh` to interactively edit meshes, topology, modifiers, shape keys, poses, and renders (falls back cleanly to headless CLI without MCP). **Never** import ready-made third-party meshes, use community MCP's one-click AI 3D generators or asset-library downloads in place of native quads, voxel-remesh over flaws, or hide gaps behind props.
 > 4. **Run dual verification every iteration**: Render matching front / 3/4 / side views against the concept art, and run `check_mesh.py` from [`ovm-review`](../../skills/ovm-review/SKILL.md) on a saved copy of the `.blend`. Report topology stats, visual fidelity, and untested poses separately.
 
 ---
@@ -94,6 +94,34 @@ npx skills add Somiona/OpenVibeModel
 ```
 
 This installs **5 flat, workflow-scoped skills** with clean YAML `description` frontmatter — your agent auto-triggers only the skill it needs (modeling a head, fixing ear seams, or auditing a `.blend`) without bloating its context window.
+
+<details>
+<summary><b>Recommended: Set up dual Blender MCP (Official <code>9876</code> + Community <code>9877</code>) for live project editing</b></summary>
+<br />
+
+Run both add-ons on separate ports so your agent can attach directly to your open `.blend` window, edit models live via MCP + `bpy`/`bmesh`, query official Blender Python API docs, and capture viewport views (full guide & Claude Code / Codex commands in [blender-mcp.md](../../skills/ovm-native/references/blender-mcp.md)):
+
+- **Official MCP (Blender 5.1+)**: Install the official Blender Lab `MCP` extension on port **`9876`** and register it as **`blender-official`**.
+- **Community MCP (Blender 3.0+)**: Run `uvx mcp-for-blender install-addon`, change its port in the 3D Viewport `N` sidebar to **`9877`**, and register it as **`blender-community`**.
+
+```json
+{
+  "mcpServers": {
+    "blender-official": {
+      "command": "uvx",
+      "args": ["--from", "git+https://projects.blender.org/lab/blender_mcp.git#subdirectory=mcp", "blender-mcp"],
+      "env": { "BLENDER_MCP_HOST": "localhost", "BLENDER_MCP_PORT": "9876" }
+    },
+    "blender-community": {
+      "command": "uvx",
+      "args": ["mcp-for-blender", "--port", "9877"],
+      "env": { "BLENDER_HOST": "localhost", "BLENDER_PORT": "9877" }
+    }
+  }
+}
+```
+
+</details>
 
 <details>
 <summary>Other installation options (single skill / <code>git clone</code> / offline export)</summary>
@@ -162,7 +190,7 @@ flowchart LR
 
 | Skill | Auto-Trigger Scope | What's Inside |
 | :--- | :--- | :--- |
-| [**`ovm-native`**](../../skills/ovm-native/SKILL.md) | Starting from reference sheets, planning edits, coordinates | Master workflow, reference anchors, visual judgment, topology rules |
+| [**`ovm-native`**](../../skills/ovm-native/SKILL.md) | Starting from reference sheets, dual-MCP setup, planning edits | Master workflow, [dual Blender MCP live-editing guide](../../skills/ovm-native/references/blender-mcp.md), reference anchors, visual judgment, topology rules |
 | [**`ovm-native-mesh`**](../../skills/ovm-native-mesh/SKILL.md) | Building native quads via Edit Mode, BMesh, or Python | Step-by-step native mesh guide + offline [`cage.py`](../../skills/ovm-native-mesh/scripts/cage.py) |
 | [**`ovm-head-face`**](../../skills/ovm-head-face/SKILL.md) | Head/face shaping, blink clipping, ear seams, hair locks | Cranium, eye/mouth loops & mid-blink fixes, ears/hair, Feline / Anime / Long-Muzzle / Chibi guides |
 | [**`ovm-body-wardrobe`**](../../skills/ovm-body-wardrobe/SKILL.md) | Bipedal torso/joints, paws/claws, tails, layered clothing | Joint bridges & density stepping, paws & tails, layered garments & contact zones |

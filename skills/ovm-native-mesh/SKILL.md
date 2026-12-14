@@ -17,6 +17,14 @@ description: 在 Blender 中从空网格逐点建边、挤出面带、按索引�
 | 接到另一条线 | 标端点、分配段数，用桥接循环边。闭环检查起始错位和扭转 | 沿一条纵线走到底，找出第一个偏离标志的位置 |
 | 补另一半 | 物体原点对准局部对称面，X 镜像启用合并和限位。只将设计中线贴到 X=0 | 中线无双面，唇中和睑缘的开口仍在。保留非对称造型 |
 
+## 用 MCP 结合 `bpy` 在 Blender 中实时编辑模型
+
+建模或修形过程中，推荐直接用 **Blender 界面打开目标 `.blend` 项目**，并通过已配置的 **`blender-official`（9876）** 或 **`blender-community`（9877）** MCP 执行 `bpy` / `bmesh` 代码来实时编辑模型（环境安装与端口配置见 [Blender 双 MCP 指南](../ovm-native/references/blender-mcp.md)）：
+
+- 不仅用于从零铺点起线与改布线，也适用于实时挪点调形、切分/焊接接缝、配置修改器（Mirror / Subdivision / Solidify）、制作与微调形态键（Shape Keys）、调整姿态/相机以及多角度截屏复看。
+- 遇到不确定的 Blender Python API 时，优先查 `blender-official` 内建的 API 文档工具，避免用错版本参数；大改前先另存版本快照，切回物体模式后再保存磁盘文件。
+- 严禁借用社区 MCP 的第三方模型下载或一键 AI 生成 3D 接口来替代原生四边面编辑。
+
 ## 用脚本表达同样的动作
 
 [随附脚本](scripts/cage.py) 的 `Cage.row` 返回点索引，`bridge` 连接两排，`mirror_x` 按显式中线生成对侧，`to_object` 创建 Blender 原生网格。开链、闭环、边数不等和共享端点的判断见 [拓扑与分区](../ovm-native/references/topology.md)。

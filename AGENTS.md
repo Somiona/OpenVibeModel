@@ -2,7 +2,7 @@
 
 接到按参考图在 Blender 中建模、局部修形或网格质检的任务时，优先从 [ovm-native](skills/ovm-native/SKILL.md) 开始，按当前任务只加载需要的技能与参考文档：
 
-- 总工作流、读图与拓扑基础：[skills/ovm-native/SKILL.md](skills/ovm-native/SKILL.md)
+- 总工作流、读图、拓扑基础与双 MCP 联动：[skills/ovm-native/SKILL.md](skills/ovm-native/SKILL.md)（MCP 配置见 [blender-mcp.md](skills/ovm-native/references/blender-mcp.md)）
 - Blender 原生点边面建模与 `cage.py`：[skills/ovm-native-mesh/SKILL.md](skills/ovm-native-mesh/SKILL.md)
 - 头部、五官、耳发与角色面型：[skills/ovm-head-face/SKILL.md](skills/ovm-head-face/SKILL.md)
 - 躯干关节、手足尾巴与分层服装：[skills/ovm-body-wardrobe/SKILL.md](skills/ovm-body-wardrobe/SKILL.md)
@@ -10,9 +10,12 @@
 
 ## 执行约定
 
-1. 先确认本地 `blender` 可执行、用户已给出参考图和任务边界（新建全身 / 只做头部 / 局部修形 / 仅做网格质检），在用户自己的项目目录中操作。
-2. 坚持纯离线原生四边面建模，不导入第三方成品网格，不用体素重构或遮挡掩盖裂缝，保留 `examples/` 仅作范例对照。
-3. 每次关键修改后，用同机位视图对照原画，并在副本上运行 `skills/ovm-review/scripts/check_mesh.py` 汇报实测结果与未覆盖限制。
+1. **环境与双 MCP 引导**：先确认本地 `blender` 可执行、用户已给出参考图和任务边界（新建全身 / 只做头部 / 局部修形 / 仅做网格质检），在用户自己的项目目录中操作。若尚未配置 Blender MCP 且用户希望实时交互建模，按 [blender-mcp.md](skills/ovm-native/references/blender-mcp.md) 征得用户同意后协助安装：
+   - **官方 MCP**（Blender 5.1+）：Blender 端端口开到 **`9876`**，MCP 客户端配置名为 **`blender-official`**（`BLENDER_MCP_PORT=9876`）。
+   - **社区 MCP**（`mcp-for-blender`）：Blender 端端口调到 **`9877`**，MCP 客户端配置名为 **`blender-community`**（`--port 9877` / `BLENDER_PORT=9877`）。
+2. **用 Blender 打开目标项目实时编辑**：建模或修形过程中，优先用 Blender GUI 打开目标 `.blend` 工程，通过 MCP 结合 `bpy`、`bmesh`、修改器、形态键与 `cage.py` 实时编辑模型、调整拓扑与视口出图（不只是铺线，覆盖全流程模型编辑）；无 MCP 时也可回退至纯离线 CLI 模式。
+3. **坚持原生四边面底线**：不导入第三方成品网格，不调用社区 MCP 里的一键 AI 生成 3D 或外部资产库下载来替代手建模型，不用体素重构或遮挡掩盖裂缝，保留 `examples/` 仅作范例对照。
+4. **双验收交付**：每次关键修改后保存 `.blend` 副本，用同机位视图（或 MCP 视口截屏/渲染）对照原画，并运行 `skills/ovm-review/scripts/check_mesh.py` 汇报实测结果与未覆盖限制。
 
 ## 维护本仓库
 

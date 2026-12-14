@@ -11,6 +11,7 @@ description: 根据角色参考图在 Blender 中用原生点、边、面从零�
 
 | 阶段 / 任务 | 对应技能或文档 | 什么时候读 |
 | --- | --- | --- |
+| Blender 双 MCP 配置与实时编辑 | [blender-mcp.md](references/blender-mcp.md) | 引导用户安装 `blender-official`（9876）与 `blender-community`（9877），用 Blender 打开目标项目结合 MCP + `bpy` 实时编辑模型 |
 | 读图与坐标约束 | [reference.md](references/reference.md) | 从单图、设定表或多视图提取锚点、深度线索与不确定区 |
 | 造型判断与隔离 | [judgment.md](references/judgment.md) | 判断失真来自视角、比例、体积、拓扑还是附件 |
 | 拓扑与分区规则 | [topology.md](references/topology.md) | 规划开口、面带、桥接、镜像、极点与封口 |
@@ -21,6 +22,7 @@ description: 根据角色参考图在 Blender 中用原生点、边、面从零�
 
 ## 先确认该做什么
 
+- **准备 Blender 与 MCP（推荐实时联动）**　优先检查 `blender --version` 以及是否已连通 `blender-official`（端口 `9876`）和 `blender-community`（端口 `9877`）。尚未配置且用户希望实时查看/协作时，按 [Blender 双 MCP 指南](references/blender-mcp.md) 征得同意后协助安装配置。开工时用 Blender 打开目标 `.blend` 项目，结合 MCP 与 `bpy`/`bmesh` 实时编辑模型（建网、布线、调形、修改器、形态键、姿态与出图）；若未启用 MCP，也可全程用后台 CLI 离线完成。
 - **新建**　看用户给的图。按 [读图与测量](references/reference.md) 确定主视图、姿态、保留特征和看不见的部分。多张图按用途分工。手绘中有冲突的点保留各自的证据。
 - **修形**　先查当前工作副本、视角和已认可版本。对照 [视觉复查与批注](../ovm-review/references/visual-review.md) 圈定改动区与保护区。保留手改和原文件。只要求分析时停在观察与建议。
 - 只有单张图时，把深度、背面和被遮挡的结构写成可回退的假设。先试最小改动，在转面中检查。可逆的取舍自行推进。看不到参考图时明确缺了哪一张。没有 Blender 时可以交付构建脚本并写清未经运行。
@@ -40,7 +42,7 @@ description: 根据角色参考图在 Blender 中用原生点、边、面从零�
 
 1. **定大形**　先画重心、头胸骨盆朝向和负形。头部任务直接从颅面开始。把剪影转折落成少量空间点，标出中线和横截面。见 [造型判断](references/judgment.md)、[颅顶到颈根](../ovm-head-face/references/cranium.md)。
 2. **从点起线**　用 [原生网格操作](../ovm-native-mesh/SKILL.md) 放点、连开链和闭环。正面给宽高，侧面给深度，斜侧检查遮挡。边界和端点先命名，标出带运动的开口、需共享的接口和独立附件。
-3. **从线铺面**　按 [拓扑与分区](references/topology.md) 配段、复用索引、桥接和封面。可用 Blender 编辑模式、BMesh 或明确的顶点与面表。镜像、引导曲线和细分辅助编辑。保留可编辑的基础网格。避免导入成品、自动生成三维网格、体素重构或用遮挡盖住断面。
+3. **从线铺面与实时编辑**　按 [拓扑与分区](references/topology.md) 配段、复用索引、桥接和封面。可直接用 Blender 打开目标 `.blend`，通过 `blender-official`（9876）/ `blender-community`（9877）结合 `bpy`、`bmesh`、修改器、形态键或顶点表实时编辑模型，也可用后台脚本离线构建。镜像、引导曲线和细分辅助编辑。保留可编辑的基础网格。避免导入成品、自动生成三维网格、体素重构或用遮挡盖住断面。
 4. **分部位做**　头部转入 [头部与面型](../ovm-head-face/SKILL.md)（眼口环线接入颅面，净头成立后再加耳根和毛发）。全身转入 [身体与服装](../ovm-body-wardrobe/SKILL.md)（躯干关节 → 手足尾巴 → 衣服配件）。只建用户要求的范围。
 5. **每个关键版本回看**　用 [视觉复查与批注](../ovm-review/references/visual-review.md) 对照同一机位的原画、净形、开层和线框。把最影响相似度的问题先改一次，再看斜侧、背面和局部动作。大形偏差回到截面，只有细分后夹痕才查邻排，只有遮挡时变样就先改对应层。
 6. **另存并回读**　用 [验收与网格质检](../ovm-review/SKILL.md) 区分底笼、求值和设计开口。在副本上试目标动作的中间态。交付请求的工程、便于判断的实际视图和简短结论。说明哪些结构是推断、哪些状态已测，未覆盖的保留为限制。完整绑定、材质生产、成片与引擎流程按另外的需求处理。

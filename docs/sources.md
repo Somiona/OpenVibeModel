@@ -10,6 +10,7 @@
 | 短吻、颊毛和耳根如何一起读 | [人形猫角色制作拆解](https://80.lv/articles/sculpting-and-grooming-a-humanoid-cat-character-with-zbrush-and-xgen)、[Mayu 展示](https://mayu.azuki.tech/)、[虎山展示](https://booth.pm/ja/items/3446962) | 只观察造型、遮挡和层次，按[本项目的兽面方法](../skills/ovm-head-face/references/feline-kemono.md)重新设计几何 |
 | 后脑与颈部如何分区 | [OpenStax 颅骨分区](https://openstax.org/books/anatomy-and-physiology/pages/7-2-the-skull)、[Blender Studio 头部重拓扑](https://studio.blender.org/training/stylized-character-workflow/8-retopo-head/) | [枕部和颈根分开调整](../skills/ovm-head-face/references/cranium.md)。人类结构只辅助理解转折 |
 | 块面毛为何显得重复 | [80 Level 风格化毛发](https://80.lv/articles/guide-sculpting-stylized-hair-in-zbrush)、左旋葡萄酸的[头部](https://www.bilibili.com/video/BV1aH5a6EE4Q/)与[毛发分集](https://www.bilibili.com/video/BV1kP5e6BEsQ/) | 用[发流和变截面](../skills/ovm-head-face/references/ears-hair.md)控制大小组。视频只核对了分集信息 |
+| Coding Agent 实时连接 Blender 窗口编辑模型与查 API | Blender Lab 官方 [MCP Server](https://www.blender.org/lab/mcp-server/)（[源码仓库](https://projects.blender.org/lab/blender_mcp)）、社区 [mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | 整理为 [双 MCP 配置与实时编辑指南](../skills/ovm-native/references/blender-mcp.md)（`blender-official` 端口 9876 + `blender-community` 端口 9877） |
 
 ## 其他技能的启发
 

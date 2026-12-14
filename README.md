@@ -79,8 +79,8 @@
 > 接到用户的 Blender 角色建模、局部修形或网格体检请求后，请严格按以下 4 步执行：
 >
 > 1. **装技能或直读入口**：运行 `npx skills add Somiona/OpenVibeModel` 安装全部 5 个平级工作流技能；若已在本仓库目录内，先读 [`AGENTS.md`](AGENTS.md) 与 [`skills/ovm-native/SKILL.md`](skills/ovm-native/SKILL.md)。
-> 2. **开工前先验环境与边界**：运行 `blender --version` 确认本地 Blender 可执行，并确认用户已给出参考图与范围（新建全身 / 只做头部 / 局部修形 / 仅做质检），不要凭空猜需求。
-> 3. **严守原生四边面底线**：纯离线用 Blender 编辑模式、BMesh 或 Python 顶点表搭建可编辑控制笼——**禁止**导入现成第三方模型、调用外部 3D 生成 API、体素重构（Remesh）或拿饰品遮盖裂缝。
+> 2. **开工前验环境并引导配置双 MCP**：运行 `blender --version` 确认本地 Blender 可执行，并确认参考图与任务范围（新建全身 / 只做头部 / 局部修形 / 仅做质检）。若未配置 Blender MCP，按 [`blender-mcp.md`](skills/ovm-native/references/blender-mcp.md) 征得同意后协助用户安装：**官方 MCP** 端口开到 **`9876`**、配置名为 **`blender-official`**；**社区 MCP**（`mcp-for-blender`）端口调到 **`9877`**、配置名为 **`blender-community`**。
+> 3. **打开目标项目实时编辑，严守原生四边面底线**：建模过程中用 Blender 界面打开目标 `.blend` 工程，可结合 MCP 与 `bpy` / `bmesh` 实时编辑模型（建网、布线、调形、修改器、形态键、姿态与截屏，无 MCP 时也可退回纯离线 CLI）。**禁止**导入现成第三方模型、调用社区 MCP 内的一键 3D 生成或外部素材库下载、体素重构（Remesh）或拿饰品遮盖裂缝。
 > 4. **每轮必做双验收**：渲染同机位正/斜/侧视图与原画对照，并在 `.blend` 副本上跑 [`ovm-review`](skills/ovm-review/SKILL.md) 里的 `check_mesh.py`，分开汇报拓扑统计、视觉相似度与未测试姿势。
 
 ---
@@ -94,6 +94,36 @@ npx skills add Somiona/OpenVibeModel
 ```
 
 这会安装 **5 个按工作流拆分的平级技能**。每个技能自带清晰的 YAML `description` 触发条件——日常聊天直接提建模、修耳根或检查 `.blend` 拓扑时，Agent 会按需自动加载，不会把整套文档硬塞进上下文。
+
+<details>
+<summary><b>推荐联动：配置 Blender 双 MCP（官方 <code>9876</code> + 社区 <code>9877</code>，打开目标项目实时编辑模型）</b></summary>
+<br />
+
+在 Blender 中同时开启两个插件并错开端口，Agent 就能直接连上你打开的 `.blend` 窗口，用 MCP 结合 `bpy` / `bmesh` 实时编辑模型、查 Blender Python API 文档并多角度截屏（完整安装与 Claude Code / Codex 命令见 [blender-mcp.md](skills/ovm-native/references/blender-mcp.md)）：
+
+- **官方 MCP（Blender 5.1+）**：安装 Blender Lab 官方 `MCP` 扩展，端口设为 **`9876`**，MCP 配置名 **`blender-official`**。
+- **社区 MCP（Blender 3.0+）**：运行 `uvx mcp-for-blender install-addon` 安装并在 3D 视口 `N` 面板将端口改为 **`9877`**，MCP 配置名 **`blender-community`**。
+
+```json
+{
+  "mcpServers": {
+    "blender-official": {
+      "command": "uvx",
+      "args": ["--from", "git+https://projects.blender.org/lab/blender_mcp.git#subdirectory=mcp", "blender-mcp"],
+      "env": { "BLENDER_MCP_HOST": "localhost", "BLENDER_MCP_PORT": "9876" }
+    },
+    "blender-community": {
+      "command": "uvx",
+      "args": ["mcp-for-blender", "--port", "9877"],
+      "env": { "BLENDER_HOST": "localhost", "BLENDER_PORT": "9877" }
+    }
+  }
+}
+```
+
+> 也可以直接对 Agent 说：“按 OpenVibeModel 的 `blender-mcp.md` 帮我配置好 `blender-official`（9876）和 `blender-community`（9877）。”
+
+</details>
 
 <details>
 <summary>更多安装方式（单技能安装 / <code>git clone</code> / 离线导出包）</summary>
@@ -162,7 +192,7 @@ flowchart LR
 
 | 技能 | 自动触发场景 | 核心内容 |
 | :--- | :--- | :--- |
-| [**`ovm-native`**](skills/ovm-native/SKILL.md) | 拿到参考图规划建模、定坐标与整体修形 | 总工作流、读图与空间约束、造型隔离判断、拓扑与分区规则 |
+| [**`ovm-native`**](skills/ovm-native/SKILL.md) | 拿到参考图规划建模、配双 MCP、定坐标与整体修形 | 总工作流、[Blender 双 MCP 实时编辑指南](skills/ovm-native/references/blender-mcp.md)、读图约束、造型判断与拓扑规则 |
 | [**`ovm-native-mesh`**](skills/ovm-native-mesh/SKILL.md) | 用编辑模式 / BMesh / Python 铺面、桥接与镜像 | 原生建网实操指南、可离线运行的 [`cage.py`](skills/ovm-native-mesh/scripts/cage.py) |
 | [**`ovm-head-face`**](skills/ovm-head-face/SKILL.md) | 建头、修脸、眨眼穿模、耳根折痕、毛束与面型 | 颅面后脑、眼口环线与半眨眼修正、耳根毛束、猫科 / 动漫 / 长吻 / Q 版面型 |
 | [**`ovm-body-wardrobe`**](skills/ovm-body-wardrobe/SKILL.md) | 建双足躯干四肢、关节夹面、手爪尾巴、服装穿插 | 关节桥接与增线算例、手足肉垫与尾巴、分层衣物与接触区处理 |

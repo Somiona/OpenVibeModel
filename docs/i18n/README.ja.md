@@ -79,8 +79,8 @@
 > ユーザーから Blender のキャラクターモデリング・局所修正・メッシュ検査を依頼されたら、次の 4 ステップを徹底してください：
 >
 > 1. **まずスキルを導入または読み込む**：`npx skills add Somiona/OpenVibeModel` で 5 つのフラットスキルを導入します。すでに本リポジトリ内なら [`AGENTS.md`](../../AGENTS.md) と [`skills/ovm-native/SKILL.md`](../../skills/ovm-native/SKILL.md) を最初に読んでください。
-> 2. **着手前に環境と範囲を確認する**：`blender --version` でローカル Blender を確認し、参考画像と作業範囲（全身 / 頭部のみ / 局所修正 / 検査のみ）をユーザーに確認すること。推測だけで進めない。
-> 3. **オフライン・ネイティブ四角面を厳守する**：Blender の編集モード・BMesh・Python 頂点テーブルで編集可能なコントロールケージを構築してください。既成モデルのインポート、外部 3D 生成 API、ボクセルリメッシュ、小物で隙間を隠す対処は**禁止**です。
+> 2. **着手前に環境・範囲とデュアル MCP を確認する**：`blender --version` と参考画像・作業範囲を確認すること。Blender MCP が未導入なら [`blender-mcp.md`](../../skills/ovm-native/references/blender-mcp.md) に沿ってユーザーの同意を得たうえで導入を支援します：**公式 MCP** はポート **`9876`**・設定名 **`blender-official`**、**コミュニティ MCP**（`mcp-for-blender`）はポート **`9877`**・設定名 **`blender-community`**。
+> 3. **対象プロジェクトを Blender で開いて直接編集し、四角面原則を厳守する**：制作中は対象 `.blend` を Blender で開き、MCP と `bpy` / `bmesh` を組み合わせてモデル編集（メッシュ構築・トポロジ調整・モディファイア・シェイプキー・ポーズ・撮影）を進めます（MCP なしでも CLI 単独で動作可）。既成モデル読込、コミュニティ MCP 内のワンクリック 3D 生成や外部アセット取得による代用、ボクセルリメッシュ、小物で隙間を隠す対処は**禁止**です。
 > 4. **各マイルストーンで二重検証する**：正面・斜め・側面を同一カメラで設定画と比較し、別名保存した `.blend` で [`ovm-review`](../../skills/ovm-review/SKILL.md) の `check_mesh.py` を実行します。トポロジ統計・再現度・未検証ポーズは分けて報告してください。
 
 ---
@@ -94,6 +94,34 @@ npx skills add Somiona/OpenVibeModel
 ```
 
 ワークフロー別に整理された **5 つのフラットなスキル** が入り、YAML の `description` により必要なスキルだけが会話内容から自動トリガーされます。
+
+<details>
+<summary><b>おすすめ連携：Blender デュアル MCP 設定（公式 <code>9876</code> + コミュニティ <code>9877</code> でリアルタイム編集）</b></summary>
+<br />
+
+2 つのアドオンを別ポートで起動しておくと、開いている `.blend` に対してエージェントが MCP + `bpy`/`bmesh` で直接モデル編集・API 検索・ビューポート撮影を行えます（詳細手順と Claude Code / Codex 用コマンドは [blender-mcp.md](../../skills/ovm-native/references/blender-mcp.md)）：
+
+- **公式 MCP（Blender 5.1+）**：Blender Lab 公式 `MCP` 拡張をポート **`9876`** で起動し、設定名 **`blender-official`** で登録。
+- **コミュニティ MCP（Blender 3.0+）**：`uvx mcp-for-blender install-addon` で導入し、3D ビューの `N` パネルでポートを **`9877`** に変更して **`blender-community`** として登録。
+
+```json
+{
+  "mcpServers": {
+    "blender-official": {
+      "command": "uvx",
+      "args": ["--from", "git+https://projects.blender.org/lab/blender_mcp.git#subdirectory=mcp", "blender-mcp"],
+      "env": { "BLENDER_MCP_HOST": "localhost", "BLENDER_MCP_PORT": "9876" }
+    },
+    "blender-community": {
+      "command": "uvx",
+      "args": ["mcp-for-blender", "--port", "9877"],
+      "env": { "BLENDER_HOST": "localhost", "BLENDER_PORT": "9877" }
+    }
+  }
+}
+```
+
+</details>
 
 <details>
 <summary>その他の導入方法（単体導入 / <code>git clone</code> / オフライン出力）</summary>
@@ -162,7 +190,7 @@ flowchart LR
 
 | スキル | 自動トリガー場面 | 主な内容 |
 | :--- | :--- | :--- |
-| [**`ovm-native`**](../../skills/ovm-native/SKILL.md) | 設定画からの新規設計、全体修正、座標設計 | メインワークフロー、参考図の計測、造形判断、トポロジ原則 |
+| [**`ovm-native`**](../../skills/ovm-native/SKILL.md) | 設定画からの新規設計、デュアル MCP 設定、全体修正 | メインワークフロー、[Blender デュアル MCP 連携ガイド](../../skills/ovm-native/references/blender-mcp.md)、参考図の計測、造形判断、トポロジ原則 |
 | [**`ovm-native-mesh`**](../../skills/ovm-native-mesh/SKILL.md) | 編集モード・BMesh・Python での面張りやミラー | ネイティブ構築手順、オフライン動作する [`cage.py`](../../skills/ovm-native-mesh/scripts/cage.py) |
 | [**`ovm-head-face`**](../../skills/ovm-head-face/SKILL.md) | 頭部・顔、まばたき貫通、耳根段差、房髪、顔型 | 頭蓋・後頭部、目口ループと半閉じ補正、耳と髪、猫科ケモノ / アニメ / 長マズル / ちび指針 |
 | [**`ovm-body-wardrobe`**](../../skills/ovm-body-wardrobe/SKILL.md) | 二足体幹と関節、肉球・爪・尻尾、服の貫通対策 | 関節の橋渡しと辺数調整、手足と尻尾、レイヤー衣装と干渉エリア対策 |

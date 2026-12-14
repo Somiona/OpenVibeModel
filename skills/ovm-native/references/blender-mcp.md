@@ -120,6 +120,14 @@ env = { BLENDER_HOST = "localhost", BLENDER_PORT = "9877" }
 
 ## 第二步：建模中用 Blender 打开目标项目 + MCP 结合 `bpy` 编辑模型
 
+### 操作方式优先级
+
+1. **首选 MCP + `bpy` / `bmesh` / 脚本**：建网、改布线、调顶点坐标、配置修改器、做形态键、批量保存副本与跑 `check_mesh.py` 质检，一律优先通过 `blender-official`（9876）/ `blender-community`（9877）或 Blender Python 脚本执行——精度高、可复现、可回退。
+2. **可选配合 Computer Use 操作 Blender GUI**：如果当前 Agent 具备 **Computer Use**（桌面/窗口 GUI 控制）能力，可作为补充手段操作已打开的 Blender 窗口，例如：
+   - 协助在 `Edit → Preferences → Add-ons` 中启用插件、把社区 MCP 端口改为 `9877` 并点击启动服务；
+   - 在 3D 视口中切换着色/线框/透视显示、旋转角度实时观察模型、或处理只能通过界面交互完成的弹窗与操作；
+   - 遇到可通过 MCP/`bpy` 或脚本精确完成的几何编辑时，仍优先回到 MCP 与脚本。
+
 1. **用 Blender 界面打开目标项目**
    - 修已有模型：启动 Blender GUI 打开目标工程（例如 `blender path/to/target.blend &`），或在已打开的 Blender 中确认当前文件路径就是目标工程（可先另存一个工作副本，防止误覆盖已认可版本）。
    - 新建模型：在用户指定项目目录新建并保存初始 `.blend`（如 `character_v01.blend`），让用户能在 Blender 视口里实时看到每一轮模型演化。

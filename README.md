@@ -80,7 +80,7 @@
 >
 > 1. **装技能或直读入口**：运行 `npx skills add Somiona/OpenVibeModel` 安装全部 5 个平级工作流技能；若已在本仓库目录内，先读 [`AGENTS.md`](AGENTS.md) 与 [`skills/ovm-native/SKILL.md`](skills/ovm-native/SKILL.md)。
 > 2. **开工前验环境并引导配置双 MCP**：运行 `blender --version` 确认本地 Blender 可执行，并确认参考图与任务范围（新建全身 / 只做头部 / 局部修形 / 仅做质检）。若未配置 Blender MCP，按 [`blender-mcp.md`](skills/ovm-native/references/blender-mcp.md) 征得同意后协助用户安装：**官方 MCP** 端口开到 **`9876`**、配置名为 **`blender-official`**；**社区 MCP**（`mcp-for-blender`）端口调到 **`9877`**、配置名为 **`blender-community`**。
-> 3. **打开目标项目实时编辑，严守原生四边面底线**：建模过程中用 Blender 界面打开目标 `.blend` 工程，可结合 MCP 与 `bpy` / `bmesh` 实时编辑模型（建网、布线、调形、修改器、形态键、姿态与截屏，无 MCP 时也可退回纯离线 CLI）。**禁止**导入现成第三方模型、调用社区 MCP 内的一键 3D 生成或外部素材库下载、体素重构（Remesh）或拿饰品遮盖裂缝。
+> 3. **打开目标项目实时编辑，严守原生四边面底线**：建模过程中用 Blender 界面打开目标 `.blend` 工程，**优先通过 MCP 结合 `bpy` / `bmesh` 或脚本**实时编辑模型（建网、布线、调形、修改器、形态键、姿态与截屏，无 MCP 时也可退回纯离线 CLI）；若具备 **Computer Use** 能力，可按需配合操作 Blender GUI（如启用插件、调端口或视口交互）。**禁止**导入现成第三方模型、调用社区 MCP 内的一键 3D 生成或外部素材库下载、体素重构（Remesh）或拿饰品遮盖裂缝。
 > 4. **每轮必做双验收**：渲染同机位正/斜/侧视图与原画对照，并在 `.blend` 副本上跑 [`ovm-review`](skills/ovm-review/SKILL.md) 里的 `check_mesh.py`，分开汇报拓扑统计、视觉相似度与未测试姿势。
 
 ---

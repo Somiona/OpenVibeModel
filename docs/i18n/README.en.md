@@ -1,0 +1,194 @@
+<div align="center">
+
+# OpenVibeModel
+
+**Teach any AI Coding Agent to build clean, editable 3D character meshes in Blender — vertex by vertex, edge by edge, quad by quad.**
+
+<sub>100% offline native quad workflow · Works with Claude Code / Codex / Cursor / Antigravity / Astra 6.3 · Install via <code>npx skills</code></sub>
+
+<br />
+
+[![Code & Skills: MIT](https://img.shields.io/badge/Code%20%26%20Skills-MIT-2563eb?style=flat-square)](../../LICENSE)
+[![Examples: CC BY-NC-SA 4.0](https://img.shields.io/badge/Examples-CC%20BY--NC--SA%204.0-64748b?style=flat-square)](../../examples/LICENSE)
+[![npx skills](https://img.shields.io/badge/npx%20skills-5%20skills-10b981?style=flat-square)](#quick-start)
+[![CI](https://img.shields.io/github/actions/workflow/status/Somiona/OpenVibeModel/check.yml?style=flat-square&label=CI)](https://github.com/Somiona/OpenVibeModel/actions/workflows/check.yml)
+
+<br />
+
+[简体中文](../../README.md) &nbsp;·&nbsp; **English** &nbsp;·&nbsp; [日本語](README.ja.md) &nbsp;·&nbsp; [Русский](README.ru.md) &nbsp;·&nbsp; [Français](README.fr.md)
+
+<br />
+
+[Quick Start](#quick-start) &nbsp;·&nbsp; [The 5 Skills](#the-5-workflow-skills) &nbsp;·&nbsp; [Snow Showcase](../../examples/snow/README.md) &nbsp;·&nbsp; [Lessons Learned](../../docs/lessons.md) &nbsp;·&nbsp; [Contributing](../../CONTRIBUTING.md)
+
+</div>
+
+<br />
+
+<table>
+  <tr>
+    <td width="47%" align="center">
+      <a href="../../examples/snow/input/concept.webp"><img src="../../examples/snow/input/concept.webp" alt="Snow 2D concept sheet" width="100%" /></a><br />
+      <sub><b>Input</b> · 2D Concept Sheet</sub>
+    </td>
+    <td width="23%" align="center">
+      <a href="../../examples/snow/output/Full.webp"><img src="../../examples/snow/output/Full.webp" alt="Blender full-body native mesh" width="100%" /></a><br />
+      <sub><b>Output</b> · Native Full-Body Mesh</sub>
+    </td>
+    <td width="30%" align="center">
+      <a href="../../examples/snow/output/Portrait.webp"><img src="../../examples/snow/output/Portrait.webp" alt="Blender face close-up" width="100%" /></a><br />
+      <sub><b>Output</b> · Gaze &amp; Muzzle Close-Up</sub>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="../../examples/snow/output/Topology.webp"><img src="../../examples/snow/output/Topology.webp" alt="Six-panel head quad topology: front, 3/4, side views on top; ear-root, eyelid, and mouth close-ups below" width="100%" /></a><br />
+      <sub><b>Native Quad Head Topology</b> · Blue loops mark eyelids &amp; eye orbit; orange loops mark lips &amp; muzzle; bottom row zooms in on ear-root, blink &amp; mouth · <a href="../../examples/snow/output/Topology.webp">Open full resolution</a></sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <sub>The <b>Snow (White Tiger)</b> showcase was built with <b>Astra 6.3</b> and iterative human feedback (© Gelercatty · <a href="../../examples/LICENSE">CC BY-NC-SA 4.0</a>). Visual reference only — never reused as a base mesh.</sub>
+</p>
+
+<details>
+<summary><b>Expand more views: Bare-head turnarounds &amp; expression range</b></summary>
+<br />
+
+| Groomed vs. Bare-Head Turnaround (Front / 3-4 / Side) |
+| :---: |
+| [![Groomed and bare head comparison](../../examples/snow/output/Face.webp)](../../examples/snow/output/Face.webp) |
+
+| Gaze, Head-Tilt &amp; Mouth Expression Range |
+| :---: |
+| [![Expression range](../../examples/snow/output/Expressions.webp)](../../examples/snow/output/Expressions.webp) |
+
+Full breakdown in the [Snow Showcase](../../examples/snow/README.md) and [Lessons Learned](../../docs/lessons.md).
+
+</details>
+
+<br />
+
+> [!IMPORTANT]
+> **🤖 If You Are a Coding Agent (Claude Code / Codex / Cursor / Antigravity / Astra 6.3, etc.), Read This First**
+>
+> Whenever a user asks you to model, refine, or audit a character in Blender, follow these 4 steps:
+>
+> 1. **Install or load the entry skill**: Run `npx skills add Somiona/OpenVibeModel` to install the 5 flat workflow skills; if already inside this repository, read [`AGENTS.md`](../../AGENTS.md) and [`skills/ovm-native/SKILL.md`](../../skills/ovm-native/SKILL.md) first.
+> 2. **Check environment & scope before modeling**: Run `blender --version` to verify local Blender access, and confirm the user's reference image(s) and exact scope (full body / head only / localized fix / mesh QA only). Never guess missing specs.
+> 3. **Stay strictly native & offline**: Build editable quad control cages directly in Blender (Edit Mode, BMesh, or Python vertex/face tables). **Never** import ready-made third-party meshes, call external 3D generation APIs, voxel-remesh over flaws, or hide gaps behind props.
+> 4. **Run dual verification every iteration**: Render matching front / 3/4 / side views against the concept art, and run `check_mesh.py` from [`ovm-review`](../../skills/ovm-review/SKILL.md) on a saved copy of the `.blend`. Report topology stats, visual fidelity, and untested poses separately.
+
+---
+
+## Quick Start
+
+Make sure **Blender** is installed locally (`blender` in `PATH`, or pass its path to your agent), then install the skills in one command:
+
+```sh
+npx skills add Somiona/OpenVibeModel
+```
+
+This installs **5 flat, workflow-scoped skills** with clean YAML `description` frontmatter — your agent auto-triggers only the skill it needs (modeling a head, fixing ear seams, or auditing a `.blend`) without bloating its context window.
+
+<details>
+<summary>Other installation options (single skill / <code>git clone</code> / offline export)</summary>
+<br />
+
+```sh
+# Install only the mesh QA & visual review skill as a standalone Blender auditor
+npx skills add Somiona/OpenVibeModel --skill ovm-review
+
+# Without npx: clone directly and point your agent to the folder
+git clone https://github.com/Somiona/OpenVibeModel.git
+
+# Or export all 5 clean skill directories (Python 3.9+ stdlib only, zero dependencies)
+python3 tools/export.py dist/
+```
+
+</details>
+
+### Copy-Paste Prompts (Attach Your Reference Image)
+
+**Build from scratch (head or full body)**
+
+```text
+Look at the attached reference sheet and follow OpenVibeModel's ovm-native workflow to build an editable head mesh (or full body) in local Blender from vertices, edges, and quad faces. Preserve the gaze and silhouette; treat unseen back views as reversible assumptions. Deliver an editable .blend, front/3-4/side renders, and check_mesh.py output.
+```
+
+**Localized edit on an existing `.blend`**
+
+```text
+Open character.blend in this folder. Using the attached reference and redline notes, fix only the ear-root crease and back-of-head profile while locking the eyes, mouth, and gaze. Share before/after renders and the mesh QA report.
+```
+
+**Mesh QA only**
+
+```text
+Use ovm-review to audit model.blend, list boundary edges, non-manifold geometry, flipped normals, and cage-vs-evaluated differences, and tell me what to fix first.
+```
+
+---
+
+## Why Not One-Click AI 3D Generators?
+
+Tools like Tripo or Meshy are handy for fast concept previews, but they output dense, messy triangles that are painful to edit or rig. **OpenVibeModel takes the opposite path** — packaging real modeling judgment, topology rules, and automated QA scripts into offline Agent Skills so your Coding Agent builds clean, editable native meshes in Blender:
+
+| Dimension | One-Click AI 3D Generators | OpenVibeModel (Agent + Native Blender) |
+| :--- | :--- | :--- |
+| **Mesh Quality** | Dense triangles or voxel remesh; hard to edit | **Clean quad control cages**, editable at any step |
+| **Precision Edits** | Re-rolling the whole model ruins the face | **Lock protected zones** (*"fix ear seam only, keep gaze intact"*) |
+| **Debuggability** | Black-box output; hard to diagnose clipping | Ships with [`check_mesh.py`](../../skills/ovm-review/scripts/check_mesh.py) & angle checklists down to exact edges |
+| **Runtime** | Cloud GPU / paid generation APIs | **100% offline** — local Blender + any Coding Agent |
+
+---
+
+## The 5 Workflow Skills
+
+The 5 flat skills connect cleanly into an end-to-end modeling loop:
+
+```mermaid
+flowchart LR
+    A["ovm-native · Reference & Planning"] --> B["ovm-native-mesh · Native Quads"]
+    B --> C["ovm-head-face · Head & Archetypes"]
+    B --> D["ovm-body-wardrobe · Body & Clothes"]
+    C --> E["ovm-review · Visual & Mesh QA"]
+    D --> E
+```
+
+| Skill | Auto-Trigger Scope | What's Inside |
+| :--- | :--- | :--- |
+| [**`ovm-native`**](../../skills/ovm-native/SKILL.md) | Starting from reference sheets, planning edits, coordinates | Master workflow, reference anchors, visual judgment, topology rules |
+| [**`ovm-native-mesh`**](../../skills/ovm-native-mesh/SKILL.md) | Building native quads via Edit Mode, BMesh, or Python | Step-by-step native mesh guide + offline [`cage.py`](../../skills/ovm-native-mesh/scripts/cage.py) |
+| [**`ovm-head-face`**](../../skills/ovm-head-face/SKILL.md) | Head/face shaping, blink clipping, ear seams, hair locks | Cranium, eye/mouth loops & mid-blink fixes, ears/hair, Feline / Anime / Long-Muzzle / Chibi guides |
+| [**`ovm-body-wardrobe`**](../../skills/ovm-body-wardrobe/SKILL.md) | Bipedal torso/joints, paws/claws, tails, layered clothing | Joint bridges & density stepping, paws & tails, layered garments & contact zones |
+| [**`ovm-review`**](../../skills/ovm-review/SKILL.md) | Visual comparison, redline-to-cage mapping, `.blend` QA | Same-camera visual checks, cage back-mapping, [`check_mesh.py`](../../skills/ovm-review/scripts/check_mesh.py) & [`test_mesh.py`](../../skills/ovm-review/scripts/test_mesh.py) |
+
+> [!NOTE]
+> **Scope & Skill Language**: First-hand production lessons come mainly from bipedal feline kemono modeling (Snow was validated with **Astra 6.3** on Blender 5.4.0 Alpha). The anime-human, long-muzzle, and chibi guides are working drafts ready for real-world PRs. Skill docs are authored in Chinese, which modern Coding Agents read effortlessly even when you prompt in English. No hosted inference service is included.
+
+---
+
+## Why We Built This
+
+We believe in **human–AI collaboration** — letting tools carry the repetitive mechanical work so creators keep more time for observation, taste, imagination, and craft.
+
+We deeply respect human artists. How a gaze stays alive or why an edge loop turns at a landmark deserves to be transparent, shareable, and learnable. If you spot an awkward contour or know a cleaner bridge, jump in — even a single paragraph can save the next person hours.
+
+> **Respect all the fantasy works.**
+
+---
+
+## Links · Contributing · License
+
+| Section | Details |
+| :--- | :--- |
+| **Lessons Learned** | [docs/lessons.md](../../docs/lessons.md) — real Snow case pitfalls & [most wanted comparisons](../../docs/lessons.md#下一批最有用的对照) |
+| **Study Sources** | [docs/sources.md](../../docs/sources.md) — references consulted during creation (skills run 100% offline) |
+| **Contributing** | [CONTRIBUTING.md](../../CONTRIBUTING.md) or [open an Issue](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |
+| **Code & Skills License** | [MIT License](../../LICENSE) (`skills/`, `tools/`, `tests/`, and repo docs) |
+| **Examples License** | [CC BY-NC-SA 4.0](../../examples/LICENSE) (all of `examples/`; [`examples/snow/`](../../examples/snow/README.md) copyright **Gelercatty**) |

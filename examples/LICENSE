@@ -1,0 +1,32 @@
+# Examples License — CC BY-NC-SA 4.0
+
+Unless explicitly stated otherwise in a subdirectory, all showcase assets,
+character concepts, rendered previews, and case-study materials under the
+`examples/` directory are licensed under the **Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)**.
+
+## Copyright Attribution
+
+- `examples/snow/` (Snow · 白虎少年): **Copyright (c) 2026 Gelercatty**
+  Licensed under **CC BY-NC-SA 4.0**.
+
+## Summary of Terms
+
+You are free to:
+
+- **Share** — copy and redistribute the material in any medium or format
+- **Adapt** — remix, transform, and build upon the material
+
+Under the following terms:
+
+- **Attribution** — You must give appropriate credit (including the original
+  copyright holder), provide a link to the license, and indicate if changes were
+  made.
+- **NonCommercial** — You may not use the material for commercial purposes.
+- **ShareAlike** — If you remix, transform, or build upon the material, you must
+  distribute your contributions under the same license as the original.
+
+Full legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+> Note: Code, scripts, and agent skill documents outside `examples/` are
+> separately licensed under the MIT License in the repository root `LICENSE`.

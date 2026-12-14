@@ -1,55 +1,60 @@
-# 一起把一次建模判断讲清楚
+# 参与贡献 · 一起把一次建模判断讲清楚
 
-最小的贡献可以只改一段话。例如有人说「眼睛不对」，你发现把眼球固定、只移动上睑峰就能改善。写下当时的视角、移了哪里、怎么确认，另一位读者就有机会重现它。也欢迎只提问题或给出反例。
+最小的贡献可以只改一段话。比如有人说「眼睛不对」，你发现把眼球固定、只移动上睑峰就能改善——把当时的视角、移了哪里、怎么复核写下来，下一位读者和 Coding Agent 就能直接复现。也欢迎只提 Issue 抛反例或补充多语言润色。
 
 ## 选一个地方改
 
-| 你想补的内容 | 放在这里 |
-| --- | --- |
-| 点边面原理、参考图测量 | `skills/knowledge/` |
-| 先后顺序、遮挡、视觉判断 | `skills/commonsense/` |
-| 可执行的局部手法、算例、脚本 | `skills/techniques/` |
-| 某类角色特有的取舍 | `skills/characters/` |
-| 视觉诊断、网格与变形检查 | `skills/review/` |
-| 选读路径和任务衔接 | [主入口](skills/workflow/ovm-native/SKILL.md) |
-| 有权公开的案例图与简短复盘 | `examples/` 和 [复盘](docs/lessons.md) |
+本仓库采用兼容 `npx skills` 的 **5 个平级工作流技能**结构（`skills/<name>/SKILL.md`），按内容归属直接找到对应目录修改：
 
-能补充已有技能就直接修改。只有触发条件和方法确实不同才新建 `skills/<类型>/ovm-<英文短名>/SKILL.md`。把详细例子放同目录 `references/`，脚本放 `scripts/`，用相对链接串起来。让主入口能到达新技能，在 README 技能地图补上入口。导出工具依赖开头两行元数据，文件夹名与 name 保持一致。
+| 你想补充的内容 | 放在这里 |
+| --- | --- |
+| 总工作流、读图测量、造型判断、拓扑分区规则 | [`skills/ovm-native/`](skills/ovm-native/SKILL.md)（`SKILL.md` 与 `references/`） |
+| 原生点边面建网、BMesh、Python 顶点表与 `cage.py` | [`skills/ovm-native-mesh/`](skills/ovm-native-mesh/SKILL.md)（`SKILL.md` 与 `scripts/`） |
+| 颅面后脑、眼口环线、耳根毛发、各类角色面型与比例 | [`skills/ovm-head-face/`](skills/ovm-head-face/SKILL.md)（`SKILL.md` 与 `references/`） |
+| 双足躯干关节、手足尾巴、分层服装与接触防穿插 | [`skills/ovm-body-wardrobe/`](skills/ovm-body-wardrobe/SKILL.md)（`SKILL.md` 与 `references/`） |
+| 视觉对照与红线批注回溯、`check_mesh.py` 验收脚本 | [`skills/ovm-review/`](skills/ovm-review/SKILL.md)（`SKILL.md`、`references/` 与 `scripts/`） |
+| 有权公开的案例图与复盘 | `examples/`（CC BY-NC-SA 4.0）和 [docs/lessons.md](docs/lessons.md) |
+| 主 README 文本与多语言翻译 | [README.md](README.md) 与 `docs/i18n/` |
+
+**原则：优先补充到现有技能或其 `references/` 下。** 只有触发场景确实正交且需要独立自动触发时，才新建 `skills/ovm-<英文短名>/SKILL.md`：
+- 必须保持平级结构 `skills/<name>/SKILL.md`，不要在 `skills/` 下再套分类子目录（否则 `npx skills` 扁平安装后跨技能相对链接 `../<name>/SKILL.md` 会失效）。
+- 开头两行 YAML 元数据保持单行格式，文件夹名与 `name` 一致；详细算例放同目录 `references/`，脚本放 `scripts/`，并从该技能 `SKILL.md` 以及主入口 [ovm-native](skills/ovm-native/SKILL.md) 都能通过相对链接到达。
+- 命令行示例不要写死仓库根 `skills/...` 路径，统一用 `<技能名>/scripts/...` 占位，保证通过 `npx skills` 安装到项目或全局目录后也能直接运行。
 
 ```markdown
 ---
 name: ovm-example
-description: 单行写明什么情况下读这个技能，能处理什么具体问题。
+description: 单行写明自动触发条件与覆盖场景，建议附简短英文关键词（如 Blender quad mesh）。
 ---
 
 # 这一步要解决的问题
 
-说明适用范围和输入。按观察、操作、复核的顺序写。给一个失败信号和可逆的修正，说明在哪些角色或状态上试过。
+说明适用范围和输入，按观察、操作、复核的顺序写；给出一个失败信号和可逆修正，标明在哪些角色或状态下实测过。
 ```
 
-## 一个有用的改动
+## 什么算一条有用的改动？
 
 > 半眨眼时睫线穿过眼表。先关睫线，在侧面比较开眼、半闭和闭合。若只有半程切进眼球，保持端点不动，沿眼表弧线补中间位置，让睑缘内翻的一排一起走。恢复睫线，再看一次斜侧。
 
-这几句话能指导下一次操作。若只在某只角色上试过，请保留条件。欢迎写「还没试过」，也欢迎指出同一方法失效的情况。
+这类具体、可执行的判断最值钱。若只在某类角色上验证过，请保留前提条件；还没实测的推演直接写「试作/待实测」，也欢迎直接提交“某条经验在哪种角色上失效”的反例。
 
-## 提交与复核
+## 提交与本地验证
 
-1. Fork 仓库，从最新 `main` 新建分支。一个 PR 解决一个问题。纯文字可用 GitHub 网页编辑发起 PR。
-2. 写出参考条件、改动和观察。涉及已有资料时给出处，关键步骤写在本地。看过课程目录、推演过方法、用工程验证过结果是不同的证据。
-3. 从仓库根执行下列命令。GitHub Actions 在 PR 上重复检查结构、本地链接、离线包和面带算例。打包产物不提交，直接改 `skills/` 源文件。
-4. 脚本或几何逻辑变化时，在临时目录实际运行涉及的 Blender 步骤，写明版本、测试对象和限制。没有 Blender 可以先开 Draft。提交前用一个新对话只给入口和参考，看看能否选对技能。
-5. 向 `Somiona/OpenVibeModel:main` 发起 PR。按模板写清影响和验证范围。评审时先复现，再看是否适用于其他角色，最后检查署名、素材范围及离线可用性。
+1. Fork 仓库，从最新 `main` 新建分支；一个 PR 解决一个明确问题。纯文档改动也可以直接在 GitHub 网页发起 PR。
+2. 写出参考条件、改动和观察。涉及外部资料时记录到 [docs/sources.md](docs/sources.md)，核心步骤写在本地技能里（`skills/` 内禁止放外部 `http/https` 链接）。
+3. 提交前在仓库根目录运行本地检查，GitHub Actions 会在 PR 上复跑相同检查：
 
 ```sh
 python3 tools/check.py
 python3 -m unittest discover -s tests
 ```
 
-检查脚本有[合成自测](skills/review/ovm-mesh-check/scripts/test_mesh.py)。从零铺面的脚本和预期计数见[原生网格](skills/techniques/ovm-native-mesh/SKILL.md)。CI 不会自动运行 Blender 或评价造型。
+4. 如果改动了技能结构或 YAML `description`，顺手跑一次 `npx skills add . --list` 确认能正确发现所有技能。
+5. 如果改动了 Blender 脚本或几何逻辑，请在本地临时目录用 Blender 实际跑通，并在 PR 中注明 Blender 版本、测试对象与限制；检查脚本自带[离线合成自测](skills/ovm-review/scripts/test_mesh.py)。CI 不会自动运行 Blender。
+6. 向 `Somiona/OpenVibeModel:main` 发起 PR，按模板写清影响与验证范围。打包产物（`dist/`）不要提交。
 
-## 对创作者负责
+## 版权、署名与对创作者负责
 
-只分享你愿意公开且有权公开的内容。保留作者希望使用的署名和来源，按原作者的许可范围使用。若只想讨论手法，可以自己画局部示意，或用文字描述观察。请勿上传他人的付费教程、未授权设定、客户文件、第三方模型或聊天记录。检查截图、元数据和脚本，清除私人路径、账号与密钥。
-
-本项目关注可读、可复核的原生建模。不要让助手下载陌生脚本、上传参考图或自动改动用户环境。案例展示与素材使用许可分开处理。遇到署名遗漏、来源或使用范围问题，欢迎通过 Issue 指明相关文件和出处。
+- **代码与技能文档**按仓库根目录 [MIT License](LICENSE) 开源；**`examples/` 示例目录**下的图片和案例按 [CC BY-NC-SA 4.0](examples/LICENSE) 分享。新增案例请在目录内写清作者署名与版权归属。
+- 只分享你有权公开且愿意按上述协议公开的内容。请勿上传他人付费教程、未授权设定、客户工程、第三方成品模型或私人聊天记录；上传截图和脚本前清理私人路径、账号和密钥。
+- 本仓库坚持可读、可复核的离线原生建模，请不要让 Agent 自动下载陌生脚本、上传用户参考图或擅自修改用户系统环境。如发现署名遗漏或版权范围问题，请直接开 Issue 指明对应文件。

@@ -1,62 +1,194 @@
+<div align="center">
+
 # OpenVibeModel
 
-给 **Astra 6.3** 和想学角色建模的人用的 Blender 技能库。放入参考图，让助手从标志点、轮廓线和截面开始，逐段铺出可编辑的原生网格。每一步都能回到控制笼，看到哪里改了、为什么改、如何检查。
+**让 AI Coding Agent 在 Blender 里从点、边、面做真正可编辑的 3D 角色模型**
 
-[直接给 Astra 的入口](skills/workflow/ovm-native/SKILL.md) · [白虎案例](examples/snow/README.md) · [踩坑复盘](docs/lessons.md) · [参与贡献](CONTRIBUTING.md)
+<sub>纯离线原生四边面工作流 · 兼容 Claude Code / Codex / Cursor / Antigravity / Astra 6.3 · 支持 <code>npx skills</code> 一键安装</sub>
 
-## 我们为什么做这件事
+<br />
 
-我们倡导人机协作。让工具分担重复劳动，解放生产力，把更多时间留给观察、想象和创作，一起创造更美好的作品。
+[![Code & Skills: MIT](https://img.shields.io/badge/Code%20%26%20Skills-MIT-2563eb?style=flat-square)](LICENSE)
+[![Examples: CC BY-NC-SA 4.0](https://img.shields.io/badge/Examples-CC%20BY--NC--SA%204.0-64748b?style=flat-square)](examples/LICENSE)
+[![npx skills](https://img.shields.io/badge/npx%20skills-5%20skills-10b981?style=flat-square)](#快速开始)
+[![CI](https://img.shields.io/github/actions/workflow/status/Somiona/OpenVibeModel/check.yml?style=flat-square&label=CI)](https://github.com/Somiona/OpenVibeModel/actions/workflows/check.yml)
 
-我们尊重和支持人类艺术家，珍视每一位创作者的经验、审美与作品。一个眼神怎么保留下来，一条边为什么在这里转弯，这些判断值得被看见。我们希望让建模更便捷，让学习过程更透明，让更多人有机会理解、试验和改进建模技术。
+<br />
 
-如果你看到一处不自然的转折，或想到一种更巧的接法，欢迎和我们一起试试。一个好问题、一张你愿意分享的对照图、一次小小的纠正，都能让下一个人少走弯路。
+**简体中文** &nbsp;·&nbsp; [English](docs/i18n/README.en.md) &nbsp;·&nbsp; [日本語](docs/i18n/README.ja.md) &nbsp;·&nbsp; [Русский](docs/i18n/README.ru.md) &nbsp;·&nbsp; [Français](docs/i18n/README.fr.md)
 
-**Respect all the fantasy works.**
+<br />
 
-## 从一张设定图开始
+[快速开始](#快速开始) &nbsp;·&nbsp; [工作流与技能](#5-个工作流技能) &nbsp;·&nbsp; [白虎案例](examples/snow/README.md) &nbsp;·&nbsp; [踩坑复盘](docs/lessons.md) &nbsp;·&nbsp; [参与贡献](CONTRIBUTING.md)
 
-| 输入 · 白虎设定 | 输出 · 全身 | 输出 · 神态与近景 |
-| :---: | :---: | :---: |
-| [![白虎角色设定表](examples/snow/input/concept.webp)](examples/snow/input/concept.webp) | [![Blender 插袋全身](examples/snow/output/Full.webp)](examples/snow/output/Full.webp) | [![Blender 面部近景](examples/snow/output/Portrait.webp)](examples/snow/output/Portrait.webp) |
+</div>
 
-这组图来自整理技能之前的多轮建模和人工反馈。可在[案例页](examples/snow/README.md)对照开毛、净头和表情。示例只展示图像。新角色从自己的参考图起步。
+<br />
 
-### 头部拓扑
+<table>
+  <tr>
+    <td width="47%" align="center">
+      <a href="examples/snow/input/concept.webp"><img src="examples/snow/input/concept.webp" alt="白虎角色设定表" width="100%" /></a><br />
+      <sub><b>输入</b> · 2D 角色设定图</sub>
+    </td>
+    <td width="23%" align="center">
+      <a href="examples/snow/output/Full.webp"><img src="examples/snow/output/Full.webp" alt="Blender 插袋全身" width="100%" /></a><br />
+      <sub><b>输出</b> · 原生全身网格</sub>
+    </td>
+    <td width="30%" align="center">
+      <a href="examples/snow/output/Portrait.webp"><img src="examples/snow/output/Portrait.webp" alt="Blender 面部近景" width="100%" /></a><br />
+      <sub><b>输出</b> · 眼神与短吻近景</sub>
+    </td>
+  </tr>
+</table>
 
-[![白虎头部四边面布线，上排为正面、斜侧和侧面，下排为耳根、眼睑和口周特写](examples/snow/output/Topology.webp)](examples/snow/output/Topology.webp)
+<table>
+  <tr>
+    <td align="center">
+      <a href="examples/snow/output/Topology.webp"><img src="examples/snow/output/Topology.webp" alt="白虎头部四边面布线，上排为正面、斜侧和侧面，下排为耳根、眼睑和口周特写" width="100%" /></a><br />
+      <sub><b>原生四边面头部拓扑</b> · 蓝线标出眼睑与眼眶，橙线标出唇缘与吻部；下排为耳根、眼睑与口周特写 · <a href="examples/snow/output/Topology.webp">查看高清大图</a></sub>
+    </td>
+  </tr>
+</table>
 
-蓝线标出眼睑和眼眶，橙线标出唇缘和吻部。点开[高清原图](examples/snow/output/Topology.webp)可以沿着环线看它们怎样接入面颊。
+<p align="center">
+  <sub>示例「<b>Snow · 白虎少年</b>」由 <b>Astra 6.3</b> 配合多轮人工反馈制作（© Gelercatty · <a href="examples/LICENSE">CC BY-NC-SA 4.0</a>），仅作方法展示，不作为新角色底模。</sub>
+</p>
 
-## 让 Astra 直接读
+<details>
+<summary><b>展开查看更多实拍：去毛净头三视图 &amp; 表情动态范围</b></summary>
+<br />
 
-下载[仓库 ZIP](https://github.com/Somiona/OpenVibeModel/archive/refs/heads/main.zip) 后解压，或在建模项目旁边运行以下命令。
+| 完整外观与净头对比（正 / 斜 / 侧） |
+| :---: |
+| [![完整外观与净头对比](examples/snow/output/Face.webp)](examples/snow/output/Face.webp) |
+
+| 视线、歪头与口型表情范围 |
+| :---: |
+| [![表情动态范围](examples/snow/output/Expressions.webp)](examples/snow/output/Expressions.webp) |
+
+完整拆解见 [白虎案例页](examples/snow/README.md) 与 [踩坑复盘](docs/lessons.md)。
+
+</details>
+
+<br />
+
+> [!IMPORTANT]
+> **🤖 如果你是 Coding Agent（Claude Code / Codex / Cursor / Antigravity / Astra 6.3 等），请先读这里**
+>
+> 接到用户的 Blender 角色建模、局部修形或网格体检请求后，请严格按以下 4 步执行：
+>
+> 1. **装技能或直读入口**：运行 `npx skills add Somiona/OpenVibeModel` 安装全部 5 个平级工作流技能；若已在本仓库目录内，先读 [`AGENTS.md`](AGENTS.md) 与 [`skills/ovm-native/SKILL.md`](skills/ovm-native/SKILL.md)。
+> 2. **开工前先验环境与边界**：运行 `blender --version` 确认本地 Blender 可执行，并确认用户已给出参考图与范围（新建全身 / 只做头部 / 局部修形 / 仅做质检），不要凭空猜需求。
+> 3. **严守原生四边面底线**：纯离线用 Blender 编辑模式、BMesh 或 Python 顶点表搭建可编辑控制笼——**禁止**导入现成第三方模型、调用外部 3D 生成 API、体素重构（Remesh）或拿饰品遮盖裂缝。
+> 4. **每轮必做双验收**：渲染同机位正/斜/侧视图与原画对照，并在 `.blend` 副本上跑 [`ovm-review`](skills/ovm-review/SKILL.md) 里的 `check_mesh.py`，分开汇报拓扑统计、视觉相似度与未测试姿势。
+
+---
+
+## 快速开始
+
+确保本地已安装 **Blender**（命令行能跑 `blender`，或告知 Agent 安装路径），然后一行安装技能：
 
 ```sh
-git clone https://github.com/Somiona/OpenVibeModel.git
+npx skills add Somiona/OpenVibeModel
 ```
 
-把参考图附在对话里，给有本地文件和 Blender 执行能力的 Astra 6.3 这段话。按实际位置替换第一行的路径。
+这会安装 **5 个按工作流拆分的平级技能**。每个技能自带清晰的 YAML `description` 触发条件——日常聊天直接提建模、修耳根或检查 `.blend` 拓扑时，Agent 会按需自动加载，不会把整套文档硬塞进上下文。
 
-> 先读 OpenVibeModel/AGENTS.md 和它指向的 ovm-native。看我附的参考图，按角色结构选读需要的技能，离线用 Blender 从点、边、面建模。保留参考里的眼神和轮廓，隐藏部分先作可修改的推断。交付可编辑的 .blend、正斜侧视图和检查结果。
+<details>
+<summary>更多安装方式（单技能安装 / <code>git clone</code> / 离线导出包）</summary>
+<br />
 
-也可以把第一句放入你自己项目的 `AGENTS.md`，以后只发图和本次目标。仅需局部时写「只做头部」或「只修耳根，锁住眼口」。这些技能不需要图库、搜索服务、第三方网格或特定的 Blender 插件。
+```sh
+# 只安装网格验收与视觉复查技能（可当作通用 Blender 模型体检工具）
+npx skills add Somiona/OpenVibeModel --skill ovm-review
 
-**只挂一个 Skill**　从仓库根运行 `python3 tools/export.py dist`，将生成的 `dist/ovm-native/` 整个目录交给支持本地 Skill 的客户端，或直接让助手读其中的 `SKILL.md`。包含按需参考和脚本，省去案例图片。导出只用 Python 3.9+ 标准库。直接读仓库可以跳过导出。
+# 不用 npx：直接克隆仓库，把路径告诉 Agent
+git clone https://github.com/Somiona/OpenVibeModel.git
 
-## 技能地图
+# 或导出干净的 5 个技能目录（纯 Python 3.9+ 标准库，无任何外部依赖）
+python3 tools/export.py dist/
+```
 
-| 类型 | 使用时机 | 入口 |
-| --- | --- | --- |
-| 流程 `workflow` | 新建、局部修形、按需选读 | [ovm-native](skills/workflow/ovm-native/SKILL.md) |
-| 知识 `knowledge` | 从二维证据确定空间约束，规划布线 | [读图与坐标](skills/knowledge/ovm-reference/SKILL.md) · [拓扑和分区](skills/knowledge/ovm-topology/SKILL.md) |
-| 常识 `commonsense` | 决定先改体积、遮挡还是边流 | [造型判断](skills/commonsense/ovm-judgment/SKILL.md) |
-| 技巧 `techniques` | 从点铺面，按部位操作 | [原生网格](skills/techniques/ovm-native-mesh/SKILL.md) · [颅面与后脑](skills/techniques/ovm-cranium/SKILL.md) · [眼口](skills/techniques/ovm-face-loops/SKILL.md) · [耳根与毛发](skills/techniques/ovm-ears-hair/SKILL.md) · [身体与关节](skills/techniques/ovm-body-joints/SKILL.md) · [手足与尾巴](skills/techniques/ovm-paws-tail/SKILL.md) · [服装](skills/techniques/ovm-wardrobe/SKILL.md) |
-| 角色 `characters` | 按鼻口结构选面型，单独叠加比例 | [猫科兽人](skills/characters/ovm-feline-kemono/SKILL.md) · [动漫人脸与兽耳](skills/characters/ovm-anime-human/SKILL.md) · [长吻兽面](skills/characters/ovm-long-muzzle/SKILL.md) · [Q 版](skills/characters/ovm-chibi/SKILL.md) |
-| 验收 `review` | 比较同角度造型和局部动作，回读工程 | [视觉与批注](skills/review/ovm-visual-review/SKILL.md) · [网格检查脚本](skills/review/ovm-mesh-check/SKILL.md) |
+</details>
 
-**首版覆盖范围**　实际制作经验主要来自双足猫科兽人。动漫人脸、长吻和 Q 版是从通用方法推演的试作指南，欢迎用不同角色检验。脚本在 Blender 5.4.0 Alpha 后台验证。不同客户端需要能读到本地文件并调用 Blender。仓库本身不包含模型推理服务。
+### 选一句直接发给 Agent（附上你的参考图）
 
-## 欢迎 PR
+**从零建角色 / 建头部**
 
-可以从[已知缺口](docs/lessons.md#下一批最有用的对照)挑一个小问题，或直接[提 Issue](https://github.com/Somiona/OpenVibeModel/issues/new/choose)。[贡献指南](CONTRIBUTING.md)有一个最小例子，也说明了如何验证 Skill、给创作者署名，以及哪些材料适合公开。[学习资料索引](docs/sources.md)保留了方法的出处，使用技能时无需打开外部链接。
+```text
+看我附的参考图，按 OpenVibeModel 的 ovm-native 工作流，在本地用 Blender 从点、边、面建一个可编辑的头部模型（如做全身就改为“全身模型”）。先保留参考图里的眼神和剪影，看不见的背面先写成可修改的假设。交付可编辑的 .blend、正斜侧视图和 check_mesh.py 检查结果。
+```
+
+**在已有 `.blend` 上精准修形**
+
+```text
+打开当前目录下的 character.blend，对照我附的参考图/红线批注，只修耳根接缝和后脑轮廓，锁住眼口和视线不要动。改完给我对比图和网格质检报告。
+```
+
+**只对现有模型做网格体检**
+
+```text
+用 ovm-review 检查 model.blend 的网格质量，列出开边、非流形、翻面和细分求值差异，并告诉我要优先修哪里。
+```
+
+---
+
+## 为什么不用 AI 一键生成 3D？
+
+Tripo、Meshy 这类一键 3D 生成工具适合快速看概念草模，但输出通常是密密麻麻、难以二次编辑的三角面。**OpenVibeModel 走的是另一条路**——把角色建模判断、布线方法和质检脚本封装成离线 Agent Skills，让 Coding Agent 直接在 Blender 里建出真正可编辑的原生网格：
+
+| 对比项 | AI 一键生成 3D | OpenVibeModel（Agent + Blender 原生网格） |
+| :--- | :--- | :--- |
+| **网格质量** | 密集三角面或体素重构，后期难改 | **干净的四边面控制笼**，随时回到任意一步调点 |
+| **局部精修** | “抽卡式”重生成，调眼神容易毁整张脸 | **锁住保护区定点修改**（如只修耳根、不动眼口和视线） |
+| **问题定位** | 黑盒输出，看不出穿模或夹痕原因 | 附带 [`check_mesh.py`](skills/ovm-review/scripts/check_mesh.py) 与视角清单，定位到具体边和面 |
+| **运行方式** | 依赖云端 GPU 或付费 API | **100% 离线**，只需本地 Blender + 任意 Coding Agent |
+
+---
+
+## 5 个工作流技能
+
+5 个平级技能首尾衔接，组成一条可直接跑通的建模闭环：
+
+```mermaid
+flowchart LR
+    A["ovm-native · 读图与规划"] --> B["ovm-native-mesh · 点边面建网"]
+    B --> C["ovm-head-face · 头部与面型"]
+    B --> D["ovm-body-wardrobe · 躯干与服装"]
+    C --> E["ovm-review · 视觉对照与质检"]
+    D --> E
+```
+
+| 技能 | 自动触发场景 | 核心内容 |
+| :--- | :--- | :--- |
+| [**`ovm-native`**](skills/ovm-native/SKILL.md) | 拿到参考图规划建模、定坐标与整体修形 | 总工作流、读图与空间约束、造型隔离判断、拓扑与分区规则 |
+| [**`ovm-native-mesh`**](skills/ovm-native-mesh/SKILL.md) | 用编辑模式 / BMesh / Python 铺面、桥接与镜像 | 原生建网实操指南、可离线运行的 [`cage.py`](skills/ovm-native-mesh/scripts/cage.py) |
+| [**`ovm-head-face`**](skills/ovm-head-face/SKILL.md) | 建头、修脸、眨眼穿模、耳根折痕、毛束与面型 | 颅面后脑、眼口环线与半眨眼修正、耳根毛束、猫科 / 动漫 / 长吻 / Q 版面型 |
+| [**`ovm-body-wardrobe`**](skills/ovm-body-wardrobe/SKILL.md) | 建双足躯干四肢、关节夹面、手爪尾巴、服装穿插 | 关节桥接与增线算例、手足肉垫与尾巴、分层衣物与接触区处理 |
+| [**`ovm-review`**](skills/ovm-review/SKILL.md) | 对照原画与红线批注修形、对 `.blend` 做网格体检 | 同机位视觉复查、批注回映射底笼、[`check_mesh.py`](skills/ovm-review/scripts/check_mesh.py) 与 [`test_mesh.py`](skills/ovm-review/scripts/test_mesh.py) |
+
+> [!NOTE]
+> **当前覆盖范围**：一线实测经验主要来自双足猫科兽人（Snow 案例由 **Astra 6.3** 在 Blender 5.4.0 Alpha 下迭代打磨）；动漫人脸、长吻兽面与 Q 版为通用方法推演出的试作指南，欢迎用更多角色来验证和补充。脚本只依赖标准 `bpy`/`bmesh` API，仓库本身不包含模型推理服务。
+
+---
+
+## 我们的初心
+
+我们相信**人机协作**——让工具分担枯燥的重复劳动，把更多时间留给观察、审美、想象和创作。
+
+我们尊重并支持每一位人类艺术家。一个眼神怎么留住、一条布线为什么在这里转弯，这些判断值得被清晰地看见、理解和传递。如果你在建模里发现一处别扭的转折，或想到一种更巧的接法，欢迎一起来改——哪怕只补一段话，也能帮下一个人少走弯路。
+
+> **Respect all the fantasy works.**
+
+---
+
+## 延伸阅读 · 贡献 · 许可
+
+| 栏目 | 入口与说明 |
+| :--- | :--- |
+| **踩坑复盘** | [docs/lessons.md](docs/lessons.md) — 白虎项目真实踩坑记录与[最期待补充的对照案例](docs/lessons.md#下一批最有用的对照) |
+| **参考索引** | [docs/sources.md](docs/sources.md) — 制作期间查阅的公开资料出处（日常使用技能完全离线） |
+| **参与贡献** | [CONTRIBUTING.md](CONTRIBUTING.md) 或直接 [提交 Issue](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |
+| **代码与技能许可** | [MIT License](LICENSE)（覆盖 `skills/`、`tools/`、`tests/` 与仓库文档） |
+| **示例素材许可** | [CC BY-NC-SA 4.0](examples/LICENSE)（覆盖整个 `examples/` 目录；[`examples/snow/`](examples/snow/README.md) 版权归 **Gelercatty** 所有） |

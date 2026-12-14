@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import unquote
 import zipfile
 
-from export import ROOT, ENTRY, export
+from export import ENTRY, ROOT, export
 
 
 def check(condition, message):
@@ -14,28 +14,43 @@ def check(condition, message):
         raise ValueError(message)
 
 
-def skill_names():
-    names = set()
-    for path in sorted((ROOT / "skills").rglob("SKILL.md")):
-        parts = path.relative_to(ROOT / "skills").parts
-        check(len(parts) == 3, f"Use skills/category/name/SKILL.md: {path}")
+def skill_dirs(skills_root):
+    dirs = {}
+    for path in sorted(skills_root.rglob("SKILL.md")):
+        parts = path.relative_to(skills_root).parts
+        check(len(parts) == 2, f"Use flat skills/<name>/SKILL.md: {path}")
         text = path.read_text(encoding="utf-8")
-        match = re.match(r"---\nname: (ovm-[a-z0-9]+(?:-[a-z0-9]+)*)\ndescription: ([^\n]+)\n---\n", text)
+        match = re.match(
+            r"---\nname: (ovm-[a-z0-9]+(?:-[a-z0-9]+)*)\ndescription: ([^\n]+)\n---\n",
+            text,
+        )
         check(match, f"Expected single-line name and description: {path}")
         name, desc = match.groups()
-        check(name == parts[1] and name not in names and len(name) < 64, f"Invalid name: {name}")
-        check(desc.strip() and len(desc) <= 1024 and ": " not in desc and " #" not in desc
-              and not any(x in desc for x in "<>"), f"Check YAML description: {path}")
-        check(text[match.end():].strip(), f"Empty skill: {path}")
-        names.add(name)
-    return names
+        check(name == parts[0] and name not in dirs and len(name) < 64, f"Invalid name: {name}")
+        check(
+            desc.strip()
+            and len(desc) <= 1024
+            and ": " not in desc
+            and " #" not in desc
+            and not any(x in desc for x in "<>"),
+            f"Check YAML description: {path}",
+        )
+        check(text[match.end() :].strip(), f"Empty skill: {path}")
+        dirs[name] = path.parent
+    check(dirs, f"No skills found under {skills_root}")
+    return dirs
 
 
 def review_files(root, start, scope):
     graph = {}
     for path in root.rglob("*"):
-        if any(p in {".git", ".codex", ".venv", "dist", "work", "__pycache__"}
-               for p in path.relative_to(root).parts) or not path.is_file():
+        if (
+            any(
+                p in {".git", ".codex", ".agents", ".venv", "dist", "work", "__pycache__"}
+                for p in path.relative_to(root).parts
+            )
+            or not path.is_file()
+        ):
             continue
         if path.suffix == ".py":
             ast.parse(path.read_text(encoding="utf-8"), str(path))
@@ -50,36 +65,60 @@ def review_files(root, start, scope):
             target = (path.parent / unquote(href.split("#")[0])).resolve()
             check(target.is_relative_to(root) and target.exists(), f"{path} -> {href}")
             graph[path].add(target)
-    seen, todo = set(), [start]
-    while todo:
-        item = todo.pop()
-        if item not in seen:
-            seen.add(item)
-            todo.extend(graph.get(item, ()))
+
+    # Every file inside each skill must be reachable from that skill's SKILL.md,
+    # and the entire skill graph must be reachable from the main entry skill.
+    def reachable(origin):
+        seen, todo = set(), [origin]
+        while todo:
+            item = todo.pop()
+            if item not in seen:
+                seen.add(item)
+                todo.extend(graph.get(item, ()))
+        return seen
+
+    all_seen = reachable(start)
     for path in scope.rglob("*"):
         if path.is_file() and path.suffix in {".md", ".py"}:
-            check(path in seen, f"No path from skill entry to {path}")
+            check(path in all_seen, f"No path from entry skill to {path}")
+
+    for name, folder in skill_dirs(scope).items():
+        local_seen = reachable(folder / "SKILL.md")
+        for path in folder.rglob("*"):
+            if path.is_file() and path.suffix in {".md", ".py"}:
+                check(path in local_seen, f"No path from {name}/SKILL.md to {path}")
+
+
+def check_script_commands(skills_root):
+    for path in skills_root.rglob("*.md"):
+        text = path.read_text(encoding="utf-8")
+        for skill_name, rel_script in re.findall(r"--python <(ovm-[a-z0-9-]+)>/([^\s]+\.py)", text):
+            target = skills_root / skill_name / rel_script
+            check(target.is_file(), f"Missing CLI script referenced in {path}: {skill_name}/{rel_script}")
 
 
 def main():
-    names = skill_names()
-    review_files(ROOT, ROOT / "skills" / ENTRY, ROOT / "skills")
+    skills_root = ROOT / "skills"
+    names = skill_dirs(skills_root)
+    review_files(ROOT, skills_root / ENTRY, skills_root)
+    check_script_commands(skills_root)
     with TemporaryDirectory() as d:
         tmp = Path(d).resolve()
-        export(tmp)
-        unit = tmp / "ovm-native"
-        check(list(unit.rglob("SKILL.md")) == [unit / "SKILL.md"], "Multiple entry points")
-        review_files(unit, unit / "SKILL.md", unit)
-        for path in unit.rglob("*.md"):
-            for cli in re.findall(r"--python (references/[^\s]+\.py)", path.read_text(encoding="utf-8")):
-                check((unit / cli).is_file(), f"Missing CLI script: {cli}")
-        path = tmp / "ovm-native.zip"
-        export(path)
-        with zipfile.ZipFile(path) as archive:
-            expected = {f.relative_to(tmp).as_posix(): f.read_bytes()
-                        for f in unit.rglob("*") if f.is_file()}
-            check({p: archive.read(p) for p in archive.namelist()} == expected, "Broken export")
-    print(f"{len(names)} skills, local links, source and standalone export OK")
+        unit = tmp / "skills"
+        export(unit)
+        check(set(skill_dirs(unit)) == set(names), "Exported skills mismatch")
+        review_files(unit, unit / ENTRY, unit)
+        check_script_commands(unit)
+        archive_path = tmp / "openvibemodel-skills.zip"
+        export(archive_path)
+        with zipfile.ZipFile(archive_path) as archive:
+            expected = {
+                f.relative_to(unit).as_posix(): f.read_bytes()
+                for f in unit.rglob("*")
+                if f.is_file()
+            }
+            check({p: archive.read(p) for p in archive.namelist()} == expected, "Broken zip export")
+    print(f"{len(names)} flat workflow skills, local links, scripts, and export OK")
 
 
 if __name__ == "__main__":

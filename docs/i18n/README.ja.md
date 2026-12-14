@@ -1,0 +1,194 @@
+<div align="center">
+
+# OpenVibeModel
+
+**AI Coding Agent が Blender で頂点・辺・面から編集可能な 3D キャラクターを組めるスキル集**
+
+<sub>完全オフライン・ネイティブ四角面ワークフロー · Claude Code / Codex / Cursor / Antigravity / Astra 6.3 対応 · <code>npx skills</code> 一括導入</sub>
+
+<br />
+
+[![Code & Skills: MIT](https://img.shields.io/badge/Code%20%26%20Skills-MIT-2563eb?style=flat-square)](../../LICENSE)
+[![Examples: CC BY-NC-SA 4.0](https://img.shields.io/badge/Examples-CC%20BY--NC--SA%204.0-64748b?style=flat-square)](../../examples/LICENSE)
+[![npx skills](https://img.shields.io/badge/npx%20skills-5%20skills-10b981?style=flat-square)](#クイックスタート)
+[![CI](https://img.shields.io/github/actions/workflow/status/Somiona/OpenVibeModel/check.yml?style=flat-square&label=CI)](https://github.com/Somiona/OpenVibeModel/actions/workflows/check.yml)
+
+<br />
+
+[简体中文](../../README.md) &nbsp;·&nbsp; [English](README.en.md) &nbsp;·&nbsp; **日本語** &nbsp;·&nbsp; [Русский](README.ru.md) &nbsp;·&nbsp; [Français](README.fr.md)
+
+<br />
+
+[クイックスタート](#クイックスタート) &nbsp;·&nbsp; [5 つのスキル](#5-つのワークフロースキル) &nbsp;·&nbsp; [白虎サンプル](../../examples/snow/README.md) &nbsp;·&nbsp; [振り返り](../../docs/lessons.md) &nbsp;·&nbsp; [コントリビュート](../../CONTRIBUTING.md)
+
+</div>
+
+<br />
+
+<table>
+  <tr>
+    <td width="47%" align="center">
+      <a href="../../examples/snow/input/concept.webp"><img src="../../examples/snow/input/concept.webp" alt="白虎キャラクター設定表" width="100%" /></a><br />
+      <sub><b>入力</b> · 2D キャラクター設定画</sub>
+    </td>
+    <td width="23%" align="center">
+      <a href="../../examples/snow/output/Full.webp"><img src="../../examples/snow/output/Full.webp" alt="Blender 全身ネイティブメッシュ" width="100%" /></a><br />
+      <sub><b>出力</b> · 全身ネイティブメッシュ</sub>
+    </td>
+    <td width="30%" align="center">
+      <a href="../../examples/snow/output/Portrait.webp"><img src="../../examples/snow/output/Portrait.webp" alt="Blender 顔アップ" width="100%" /></a><br />
+      <sub><b>出力</b> · 視線と短マズルのアップ</sub>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="../../examples/snow/output/Topology.webp"><img src="../../examples/snow/output/Topology.webp" alt="白虎頭部の四角面トポロジ。上段は正面・斜め・側面、下段は耳根・まぶた・口周りの拡大" width="100%" /></a><br />
+      <sub><b>ネイティブ四角面・頭部トポロジ</b> · 青線はまぶたと眼窩、橙線は唇縁とマズル。下段は耳の付け根・まばたき・口周りの拡大 · <a href="../../examples/snow/output/Topology.webp">高解像度で開く</a></sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <sub>作例「<b>Snow・白虎少年</b>」は <b>Astra 6.3</b> と複数回の手動フィードバックで制作されました（© Gelercatty · <a href="../../examples/LICENSE">CC BY-NC-SA 4.0</a>）。手法の解説用であり、新規キャラの素体には流用しません。</sub>
+</p>
+
+<details>
+<summary><b>さらに詳しく見る：髪を外した素体三面図 &amp; 表情バリエーション</b></summary>
+<br />
+
+| 髪あり／素体ヘッド比較（正面 / 斜め / 側面） |
+| :---: |
+| [![髪ありと素体ヘッドの比較](../../examples/snow/output/Face.webp)](../../examples/snow/output/Face.webp) |
+
+| 視線・首の傾き・口元の表情範囲 |
+| :---: |
+| [![表情バリエーション](../../examples/snow/output/Expressions.webp)](../../examples/snow/output/Expressions.webp) |
+
+詳細な解説は [白虎ケーススタディ](../../examples/snow/README.md) と [振り返り](../../docs/lessons.md) をご覧ください。
+
+</details>
+
+<br />
+
+> [!IMPORTANT]
+> **🤖 Coding Agent（Claude Code / Codex / Cursor / Antigravity / Astra 6.3 など）の方へ — まずここを読んでください**
+>
+> ユーザーから Blender のキャラクターモデリング・局所修正・メッシュ検査を依頼されたら、次の 4 ステップを徹底してください：
+>
+> 1. **まずスキルを導入または読み込む**：`npx skills add Somiona/OpenVibeModel` で 5 つのフラットスキルを導入します。すでに本リポジトリ内なら [`AGENTS.md`](../../AGENTS.md) と [`skills/ovm-native/SKILL.md`](../../skills/ovm-native/SKILL.md) を最初に読んでください。
+> 2. **着手前に環境と範囲を確認する**：`blender --version` でローカル Blender を確認し、参考画像と作業範囲（全身 / 頭部のみ / 局所修正 / 検査のみ）をユーザーに確認すること。推測だけで進めない。
+> 3. **オフライン・ネイティブ四角面を厳守する**：Blender の編集モード・BMesh・Python 頂点テーブルで編集可能なコントロールケージを構築してください。既成モデルのインポート、外部 3D 生成 API、ボクセルリメッシュ、小物で隙間を隠す対処は**禁止**です。
+> 4. **各マイルストーンで二重検証する**：正面・斜め・側面を同一カメラで設定画と比較し、別名保存した `.blend` で [`ovm-review`](../../skills/ovm-review/SKILL.md) の `check_mesh.py` を実行します。トポロジ統計・再現度・未検証ポーズは分けて報告してください。
+
+---
+
+## クイックスタート
+
+ローカルに **Blender** をインストールした状態で、1 コマンドで導入できます：
+
+```sh
+npx skills add Somiona/OpenVibeModel
+```
+
+ワークフロー別に整理された **5 つのフラットなスキル** が入り、YAML の `description` により必要なスキルだけが会話内容から自動トリガーされます。
+
+<details>
+<summary>その他の導入方法（単体導入 / <code>git clone</code> / オフライン出力）</summary>
+<br />
+
+```sh
+# 検査・レビュー用スキルだけ単体導入（汎用 Blender メッシュチェッカーとして利用可能）
+npx skills add Somiona/OpenVibeModel --skill ovm-review
+
+# npx を使わずにリポジトリを直接クローン
+git clone https://github.com/Somiona/OpenVibeModel.git
+
+# クリーンな 5 スキルフォルダを書き出す（Python 3.9+ 標準ライブラリのみ）
+python3 tools/export.py dist/
+```
+
+</details>
+
+### そのまま使えるプロンプト例（参考画像を添付して送信）
+
+**新規モデリング（頭部 / 全身）**
+
+```text
+添付の参考画像をもとに、OpenVibeModel の ovm-native ワークフローを使ってローカルの Blender で頂点・辺・四角面から編集可能な頭部モデル（全身なら「全身モデル」）を作成してください。目元とシルエットを優先的に維持し、見えない背面は後から直せる仮設として記録してください。編集可能な .blend、正面・斜め・側面レンダリング、check_mesh.py の結果を納品してください。
+```
+
+**既存 `.blend` のピンポイント修正**
+
+```text
+このフォルダの character.blend を開き、添付の参考画像と赤入れメモに従って、目口と視線はロックしたまま耳の付け根の折れと後頭部のシルエットだけ修正してください。修正前後の比較画像とメッシュ検査結果を出してください。
+```
+
+**トポロジ品質チェックのみ**
+
+```text
+ovm-review を使って model.blend を検査し、開いた辺・非多様体・法線反転・ケージとサブディビジョン後の差異を一覧化して、優先的に直すべき箇所を教えてください。
+```
+
+---
+
+## ワンクリック AI 3D 生成との違い
+
+Tripo や Meshy などは素早いプロトタイプ確認に便利ですが、密な三角面になりやすく細部の修正やリグ入れに向きません。**OpenVibeModel は逆のアプローチ**をとり、実践的な造形判断・トポロジ設計・検証スクリプトをオフラインの Agent Skills にして、Blender 上で直接編集できるネイティブ四角面を組みます：
+
+| 比較項目 | ワンクリック AI 3D 生成 | OpenVibeModel（Agent + Blender ネイティブ） |
+| :--- | :--- | :--- |
+| **メッシュ構造** | 高密度三角面・リメッシュで編集しづらい | **きれいな四角面コントロールケージ**。どの段階でも手直し可能 |
+| **局所修正** | 再生成ガチャで目元を直すと顔全体が崩れがち | **保護領域を固定して局所修正**（例：視線は変えず耳根だけ直す） |
+| **原因特定** | ブラックボックスで破綻原因が追いにくい | [`check_mesh.py`](../../skills/ovm-review/scripts/check_mesh.py) と視点チェックで問題の辺・面を特定 |
+| **動作環境** | クラウド GPU や有料 API が必要 | **完全オフライン**（ローカル Blender + 任意の Coding Agent） |
+
+---
+
+## 5 つのワークフロースキル
+
+5 つのスキルが連携し、制作から検証まで一気通貫で回ります：
+
+```mermaid
+flowchart LR
+    A["ovm-native · 読図と計画"] --> B["ovm-native-mesh · 四角面構築"]
+    B --> C["ovm-head-face · 頭部と顔型"]
+    B --> D["ovm-body-wardrobe · 体幹と衣装"]
+    C --> E["ovm-review · 視覚比較と検査"]
+    D --> E
+```
+
+| スキル | 自動トリガー場面 | 主な内容 |
+| :--- | :--- | :--- |
+| [**`ovm-native`**](../../skills/ovm-native/SKILL.md) | 設定画からの新規設計、全体修正、座標設計 | メインワークフロー、参考図の計測、造形判断、トポロジ原則 |
+| [**`ovm-native-mesh`**](../../skills/ovm-native-mesh/SKILL.md) | 編集モード・BMesh・Python での面張りやミラー | ネイティブ構築手順、オフライン動作する [`cage.py`](../../skills/ovm-native-mesh/scripts/cage.py) |
+| [**`ovm-head-face`**](../../skills/ovm-head-face/SKILL.md) | 頭部・顔、まばたき貫通、耳根段差、房髪、顔型 | 頭蓋・後頭部、目口ループと半閉じ補正、耳と髪、猫科ケモノ / アニメ / 長マズル / ちび指針 |
+| [**`ovm-body-wardrobe`**](../../skills/ovm-body-wardrobe/SKILL.md) | 二足体幹と関節、肉球・爪・尻尾、服の貫通対策 | 関節の橋渡しと辺数調整、手足と尻尾、レイヤー衣装と干渉エリア対策 |
+| [**`ovm-review`**](../../skills/ovm-review/SKILL.md) | 設定画・赤入れ照合、任意の `.blend` 品質チェック | 同一カメラ比較、赤入れのケージ逆算、[`check_mesh.py`](../../skills/ovm-review/scripts/check_mesh.py) & [`test_mesh.py`](../../skills/ovm-review/scripts/test_mesh.py) |
+
+> [!NOTE]
+> **現在の対応範囲**：初版の実践知見は主に二足猫科ケモノ（Snow 作例は **Astra 6.3** + Blender 5.4.0 Alpha で検証）に基づいています。アニメ顔・長マズル・ちびキャラの指針は試作版で、実データでの検証 PR を歓迎しています。スキル本文は中国語ですが、最新の Coding Agent なら日本語プロンプトからそのまま問題なく利用できます。推論サーバー等は含まれません。
+
+---
+
+## 私たちが大切にしていること
+
+私たちは**人と AI の協働**を信じています。機械的な反復作業をツールに任せ、観察・美意識・想像力・創作にもっと時間を使えるようにしたいと考えています。
+
+すべての人間のアーティストに敬意を払います。瞳の表情をどう残すか、なぜここでエッジを曲げるのか——そうした判断が誰でも見て学び、試して改善できる透明な知識であってほしいと願っています。小さな疑問や 1 段落の修正でも大歓迎です。
+
+> **Respect all the fantasy works.**
+
+---
+
+## 関連リンク・貢献・ライセンス
+
+| 項目 | リンクと詳細 |
+| :--- | :--- |
+| **失敗と改善の記録** | [docs/lessons.md](../../docs/lessons.md)（白虎プロジェクトの実例と[募集中の比較ケース](../../docs/lessons.md#下一批最有用的对照)） |
+| **参考資料一覧** | [docs/sources.md](../../docs/sources.md)（制作時に参照した公開資料。スキルは完全オフライン） |
+| **コントリビュート** | [CONTRIBUTING.md](../../CONTRIBUTING.md) または [Issue を作成](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |
+| **コード・スキル** | [MIT License](../../LICENSE)（`skills/`・`tools/`・`tests/`・ドキュメント） |
+| **作例・サンプル** | [CC BY-NC-SA 4.0](../../examples/LICENSE)（`examples/` 全体。[`examples/snow/`](../../examples/snow/README.md) の著作権は **Gelercatty** に帰属） |

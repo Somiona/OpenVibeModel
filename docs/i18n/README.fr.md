@@ -1,0 +1,194 @@
+<div align="center">
+
+# OpenVibeModel
+
+**Apprenez à tout AI Coding Agent à modéliser des personnages 3D propres et éditables dans Blender — sommet par sommet, arête par arête, quad par quad.**
+
+<sub>Workflow natif en quads 100 % hors ligne · Compatible Claude Code / Codex / Cursor / Antigravity / Astra 6.3 · Installation via <code>npx skills</code></sub>
+
+<br />
+
+[![Code & Skills: MIT](https://img.shields.io/badge/Code%20%26%20Skills-MIT-2563eb?style=flat-square)](../../LICENSE)
+[![Examples: CC BY-NC-SA 4.0](https://img.shields.io/badge/Examples-CC%20BY--NC--SA%204.0-64748b?style=flat-square)](../../examples/LICENSE)
+[![npx skills](https://img.shields.io/badge/npx%20skills-5%20skills-10b981?style=flat-square)](#démarrage-rapide)
+[![CI](https://img.shields.io/github/actions/workflow/status/Somiona/OpenVibeModel/check.yml?style=flat-square&label=CI)](https://github.com/Somiona/OpenVibeModel/actions/workflows/check.yml)
+
+<br />
+
+[简体中文](../../README.md) &nbsp;·&nbsp; [English](README.en.md) &nbsp;·&nbsp; [日本語](README.ja.md) &nbsp;·&nbsp; [Русский](README.ru.md) &nbsp;·&nbsp; **Français**
+
+<br />
+
+[Démarrage rapide](#démarrage-rapide) &nbsp;·&nbsp; [Les 5 skills](#les-5-skills-du-workflow) &nbsp;·&nbsp; [Cas Snow](../../examples/snow/README.md) &nbsp;·&nbsp; [Retours d'expérience](../../docs/lessons.md) &nbsp;·&nbsp; [Contribuer](../../CONTRIBUTING.md)
+
+</div>
+
+<br />
+
+<table>
+  <tr>
+    <td width="47%" align="center">
+      <a href="../../examples/snow/input/concept.webp"><img src="../../examples/snow/input/concept.webp" alt="Planche de concept 2D Snow" width="100%" /></a><br />
+      <sub><b>Entrée</b> · Planche de concept 2D</sub>
+    </td>
+    <td width="23%" align="center">
+      <a href="../../examples/snow/output/Full.webp"><img src="../../examples/snow/output/Full.webp" alt="Corps entier natif Blender" width="100%" /></a><br />
+      <sub><b>Sortie</b> · Corps entier natif</sub>
+    </td>
+    <td width="30%" align="center">
+      <a href="../../examples/snow/output/Portrait.webp"><img src="../../examples/snow/output/Portrait.webp" alt="Gros plan visage Blender" width="100%" /></a><br />
+      <sub><b>Sortie</b> · Regard &amp; museau court</sub>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="../../examples/snow/output/Topology.webp"><img src="../../examples/snow/output/Topology.webp" alt="Topologie en quads de la tête en 6 vues : face, 3/4, profil en haut ; racine d'oreille, paupières et bouche en bas" width="100%" /></a><br />
+      <sub><b>Topologie native en quads (tête)</b> · Boucles bleues : paupières &amp; orbites ; boucles orange : lèvres &amp; museau ; en bas : oreille, clignement &amp; bouche · <a href="../../examples/snow/output/Topology.webp">Ouvrir en haute définition</a></sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <sub>L'exemple <b>Snow (Tigre blanc)</b> a été réalisé avec <b>Astra 6.3</b> et plusieurs cycles de retours humains (© Gelercatty · <a href="../../examples/LICENSE">CC BY-NC-SA 4.0</a>). Illustration méthodologique uniquement — jamais réutilisé comme base mesh.</sub>
+</p>
+
+<details>
+<summary><b>Voir plus : tête nue sous 3 angles &amp; palette d'expressions</b></summary>
+<br />
+
+| Comparaison coiffé vs tête nue (face / 3/4 / profil) |
+| :---: |
+| [![Comparaison coiffé et tête nue](../../examples/snow/output/Face.webp)](../../examples/snow/output/Face.webp) |
+
+| Regard, inclinaison de tête &amp; expressions buccales |
+| :---: |
+| [![Palette d'expressions](../../examples/snow/output/Expressions.webp)](../../examples/snow/output/Expressions.webp) |
+
+Analyse complète dans l'[étude de cas Snow](../../examples/snow/README.md) et les [retours d'expérience](../../docs/lessons.md).
+
+</details>
+
+<br />
+
+> [!IMPORTANT]
+> **🤖 Si vous êtes un Coding Agent (Claude Code / Codex / Cursor / Antigravity / Astra 6.3, etc.), lisez ceci en premier**
+>
+> Pour toute demande de modélisation, retouche ou audit Blender, suivez ces 4 étapes :
+>
+> 1. **Installez ou chargez le skill d'entrée** : exécutez `npx skills add Somiona/OpenVibeModel` pour installer les 5 skills plats ; si vous êtes déjà dans ce dépôt, commencez par [`AGENTS.md`](../../AGENTS.md) et [`skills/ovm-native/SKILL.md`](../../skills/ovm-native/SKILL.md).
+> 2. **Vérifiez l'environnement et le périmètre avant d'agir** : lancez `blender --version` et confirmez la référence ainsi que l'objectif exact (corps entier / tête seule / retouche locale / audit uniquement). Ne devinez pas les spécifications manquantes.
+> 3. **Restez 100 % natif et hors ligne** : construisez des cages en quads éditables dans Blender (Edit Mode, BMesh ou tables Python). **Interdiction** d'importer un modèle tiers, d'appeler une API 3D externe, de faire un voxel remesh ou de cacher un défaut derrière un accessoire.
+> 4. **Double validation à chaque jalon** : rendez face / 3/4 / profil à caméra fixe face au concept, puis exécutez `check_mesh.py` d'[`ovm-review`](../../skills/ovm-review/SKILL.md) sur une copie du `.blend`. Rapportez séparément topologie, fidélité visuelle et poses non testées.
+
+---
+
+## Démarrage rapide
+
+Assurez-vous que **Blender** est installé localement (`blender` dans le `PATH`, ou indiquez son chemin à votre agent), puis installez en une commande :
+
+```sh
+npx skills add Somiona/OpenVibeModel
+```
+
+Vous obtenez **5 skills plats par étape de workflow** : grâce à leur champ YAML `description`, votre agent ne charge automatiquement que le skill utile, sans encombrer son contexte.
+
+<details>
+<summary>Autres méthodes (skill unique / <code>git clone</code> / export hors ligne)</summary>
+<br />
+
+```sh
+# Installer uniquement le skill d'audit et de revue visuelle (outil QA Blender autonome)
+npx skills add Somiona/OpenVibeModel --skill ovm-review
+
+# Sans npx : cloner le dépôt et indiquer le dossier à votre agent
+git clone https://github.com/Somiona/OpenVibeModel.git
+
+# Ou exporter les 5 dossiers de skills propres (Python 3.9+ stdlib uniquement)
+python3 tools/export.py dist/
+```
+
+</details>
+
+### Prompts prêts à copier (joignez votre image de référence)
+
+**Modéliser depuis zéro (tête ou corps entier)**
+
+```text
+Observe la planche de référence jointe et suis le workflow ovm-native d'OpenVibeModel pour construire une tête (ou un corps entier) éditable en quads dans Blender localement. Préserve le regard et la silhouette ; note les zones cachées comme hypothèses réversibles. Livre un .blend éditable, des rendus face/3-4/profil et le rapport check_mesh.py.
+```
+
+**Retouche ciblée sur un `.blend` existant**
+
+```text
+Ouvre character.blend dans ce dossier. À partir de la référence et des annotations jointes, corrige uniquement la jonction d'oreille et l'arrière du crâne tout en verrouillant les yeux, la bouche et le regard. Fournis les rendus avant/après et le rapport d'audit du maillage.
+```
+
+**Audit de maillage uniquement**
+
+```text
+Lance ovm-review sur model.blend, liste les arêtes ouvertes, la géométrie non-manifold, les normales inversées et les écarts cage vs maillage évalué, puis indique quoi corriger en priorité.
+```
+
+---
+
+## Pourquoi pas un générateur 3D IA en un clic ?
+
+Les outils comme Tripo ou Meshy sont pratiques pour un aperçu rapide, mais produisent des triangles denses très pénibles à retoucher ou rigger. **OpenVibeModel prend le parti inverse** : transformer les règles de topologie, de forme et d'audit en Agent Skills hors ligne pour bâtir un vrai maillage éditable dans Blender :
+
+| Critère | Générateurs 3D IA en un clic | OpenVibeModel (Agent + Blender natif) |
+| :--- | :--- | :--- |
+| **Topologie** | Triangles denses ou remesh difficile à éditer | **Cage propre en quads**, modifiable à tout moment |
+| **Retouches fines** | Régénération aléatoire qui déforme tout le visage | **Zones protégées verrouillées** (*« corriger l'oreille sans toucher au regard »*) |
+| **Diagnostic** | Boîte noire opaque face aux pincements/collisions | [`check_mesh.py`](../../skills/ovm-review/scripts/check_mesh.py) et grilles par angle jusqu'à l'arête exacte |
+| **Dépendances** | GPU cloud ou API payantes | **100 % hors ligne** — Blender local + votre Coding Agent |
+
+---
+
+## Les 5 skills du workflow
+
+Les 5 skills s'enchaînent en une boucle complète et vérifiable :
+
+```mermaid
+flowchart LR
+    A["ovm-native · Référence & Plan"] --> B["ovm-native-mesh · Quads natifs"]
+    B --> C["ovm-head-face · Tête & Archétypes"]
+    B --> D["ovm-body-wardrobe · Corps & Habits"]
+    C --> E["ovm-review · Revue & check_mesh.py"]
+    D --> E
+```
+
+| Skill | Déclenchement automatique | Contenu principal |
+| :--- | :--- | :--- |
+| [**`ovm-native`**](../../skills/ovm-native/SKILL.md) | Démarrer depuis un concept, planifier, repères | Workflow maître, mesures de référence, diagnostic de forme, topologie |
+| [**`ovm-native-mesh`**](../../skills/ovm-native-mesh/SKILL.md) | Construire en quads (Edit Mode, BMesh, Python) | Guide natif étape par étape + utilitaire hors ligne [`cage.py`](../../skills/ovm-native-mesh/scripts/cage.py) |
+| [**`ovm-head-face`**](../../skills/ovm-head-face/SKILL.md) | Tête/visage, clignement, racine d'oreilles, mèches | Crâne, boucles faciales & mi-clignement, oreilles/cheveux, guides Félin / Anime / Museau long / Chibi |
+| [**`ovm-body-wardrobe`**](../../skills/ovm-body-wardrobe/SKILL.md) | Torse/articulations, pattes/queue, vêtements | Ponts articulaires et densité, pattes & queue, vêtements & zones de contact |
+| [**`ovm-review`**](../../skills/ovm-review/SKILL.md) | Comparaison visuelle, annotations 2D, audit `.blend` | Revue à caméra fixe, report sur cage, [`check_mesh.py`](../../skills/ovm-review/scripts/check_mesh.py) & [`test_mesh.py`](../../skills/ovm-review/scripts/test_mesh.py) |
+
+> [!NOTE]
+> **Périmètre & langue des skills** : L'expérience terrain de cette première version vient surtout d'un personnage kemono félin bipède (Snow validé avec **Astra 6.3** sous Blender 5.4.0 Alpha). Les guides anime, museau long et chibi sont des bases de travail ouvertes aux PR. Les fichiers de skills sont rédigés en chinois, ce que les Coding Agents modernes lisent sans effort même lorsque vous promptez en français. Aucun service d'inférence n'est inclus.
+
+---
+
+## Notre démarche
+
+Nous croyons en la **collaboration humain–IA** : confier la mécanique répétitive aux outils afin de garder plus de temps pour l'observation, la sensibilité, l'imagination et la création.
+
+Nous respectons profondément les artistes humains. Savoir comment préserver un regard ou pourquoi une boucle tourne à tel endroit mérite d'être transparent, partageable et transmissible. Même un paragraphe ou une capture comparative peut faire gagner des heures aux suivants.
+
+> **Respect all the fantasy works.**
+
+---
+
+## Liens · Contribuer · Licence
+
+| Rubrique | Détails |
+| :--- | :--- |
+| **Retours d'expérience** | [docs/lessons.md](../../docs/lessons.md) — pièges réels de Snow & [comparaisons recherchées](../../docs/lessons.md#下一批最有用的对照) |
+| **Sources d'étude** | [docs/sources.md](../../docs/sources.md) — références consultées (les skills fonctionnent 100 % hors ligne) |
+| **Contribuer** | [CONTRIBUTING.md](../../CONTRIBUTING.md) ou [ouvrir une Issue](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |
+| **Code & Skills** | [MIT License](../../LICENSE) (`skills/`, `tools/`, `tests/` et documentation) |
+| **Dossier `examples/`** | [CC BY-NC-SA 4.0](../../examples/LICENSE) (tout `examples/` ; droits d'auteur de [`examples/snow/`](../../examples/snow/README.md) : **Gelercatty**) |

@@ -19,7 +19,7 @@
 
 <br />
 
-[Быстрый старт](#быстрый-старт) &nbsp;·&nbsp; [5 навыков](#5-навыков-рабочего-процесса) &nbsp;·&nbsp; [Кейс Snow](../../examples/snow/README.md) &nbsp;·&nbsp; [Разбор ошибок](../../docs/lessons.md) &nbsp;·&nbsp; [Участие](CONTRIBUTING.ru.md)
+[Быстрый старт](#быстрый-старт) &nbsp;·&nbsp; [5 навыков](#5-навыков-рабочего-процесса) &nbsp;·&nbsp; [Аддоны Blender](../../BLENDER_ADDONS.md) &nbsp;·&nbsp; [Кейс Snow](../../examples/snow/README.md) &nbsp;·&nbsp; [Разбор ошибок](../../docs/lessons.md) &nbsp;·&nbsp; [Участие](CONTRIBUTING.ru.md)
 
 </div>
 
@@ -201,6 +201,22 @@ flowchart LR
 
 ---
 
+## Подборка бесплатных аддонов Blender для моделирования персонажей
+
+> Это справочник для художников и **не Agent Skill** (навыки OpenVibeModel работают автономно и не требуют установки этих аддонов).
+
+| Этап | Лучшие бесплатные / OSS-инструменты (⭐⭐⭐) |
+| :--- | :--- |
+| **Моделирование и ретопология** | `PolyTailor` / `PolyQuilt` + `EdgeFlow` + `LoopTools` |
+| **Риггинг, веса и деформации** | `Rigify` + `EasyWeight` + `Pose Shape Keys` + `Mio3 Copy Weight` |
+| **UV и материалы** | `Mio3 UV` + `Texel Density Checker` + `Node Wrangler` |
+| **ARKit и аватары VRChat / VRM** | `Shape Key Helper` + `ARKit Blendshape Helper` + `VRM Add-on` / `Cats` |
+| **Hard-surface экипировка и CAD** | `CAD Sketcher` + `Bool Tool` + `STEPper Reborn` + `3D Print Toolbox` |
+
+Полный список по категориям (на китайском, включая Unity-инструменты для VRChat и советы по установке): 👉 [**BLENDER_ADDONS.md**](../../BLENDER_ADDONS.md).
+
+---
+
 ## Зачем мы это делаем
 
 Мы верим в **сотворчество человека и ИИ** — пусть инструменты берут на себя механическую рутину, оставляя больше времени для наблюдательности, вкуса, воображения и творчества.
@@ -215,6 +231,7 @@ flowchart LR
 
 | Раздел | Подробности |
 | :--- | :--- |
+| **Аддоны Blender** | [BLENDER_ADDONS.md](../../BLENDER_ADDONS.md) — подборка бесплатных и open-source аддонов для персонажей (не Skill) |
 | **Разбор ошибок** | [docs/lessons.md](../../docs/lessons.md) — реальные кейсы из Snow и [самые востребованные примеры](../../docs/lessons.md#下一批最有用的对照) |
 | **Источники** | [docs/sources.md](../../docs/sources.md) — использованные материалы (навыки работают 100% офлайн) |
 | **Участие** | [CONTRIBUTING.ru.md](CONTRIBUTING.ru.md) или [откройте Issue](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |

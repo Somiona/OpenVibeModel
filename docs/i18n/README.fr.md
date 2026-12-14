@@ -19,7 +19,7 @@
 
 <br />
 
-[Démarrage rapide](#démarrage-rapide) &nbsp;·&nbsp; [Les 5 skills](#les-5-skills-du-workflow) &nbsp;·&nbsp; [Cas Snow](../../examples/snow/README.md) &nbsp;·&nbsp; [Retours d'expérience](../../docs/lessons.md) &nbsp;·&nbsp; [Contribuer](CONTRIBUTING.fr.md)
+[Démarrage rapide](#démarrage-rapide) &nbsp;·&nbsp; [Les 5 skills](#les-5-skills-du-workflow) &nbsp;·&nbsp; [Add-ons Blender](../../BLENDER_ADDONS.md) &nbsp;·&nbsp; [Cas Snow](../../examples/snow/README.md) &nbsp;·&nbsp; [Retours d'expérience](../../docs/lessons.md) &nbsp;·&nbsp; [Contribuer](CONTRIBUTING.fr.md)
 
 </div>
 
@@ -201,6 +201,22 @@ flowchart LR
 
 ---
 
+## Sélection d'add-ons Blender gratuits pour la modélisation de personnages
+
+> Cette liste est un **guide compagnon pour les artistes humains, et non un Agent Skill** (les skills OpenVibeModel fonctionnent de manière autonome sans aucun de ces plugins).
+
+| Étape | Sélection gratuite / open-source (⭐⭐⭐) |
+| :--- | :--- |
+| **Modélisation & Retopologie** | `PolyTailor` / `PolyQuilt` + `EdgeFlow` + `LoopTools` |
+| **Rigging, Poids & Déformations** | `Rigify` + `EasyWeight` + `Pose Shape Keys` + `Mio3 Copy Weight` |
+| **UV & Matériaux** | `Mio3 UV` + `Texel Density Checker` + `Node Wrangler` |
+| **ARKit, Face Tracking & Avatars** | `Shape Key Helper` + `ARKit Blendshape Helper` + `VRM Add-on` / `Cats` |
+| **Équipement Hard-Surface & CAD** | `CAD Sketcher` + `Bool Tool` + `STEPper Reborn` + `3D Print Toolbox` |
+
+Liste complète par catégorie (en chinois, avec outils Unity VRChat et guide d'installation) : 👉 [**BLENDER_ADDONS.md**](../../BLENDER_ADDONS.md).
+
+---
+
 ## Notre démarche
 
 Nous croyons en la **collaboration humain–IA** : confier la mécanique répétitive aux outils afin de garder plus de temps pour l'observation, la sensibilité, l'imagination et la création.
@@ -215,6 +231,7 @@ Nous respectons profondément les artistes humains. Savoir comment préserver un
 
 | Rubrique | Détails |
 | :--- | :--- |
+| **Add-ons recommandés** | [BLENDER_ADDONS.md](../../BLENDER_ADDONS.md) — sélection d'add-ons Blender gratuits/OSS pour personnages (hors Skill) |
 | **Retours d'expérience** | [docs/lessons.md](../../docs/lessons.md) — pièges réels de Snow & [comparaisons recherchées](../../docs/lessons.md#下一批最有用的对照) |
 | **Sources d'étude** | [docs/sources.md](../../docs/sources.md) — références consultées (les skills fonctionnent 100 % hors ligne) |
 | **Contribuer** | [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md) ou [ouvrir une Issue](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |

@@ -19,7 +19,7 @@
 
 <br />
 
-[快速开始](#快速开始) &nbsp;·&nbsp; [工作流与技能](#5-个工作流技能) &nbsp;·&nbsp; [白虎案例](examples/snow/README.md) &nbsp;·&nbsp; [踩坑复盘](docs/lessons.md) &nbsp;·&nbsp; [参与贡献](CONTRIBUTING.md)
+[快速开始](#快速开始) &nbsp;·&nbsp; [工作流与技能](#5-个工作流技能) &nbsp;·&nbsp; [常用插件](BLENDER_ADDONS.md) &nbsp;·&nbsp; [白虎案例](examples/snow/README.md) &nbsp;·&nbsp; [踩坑复盘](docs/lessons.md) &nbsp;·&nbsp; [参与贡献](CONTRIBUTING.md)
 
 </div>
 
@@ -203,6 +203,22 @@ flowchart LR
 
 ---
 
+## Blender 角色建模常用插件精选
+
+> 本栏为面向人类建模师整理的免费 / 开源插件精选，**不属于 Agent Skill**（运行 OpenVibeModel 技能本身不要求安装这些插件）。
+
+| 环节 | 精选组合（⭐⭐⭐ 核心推荐） |
+| :--- | :--- |
+| **角色建模与重拓扑** | `PolyTailor` / `PolyQuilt` + `EdgeFlow` + `LoopTools` |
+| **绑骨、权重与关节形变** | `Rigify` + `EasyWeight` + `Pose Shape Keys` + `Mio3 Copy Weight` |
+| **UV 与材质** | `Mio3 UV` + `Texel Density Checker` + `Node Wrangler` |
+| **ARKit 面捕与 Avatar** | `Shape Key Helper` + `ARKit Blendshape Helper` + `VRM Add-on` / `Cats` |
+| **装备硬表面与 CAD** | `CAD Sketcher` + `Bool Tool` + `STEPper Reborn` + `3D Print Toolbox` |
+
+完整分类、推荐等级、VRChat Unity 配套工具与安装说明见 👉 [**Blender 角色建模常用插件推荐清单（BLENDER_ADDONS.md）**](BLENDER_ADDONS.md)。
+
+---
+
 ## 我们的初心
 
 我们相信**人机协作**——让工具分担枯燥的重复劳动，把更多时间留给观察、审美、想象和创作。
@@ -217,6 +233,7 @@ flowchart LR
 
 | 栏目 | 入口与说明 |
 | :--- | :--- |
+| **常用插件清单** | [BLENDER_ADDONS.md](BLENDER_ADDONS.md) — Blender 角色建模免费/开源常用插件推荐（非 Skill，供人工精修参考） |
 | **踩坑复盘** | [docs/lessons.md](docs/lessons.md) — 白虎项目真实踩坑记录与[最期待补充的对照案例](docs/lessons.md#下一批最有用的对照) |
 | **参考索引** | [docs/sources.md](docs/sources.md) — 制作期间查阅的公开资料出处（日常使用技能完全离线） |
 | **参与贡献** | [CONTRIBUTING.md](CONTRIBUTING.md) 或直接 [提交 Issue](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |

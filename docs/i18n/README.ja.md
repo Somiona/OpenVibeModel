@@ -19,7 +19,7 @@
 
 <br />
 
-[クイックスタート](#クイックスタート) &nbsp;·&nbsp; [5 つのスキル](#5-つのワークフロースキル) &nbsp;·&nbsp; [白虎サンプル](../../examples/snow/README.md) &nbsp;·&nbsp; [振り返り](../../docs/lessons.md) &nbsp;·&nbsp; [コントリビュート](CONTRIBUTING.ja.md)
+[クイックスタート](#クイックスタート) &nbsp;·&nbsp; [5 つのスキル](#5-つのワークフロースキル) &nbsp;·&nbsp; [おすすめアドオン](../../BLENDER_ADDONS.md) &nbsp;·&nbsp; [白虎サンプル](../../examples/snow/README.md) &nbsp;·&nbsp; [振り返り](../../docs/lessons.md) &nbsp;·&nbsp; [コントリビュート](CONTRIBUTING.ja.md)
 
 </div>
 
@@ -201,6 +201,22 @@ flowchart LR
 
 ---
 
+## Blender キャラクターモデリング定番アドオン厳選
+
+> 人間のモデラー向けにまとめた無料・オープンソースのアドオン集です（**Agent Skill ではありません**。OpenVibeModel スキル自体はこれらの導入なしで動作します）。
+
+| 工程 | 厳選コンボ（⭐⭐⭐ コア推奨） |
+| :--- | :--- |
+| **モデリング・リトポロジー** | `PolyTailor` / `PolyQuilt` + `EdgeFlow` + `LoopTools` |
+| **リグ・ウェイト・関節補正** | `Rigify` + `EasyWeight` + `Pose Shape Keys` + `Mio3 Copy Weight` |
+| **UV・マテリアル** | `Mio3 UV` + `Texel Density Checker` + `Node Wrangler` |
+| **ARKit 顔トラ・アバター** | `Shape Key Helper` + `ARKit Blendshape Helper` + `VRM Add-on` / `Cats` |
+| **ハードサーフェス・CAD** | `CAD Sketcher` + `Bool Tool` + `STEPper Reborn` + `3D Print Toolbox` |
+
+全カテゴリ・VRChat Unity ツール・導入方法の完全リスト（中国語）はこちら 👉 [**BLENDER_ADDONS.md**](../../BLENDER_ADDONS.md)。
+
+---
+
 ## 私たちが大切にしていること
 
 私たちは**人と AI の協働**を信じています。機械的な反復作業をツールに任せ、観察・美意識・想像力・創作にもっと時間を使えるようにしたいと考えています。
@@ -215,6 +231,7 @@ flowchart LR
 
 | 項目 | リンクと詳細 |
 | :--- | :--- |
+| **おすすめアドオン集** | [BLENDER_ADDONS.md](../../BLENDER_ADDONS.md)（キャラクター制作向け無料・OSS アドオン一覧／Skill 外の参考資料） |
 | **失敗と改善の記録** | [docs/lessons.md](../../docs/lessons.md)（白虎プロジェクトの実例と[募集中の比較ケース](../../docs/lessons.md#下一批最有用的对照)） |
 | **参考資料一覧** | [docs/sources.md](../../docs/sources.md)（制作時に参照した公開資料。スキルは完全オフライン） |
 | **コントリビュート** | [CONTRIBUTING.ja.md](CONTRIBUTING.ja.md) または [Issue を作成](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |

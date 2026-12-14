@@ -19,7 +19,7 @@
 
 <br />
 
-[Quick Start](#quick-start) &nbsp;·&nbsp; [The 5 Skills](#the-5-workflow-skills) &nbsp;·&nbsp; [Snow Showcase](../../examples/snow/README.md) &nbsp;·&nbsp; [Lessons Learned](../../docs/lessons.md) &nbsp;·&nbsp; [Contributing](CONTRIBUTING.en.md)
+[Quick Start](#quick-start) &nbsp;·&nbsp; [The 5 Skills](#the-5-workflow-skills) &nbsp;·&nbsp; [Blender Add-ons](../../BLENDER_ADDONS.md) &nbsp;·&nbsp; [Snow Showcase](../../examples/snow/README.md) &nbsp;·&nbsp; [Lessons Learned](../../docs/lessons.md) &nbsp;·&nbsp; [Contributing](CONTRIBUTING.en.md)
 
 </div>
 
@@ -201,6 +201,22 @@ flowchart LR
 
 ---
 
+## Curated Free Blender Add-ons for Character Modeling
+
+> This list is a **non-skill companion reference for human modelers** (OpenVibeModel's Agent Skills work standalone without installing any of these add-ons).
+
+| Stage | Core Free / Open-Source Picks (⭐⭐⭐) |
+| :--- | :--- |
+| **Modeling & Retopology** | `PolyTailor` / `PolyQuilt` + `EdgeFlow` + `LoopTools` |
+| **Rigging, Weights & Corrective Shapes** | `Rigify` + `EasyWeight` + `Pose Shape Keys` + `Mio3 Copy Weight` |
+| **UV & Materials** | `Mio3 UV` + `Texel Density Checker` + `Node Wrangler` |
+| **ARKit Face Tracking & Avatars** | `Shape Key Helper` + `ARKit Blendshape Helper` + `VRM Add-on` / `Cats` |
+| **Hard-Surface Gear & CAD** | `CAD Sketcher` + `Bool Tool` + `STEPper Reborn` + `3D Print Toolbox` |
+
+See the full categorized list (in Chinese, including VRChat Unity tools & install tips): 👉 [**BLENDER_ADDONS.md**](../../BLENDER_ADDONS.md).
+
+---
+
 ## Why We Built This
 
 We believe in **human–AI collaboration** — letting tools carry the repetitive mechanical work so creators keep more time for observation, taste, imagination, and craft.
@@ -215,6 +231,7 @@ We deeply respect human artists. How a gaze stays alive or why an edge loop turn
 
 | Section | Details |
 | :--- | :--- |
+| **Recommended Add-ons** | [BLENDER_ADDONS.md](../../BLENDER_ADDONS.md) — curated free/open-source Blender add-ons for character modeling (non-skill) |
 | **Lessons Learned** | [docs/lessons.md](../../docs/lessons.md) — real Snow case pitfalls & [most wanted comparisons](../../docs/lessons.md#下一批最有用的对照) |
 | **Study Sources** | [docs/sources.md](../../docs/sources.md) — references consulted during creation (skills run 100% offline) |
 | **Contributing** | [CONTRIBUTING.en.md](CONTRIBUTING.en.md) or [open an Issue](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |

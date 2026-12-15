@@ -19,7 +19,7 @@
 
 <br />
 
-[快速开始](#快速开始) &nbsp;·&nbsp; [工作流与技能](#7-个工作流技能) &nbsp;·&nbsp; [常用插件](BLENDER_ADDONS.md) &nbsp;·&nbsp; [白虎案例](examples/snow/README.md) &nbsp;·&nbsp; [建模日记](proj/snow/README.md) &nbsp;·&nbsp; [踩坑复盘](docs/lessons.md) &nbsp;·&nbsp; [参与贡献](CONTRIBUTING.md)
+[快速开始](#快速开始) &nbsp;·&nbsp; [工作流与技能](#7-个工作流技能) &nbsp;·&nbsp; [常用插件](BLENDER_ADDONS.md) &nbsp;·&nbsp; [白虎案例](examples/snow/README.md) &nbsp;·&nbsp; [Snow 的诞生日记](#snow-的诞生日记) &nbsp;·&nbsp; [踩坑复盘](docs/lessons.md) &nbsp;·&nbsp; [参与贡献](CONTRIBUTING.md)
 
 </div>
 
@@ -70,6 +70,16 @@
 完整拆解见 [白虎案例页](examples/snow/README.md) 与 [踩坑复盘](docs/lessons.md)。
 
 </details>
+
+## Snow 的诞生日记！
+
+白虎少年 Snow是怎么从设定图里走出来的？我们把每天给 Snow 改过的细节、试过又推翻的想法，还有动手前后的对比图，都记在这里。
+
+**[2026-12-15 · 耳朵已经焊好了，为什么还像贴上去的？](proj/snow/2026-12-15/README.md)**
+
+藏起头发，才看见耳根有个小凹口。今天从这里改起，顺着脸颊一路修到肩膀。最后把镜头移到头顶，又发现后脑两侧的毛发还不够圆。
+
+[翻阅全部日记 →](proj/snow/README.md)
 
 <br />
 
@@ -250,4 +260,4 @@ flowchart LR
 | **参考索引** | [docs/sources.md](docs/sources.md) — 制作期间查阅的公开资料出处（日常使用技能完全离线） |
 | **参与贡献** | [CONTRIBUTING.md](CONTRIBUTING.md) 或直接 [提交 Issue](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |
 | **代码与技能许可** | [MIT License](LICENSE)（覆盖 `skills/`、`tools/`、`tests/` 与仓库文档） |
-| **示例素材许可** | [CC BY-NC-SA 4.0](examples/LICENSE)（覆盖 `examples/` 和 [Snow 建模日记](proj/snow/README.md)的配图，Snow 角色与图像版权归 **Gelercatty** 所有） |
+| **示例素材许可** | [CC BY-NC-SA 4.0](examples/LICENSE)（覆盖 `examples/` 和 [Snow 的诞生日记](proj/snow/README.md)的配图，Snow 角色与图像版权归 **Gelercatty** 所有） |

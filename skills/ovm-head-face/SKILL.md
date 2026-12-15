@@ -22,7 +22,7 @@ description: 塑造或修复 Blender 角色头部、颅面后脑、眼口环线�
 | --- | --- | --- |
 | 颅面、后脑扁或枕部鼓包、颅底与颈根断层 | [颅顶到颈根](references/cranium.md) | — |
 | 眼裂、眼眶、口缝、嘴角、半眨眼穿球、微笑夹痕 | [眼口环线](references/face-loops.md) | [眼口接线与半眨眼修正](references/face-patches.md) |
-| 耳廓与头壳连续接缝、可拆耳接口、分层块面毛束 | [耳根与毛发](references/ears-hair.md) | [接口算例与转耳检查](references/ear-seat.md) |
+| 耳根像贴上去、可拆耳接口、后脑发束贴头或俯视显尖 | [耳根与毛发](references/ears-hair.md) | [接口算例与转耳检查](references/ear-seat.md) |
 
 ## 3. 推荐推进顺序与配套技能
 

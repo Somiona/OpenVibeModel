@@ -52,7 +52,7 @@
 </table>
 
 <p align="center">
-  <sub>The <b>Snow (White Tiger)</b> showcase was built with <b>Astra 6.3</b> and iterative human feedback (© Gelercatty · <a href="../../examples/LICENSE">CC BY-NC-SA 4.0</a>). Visual reference only — never reused as a base mesh.</sub>
+  <sub>The <b>Snow</b> showcase was built with <b>Astra 6.3</b> and iterative human feedback (© Gelercatty · <a href="../../examples/LICENSE">CC BY-NC-SA 4.0</a>). Visual reference only — never reused as a base mesh.</sub>
 </p>
 
 <details>

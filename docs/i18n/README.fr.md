@@ -52,7 +52,7 @@
 </table>
 
 <p align="center">
-  <sub>L'exemple <b>Snow (Tigre blanc)</b> a été réalisé avec <b>Astra 6.3</b> et plusieurs cycles de retours humains (© Gelercatty · <a href="../../examples/LICENSE">CC BY-NC-SA 4.0</a>). Illustration méthodologique uniquement — jamais réutilisé comme base mesh.</sub>
+  <sub>L'exemple <b>Snow</b> a été réalisé avec <b>Astra 6.3</b> et plusieurs cycles de retours humains (© Gelercatty · <a href="../../examples/LICENSE">CC BY-NC-SA 4.0</a>). Illustration méthodologique uniquement — jamais réutilisé comme base mesh.</sub>
 </p>
 
 <details>

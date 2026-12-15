@@ -1,4 +1,4 @@
-# Snow · 建模日记
+# Snow 的诞生日记！
 
 [![Snow Breeze 的头肩布线、净头和完整造型](2026-12-15/images/Breeze.webp)](2026-12-15/README.md)
 

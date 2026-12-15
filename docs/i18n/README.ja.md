@@ -19,7 +19,7 @@
 
 <br />
 
-[クイックスタート](#クイックスタート) &nbsp;·&nbsp; [7 つのスキル](#7-つのワークフロースキル) &nbsp;·&nbsp; [おすすめアドオン](../../BLENDER_ADDONS.md) &nbsp;·&nbsp; [白虎サンプル](../../examples/snow/README.md) &nbsp;·&nbsp; [振り返り](../../docs/lessons.md) &nbsp;·&nbsp; [コントリビュート](CONTRIBUTING.ja.md)
+[クイックスタート](#クイックスタート) &nbsp;·&nbsp; [7 つのスキル](#7-つのワークフロースキル) &nbsp;·&nbsp; [おすすめアドオン](../../BLENDER_ADDONS.md) &nbsp;·&nbsp; [Snow サンプル](../../examples/snow/README.md) &nbsp;·&nbsp; [振り返り](../../docs/lessons.md) &nbsp;·&nbsp; [コントリビュート](CONTRIBUTING.ja.md)
 
 </div>
 
@@ -28,7 +28,7 @@
 <table>
   <tr>
     <td width="47%" align="center">
-      <a href="../../examples/snow/input/concept.webp"><img src="../../examples/snow/input/concept.webp" alt="白虎キャラクター設定表" width="100%" /></a><br />
+      <a href="../../examples/snow/input/concept.webp"><img src="../../examples/snow/input/concept.webp" alt="Snow キャラクター設定表" width="100%" /></a><br />
       <sub><b>入力</b> · 2D キャラクター設定画</sub>
     </td>
     <td width="23%" align="center">
@@ -45,14 +45,14 @@
 <table>
   <tr>
     <td align="center">
-      <a href="../../examples/snow/output/Topology.webp"><img src="../../examples/snow/output/Topology.webp" alt="白虎頭部の四角面トポロジ。上段は正面・斜め・側面、下段は耳根・まぶた・口周りの拡大" width="100%" /></a><br />
+      <a href="../../examples/snow/output/Topology.webp"><img src="../../examples/snow/output/Topology.webp" alt="Snow 頭部の四角面トポロジ。上段は正面・斜め・側面、下段は耳根・まぶた・口周りの拡大" width="100%" /></a><br />
       <sub><b>ネイティブ四角面・頭部トポロジ</b> · 青線はまぶたと眼窩、橙線は唇縁とマズル。下段は耳の付け根・まばたき・口周りの拡大 · <a href="../../examples/snow/output/Topology.webp">高解像度で開く</a></sub>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <sub>作例「<b>Snow・白虎少年</b>」は <b>Astra 6.3</b> と複数回の手動フィードバックで制作されました（© Gelercatty · <a href="../../examples/LICENSE">CC BY-NC-SA 4.0</a>）。手法の解説用であり、新規キャラの素体には流用しません。</sub>
+  <sub>作例「<b>Snow</b>」は <b>Astra 6.3</b> と複数回の手動フィードバックで制作されました（© Gelercatty · <a href="../../examples/LICENSE">CC BY-NC-SA 4.0</a>）。手法の解説用であり、新規キャラの素体には流用しません。</sub>
 </p>
 
 <details>
@@ -67,7 +67,7 @@
 | :---: |
 | [![表情バリエーション](../../examples/snow/output/Expressions.webp)](../../examples/snow/output/Expressions.webp) |
 
-詳細な解説は [白虎ケーススタディ](../../examples/snow/README.md) と [振り返り](../../docs/lessons.md) をご覧ください。
+詳細な解説は [Snow ケーススタディ](../../examples/snow/README.md) と [振り返り](../../docs/lessons.md) をご覧ください。
 
 </details>
 
@@ -243,7 +243,7 @@ flowchart LR
 | 項目 | リンクと詳細 |
 | :--- | :--- |
 | **おすすめアドオン集** | [BLENDER_ADDONS.md](../../BLENDER_ADDONS.md)（キャラクター制作向け無料・OSS アドオン一覧／Skill 外の参考資料） |
-| **失敗と改善の記録** | [docs/lessons.md](../../docs/lessons.md)（白虎プロジェクトの実例と[募集中の比較ケース](../../docs/lessons.md#下一批最有用的对照)） |
+| **失敗と改善の記録** | [docs/lessons.md](../../docs/lessons.md)（Snow プロジェクトの実例と[募集中の比較ケース](../../docs/lessons.md#下一批最有用的对照)） |
 | **参考資料一覧** | [docs/sources.md](../../docs/sources.md)（制作時に参照した公開資料。スキルは完全オフライン） |
 | **コントリビュート** | [CONTRIBUTING.ja.md](CONTRIBUTING.ja.md) または [Issue を作成](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |
 | **コード・スキル** | [MIT License](../../LICENSE)（`skills/`・`tools/`・`tests/`・ドキュメント） |

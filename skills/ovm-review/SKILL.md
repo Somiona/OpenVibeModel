@@ -1,6 +1,6 @@
 ---
 name: ovm-review
-description: 验收与诊断 Blender 角色模型：对照原画、转面图与红线批注把二维修改落回控制笼，并运行 check_mesh.py 检查控制笼与视口求值的开边、非流形、孤立点、翻面和变形质量（visual review & Blender mesh QA）。
+description: 验收与诊断 Blender 角色模型：对照原画、转面图与红线批注把二维修改落回控制笼，从俯视轮廓区分头壳与发束的变化，并运行 check_mesh.py 检查控制笼与视口求值的开边、非流形、孤立点、翻面和变形质量（visual review & Blender mesh QA）。
 ---
 
 # 视觉对照与网格验收
@@ -12,6 +12,7 @@ description: 验收与诊断 Blender 角色模型：对照原画、转面图与�
 | 你现在要做什么 | 读这份文档 | 配套脚本 |
 | --- | --- | --- |
 | 对照参考图、多角度白模和红线批注定位失真，映射回底笼 | [视觉复查与批注](references/visual-review.md) | — |
+| 后脑显尖、发型贴头或调蓬后头宽改变，定位形成轮廓的发束 | [俯视轮廓分层对照](references/rear-profile.md) | [rear_profile.py](scripts/rear_profile.py) |
 | 检查 `.blend` 的开边、非流形、孤立点、翻面、退化与求值差异 | [网格验收指南](references/mesh-check.md) | [check_mesh.py](scripts/check_mesh.py) · [test_mesh.py](scripts/test_mesh.py) |
 
 ## 快速执行网格体检

@@ -1,6 +1,6 @@
 ---
 name: ovm-body-wardrobe
-description: 建立或修复双足角色连续躯干与关节、手掌兽爪、足弓、尾巴及分层服装配饰，处理抬臂塌肩、屈髋夹面、握拳夹蹼、尾根穿裤与插袋穿插（body joints, paws, tail, layered wardrobe）。
+description: 建立或修复双足角色的颈肩过渡、头肩比例、连续躯干与关节、手掌兽爪、足弓、尾巴及分层服装配饰，处理抬臂塌肩、屈髋夹面、握拳夹蹼、尾根穿裤与插袋穿插（body joints, paws, tail, layered wardrobe）。
 ---
 
 # 躯干关节、手足尾巴与分层服装

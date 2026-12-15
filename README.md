@@ -19,7 +19,7 @@
 
 <br />
 
-[快速开始](#快速开始) &nbsp;·&nbsp; [工作流与技能](#7-个工作流技能) &nbsp;·&nbsp; [常用插件](BLENDER_ADDONS.md) &nbsp;·&nbsp; [白虎案例](examples/snow/README.md) &nbsp;·&nbsp; [踩坑复盘](docs/lessons.md) &nbsp;·&nbsp; [参与贡献](CONTRIBUTING.md)
+[快速开始](#快速开始) &nbsp;·&nbsp; [工作流与技能](#7-个工作流技能) &nbsp;·&nbsp; [常用插件](BLENDER_ADDONS.md) &nbsp;·&nbsp; [白虎案例](examples/snow/README.md) &nbsp;·&nbsp; [建模日记](proj/snow/README.md) &nbsp;·&nbsp; [踩坑复盘](docs/lessons.md) &nbsp;·&nbsp; [参与贡献](CONTRIBUTING.md)
 
 </div>
 
@@ -206,7 +206,7 @@ flowchart LR
 | [**`ovm-head-face`**](skills/ovm-head-face/SKILL.md) | 建头、修脸、眨眼穿模、耳根折痕、毛束与面型 | 颅面后脑、眼口环线与半眨眼修正、耳根毛束、猫科 / 动漫 / 长吻 / Q 版面型 |
 | [**`ovm-body-wardrobe`**](skills/ovm-body-wardrobe/SKILL.md) | 建双足躯干四肢、关节夹面、手爪尾巴、服装穿插 | 关节桥接与增线算例、手足肉垫与尾巴、分层衣物与接触区处理 |
 | [**`ovm-rig-deform`**](skills/ovm-rig-deform/SKILL.md) | 关节折叠布线、局部增减线与极点、绑骨权重、姿势修正与动态形变 | 3-to-1 全四边面收线（含 4 张 SVG 示意）、跨物种运动链（双足/四足/多肢/有翼）、权重与 Corrective Shape Keys、多帧动态诊断脚本 [`pose_audit.py`](skills/ovm-rig-deform/scripts/pose_audit.py) |
-| [**`ovm-review`**](skills/ovm-review/SKILL.md) | 对照原画与红线批注修形、对 `.blend` 做网格体检 | 同机位视觉复查、批注回映射底笼、[`check_mesh.py`](skills/ovm-review/scripts/check_mesh.py) 与 [`test_mesh.py`](skills/ovm-review/scripts/test_mesh.py) |
+| [**`ovm-review`**](skills/ovm-review/SKILL.md) | 对照原画与红线批注修形、对 `.blend` 做网格体检 | 同机位视觉复查、[俯视发缘测量](skills/ovm-review/references/rear-profile.md)、批注回映射底笼、[`check_mesh.py`](skills/ovm-review/scripts/check_mesh.py) 与 [`test_mesh.py`](skills/ovm-review/scripts/test_mesh.py) |
 | [**`ovm-teach`**](skills/ovm-teach/SKILL.md) | 用户明确想学手动建模、拓扑/绑骨或角色与模型设计原理 | 独立学习工作区（`MISSION.md` / 学习记录 / 术语表）、主工程安全练习副本与微型 `.blend` 练习场、Markdown 课单、角色设计课程地图与 MCP/脚本作业批改 |
 
 > [!NOTE]
@@ -245,8 +245,9 @@ flowchart LR
 | 栏目 | 入口与说明 |
 | :--- | :--- |
 | **常用插件清单** | [BLENDER_ADDONS.md](BLENDER_ADDONS.md) — Blender 角色建模免费/开源常用插件推荐（非 Skill，供人工精修参考） |
+| **建模手记** | [Snow 的耳朵已经焊好了，为什么还像贴上去的？](proj/snow/2026-12-15/README.md) · 用同机位看耳根、短吻、颈肩和后脑发束。 |
 | **踩坑复盘** | [docs/lessons.md](docs/lessons.md) — 白虎项目真实踩坑记录与[最期待补充的对照案例](docs/lessons.md#下一批最有用的对照) |
 | **参考索引** | [docs/sources.md](docs/sources.md) — 制作期间查阅的公开资料出处（日常使用技能完全离线） |
 | **参与贡献** | [CONTRIBUTING.md](CONTRIBUTING.md) 或直接 [提交 Issue](https://github.com/Somiona/OpenVibeModel/issues/new/choose) |
 | **代码与技能许可** | [MIT License](LICENSE)（覆盖 `skills/`、`tools/`、`tests/` 与仓库文档） |
-| **示例素材许可** | [CC BY-NC-SA 4.0](examples/LICENSE)（覆盖整个 `examples/` 目录；[`examples/snow/`](examples/snow/README.md) 版权归 **Gelercatty** 所有） |
+| **示例素材许可** | [CC BY-NC-SA 4.0](examples/LICENSE)（覆盖 `examples/` 和 [Snow 建模日记](proj/snow/README.md)的配图，Snow 角色与图像版权归 **Gelercatty** 所有） |

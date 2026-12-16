@@ -36,7 +36,7 @@
 | 关节折叠布线、局部增减线、绑骨权重、姿势修正与 `pose_audit.py` | [`skills/ovm-rig-deform/`](skills/ovm-rig-deform/SKILL.md)（`SKILL.md`、`references/` 与 `scripts/`） |
 | 视觉对照、红线批注回溯与 `check_mesh.py` 质检脚本 | [`skills/ovm-review/`](skills/ovm-review/SKILL.md)（`SKILL.md`、`references/` 与 `scripts/`） |
 | 手动建模与角色设计导师模式、练习场方案与学习模板 | [`skills/ovm-teach/`](skills/ovm-teach/SKILL.md)（`SKILL.md` 与 `references/`） |
-| 有权公开的角色案例对照图（推荐 WebP `q90`） | `examples/`（[CC BY-NC-SA 4.0](examples/LICENSE)）与 [docs/lessons.md](docs/lessons.md) |
+| 有权公开的角色案例对照图（仅允许 WebP / SVG，位图推荐 WebP `q90`） | `examples/`（[CC BY-NC-SA 4.0](examples/LICENSE)）与 [docs/lessons.md](docs/lessons.md) |
 | 外部参考教程或论文出处 | [docs/sources.md](docs/sources.md) |
 | README / 贡献指南文案与多语言翻译 | [README.md](README.md)、[CONTRIBUTING.md](CONTRIBUTING.md) 与 `docs/i18n/` |
 
@@ -52,7 +52,7 @@
 2. **合法的单行 YAML 元数据**：文件开头保留标准 frontmatter，文件夹名必须与 `name` 一致；`description` 保持单行、不超过 1024 字符，不要包含英文冒号加空格（`: `）、` #` 或 `<>`，建议在中文说明末尾附简短英文关键词以提升多语言自动触发准确度。
 3. **链接闭环与纯离线**：同技能的细化算例放 `references/`，脚本放 `scripts/`，并保证从该技能 `SKILL.md` 和总入口 [`ovm-native`](skills/ovm-native/SKILL.md) 都能通过相对链接到达。`skills/` 内**禁止放外部 `http://` / `https://` 链接**，外部出处统一写进 [docs/sources.md](docs/sources.md)。
 4. **脚本命令不写死仓库根路径**：在文档中给出 Blender CLI 示例时，统一写成 `--python <技能名>/scripts/<脚本>.py`（例如 `<ovm-review>/scripts/check_mesh.py`），确保不管装在任何目录都能直接替换运行。
-5. **图片与大文件**：新增案例图片请统一用 WebP（推荐 `cwebp -q 90 -m 6`）压缩，保持仓库轻巧；不要提交 `.blend`、`.zip` 或 `dist/` 导出产物。
+5. **图片与大文件**：仓库内图片（含 `examples/`、`proj/`、`skills/` 等）**仅允许 `.webp` 或 `.svg`**——新增位图请先转换为 WebP（推荐 `cwebp -q 90 -m 6`）并删除原图，不要把 `.png`/`.jpg` 等其他格式图片提交到仓库，也不要提交 `.blend`、`.zip` 或 `dist/` 导出产物（`tools/check.py` 会强制校验）。
 
 **最小 Skill 模板：**
 

@@ -23,7 +23,10 @@
 
 ## 维护本仓库
 
-改动技能、文档或脚本前先读 [CONTRIBUTING.md](CONTRIBUTING.md)，修改后在仓库根目录运行：
+- 改动技能、文档或脚本前先读 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- **图片资源规范**：向仓库（含 `examples/`、`proj/`、`skills/` 等目录）新增或更新图片时，必须先将位图转换为 `.webp`（推荐 `cwebp -q 90 -m 6 input.png -o output.webp`）或使用 `.svg` 矢量图，并删除原始 `.png`/`.jpg` 等文件，不要把其他格式的图片提交到仓库（`tools/check.py` 会自动拦截）。
+
+修改后在仓库根目录运行：
 
 ```sh
 python3 tools/check.py

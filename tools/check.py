@@ -8,6 +8,24 @@ import zipfile
 
 from export import ENTRY, ROOT, export
 
+IGNORED_DIRS = {".git", ".codex", ".agents", ".venv", "dist", "work", "__pycache__"}
+DISALLOWED_IMAGE_SUFFIXES = {
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".bmp",
+    ".tif",
+    ".tiff",
+    ".avif",
+    ".heic",
+    ".heif",
+    ".ico",
+    ".psd",
+    ".tga",
+    ".exr",
+}
+
 
 def check(condition, message):
     if not condition:
@@ -44,13 +62,7 @@ def skill_dirs(skills_root):
 def review_files(root, start, scope):
     graph = {}
     for path in root.rglob("*"):
-        if (
-            any(
-                p in {".git", ".codex", ".agents", ".venv", "dist", "work", "__pycache__"}
-                for p in path.relative_to(root).parts
-            )
-            or not path.is_file()
-        ):
+        if any(p in IGNORED_DIRS for p in path.relative_to(root).parts) or not path.is_file():
             continue
         if path.suffix == ".py":
             ast.parse(path.read_text(encoding="utf-8"), str(path))
@@ -97,11 +109,27 @@ def check_script_commands(skills_root):
             check(target.is_file(), f"Missing CLI script referenced in {path}: {skill_name}/{rel_script}")
 
 
+def check_image_formats(root):
+    bad = []
+    for path in sorted(root.rglob("*")):
+        if any(p in IGNORED_DIRS for p in path.relative_to(root).parts) or not path.is_file():
+            continue
+        if path.suffix.lower() in DISALLOWED_IMAGE_SUFFIXES:
+            bad.append(path.relative_to(root).as_posix())
+    check(
+        not bad,
+        "Only .webp and .svg images are allowed in the repo. "
+        "Convert raster images (e.g. `cwebp -q 90 -m 6 input.png -o output.webp`) "
+        "and remove the original files: " + ", ".join(bad),
+    )
+
+
 def main():
     skills_root = ROOT / "skills"
     names = skill_dirs(skills_root)
     review_files(ROOT, skills_root / ENTRY, skills_root)
     check_script_commands(skills_root)
+    check_image_formats(ROOT)
     with TemporaryDirectory() as d:
         tmp = Path(d).resolve()
         unit = tmp / "skills"
@@ -109,6 +137,7 @@ def main():
         check(set(skill_dirs(unit)) == set(names), "Exported skills mismatch")
         review_files(unit, unit / ENTRY, unit)
         check_script_commands(unit)
+        check_image_formats(unit)
         archive_path = tmp / "openvibemodel-skills.zip"
         export(archive_path)
         with zipfile.ZipFile(archive_path) as archive:

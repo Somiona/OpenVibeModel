@@ -36,7 +36,7 @@ OpenVibeModel uses **7 flat, `npx skills`-compatible workflow skills** (`skills/
 | Joint folding topology, 3-to-1 transitions, rigging, weights, corrective shape keys & `pose_audit.py` | [`skills/ovm-rig-deform/`](../../skills/ovm-rig-deform/SKILL.md) (`SKILL.md`, `references/` & `scripts/`) |
 | Visual review, redline-to-cage mapping & `check_mesh.py` QA scripts | [`skills/ovm-review/`](../../skills/ovm-review/SKILL.md) (`SKILL.md`, `references/` & `scripts/`) |
 | Hands-on modeling & character design tutor mode, sandbox recipes & study templates | [`skills/ovm-teach/`](../../skills/ovm-teach/SKILL.md) (`SKILL.md` & `references/`) |
-| Showcase comparisons you have rights to publish (WebP `q90` preferred) | `examples/` ([CC BY-NC-SA 4.0](../../examples/LICENSE)) & [docs/lessons.md](../../docs/lessons.md) |
+| Showcase comparisons you have rights to publish (WebP or SVG only; WebP `q90` recommended for raster) | `examples/` ([CC BY-NC-SA 4.0](../../examples/LICENSE)) & [docs/lessons.md](../../docs/lessons.md) |
 | External tutorials, articles, or reference citations | [docs/sources.md](../../docs/sources.md) |
 | README / Contributing prose & i18n translations | [README.md](../../README.md), [CONTRIBUTING.md](../../CONTRIBUTING.md) & `docs/i18n/` |
 
@@ -52,7 +52,7 @@ Please follow these rules (enforced automatically by `tools/check.py`):
 2. **Valid single-line YAML frontmatter**: Folder name must match `name` (`ovm-[a-z0-9-]+`, `< 64` chars). Keep `description` on one line (`<= 1024` chars) without ASCII `: `, ` #`, or `<>`. Include clear trigger scenarios plus brief English keywords for strong cross-language matching.
 3. **Self-contained & 100% offline**: Put detailed guides in `references/` and scripts in `scripts/`, reachable via relative links from both the skill's `SKILL.md` and [`ovm-native`](../../skills/ovm-native/SKILL.md). **No external `http://` / `https://` links inside `skills/`** — cite external sources in [docs/sources.md](../../docs/sources.md).
 4. **Never hardcode repo-root script paths**: In Blender CLI examples, use `<skill-name>/scripts/<file>.py` placeholders (e.g., `<ovm-review>/scripts/check_mesh.py`) so commands work regardless of where `npx skills` installs them.
-5. **Images & repo hygiene**: Encode any new showcase images as WebP (`cwebp -q 90 -m 6` recommended) to keep git history lean. Never commit `.blend`, `.zip`, or `dist/` build artifacts.
+5. **Images & repo hygiene**: Only `.webp` and `.svg` images are allowed in the repo (`examples/`, `proj/`, `skills/`, etc.). Convert raster images to WebP (`cwebp -q 90 -m 6` recommended) and delete the source `.png`/`.jpg` files before committing (`tools/check.py` enforces this). Never commit `.blend`, `.zip`, or `dist/` build artifacts.
 
 **Minimal skill template:**
 

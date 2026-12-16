@@ -36,7 +36,7 @@ Le dépôt repose sur **7 skills plats** compatibles avec `npx skills` (`skills/
 | Topologie des plis articulaires, transitions 3-vers-1, rig, poids, corrective shape keys & `pose_audit.py` | [`skills/ovm-rig-deform/`](../../skills/ovm-rig-deform/SKILL.md) (`SKILL.md`, `references/` & `scripts/`) |
 | Revue visuelle, report d'annotations 2D sur la cage et scripts `check_mesh.py` | [`skills/ovm-review/`](../../skills/ovm-review/SKILL.md) (`SKILL.md`, `references/` & `scripts/`) |
 | Mode tuteur modélisation manuelle & character design, bacs à sable et modèles d'étude | [`skills/ovm-teach/`](../../skills/ovm-teach/SKILL.md) (`SKILL.md` & `references/`) |
-| Études de cas et visuels partageables (WebP `q90` recommandé) | `examples/` ([CC BY-NC-SA 4.0](../../examples/LICENSE)) & [docs/lessons.md](../../docs/lessons.md) |
+| Études de cas et visuels partageables (WebP ou SVG uniquement ; WebP `q90` recommandé) | `examples/` ([CC BY-NC-SA 4.0](../../examples/LICENSE)) & [docs/lessons.md](../../docs/lessons.md) |
 | Tutoriels, articles ou références externes | [docs/sources.md](../../docs/sources.md) |
 | Textes README / Contributing et traductions i18n | [README.md](../../README.md), [CONTRIBUTING.md](../../CONTRIBUTING.md) & `docs/i18n/` |
 
@@ -52,7 +52,7 @@ Ces conventions sont vérifiées automatiquement par `tools/check.py` :
 2. **Frontmatter YAML valide sur une ligne** : le nom du dossier doit correspondre à `name` (`ovm-[a-z0-9-]+`, `< 64` caractères). Gardez `description` sur une seule ligne (`<= 1024` caractères), sans `: ` ASCII, ni ` #`, ni `<>`. Ajoutez quelques mots-clés anglais concis pour améliorer le déclenchement multilingue.
 3. **Autonome et 100 % hors ligne** : placez les guides détaillés dans `references/` et les scripts dans `scripts/`, tous joignables par liens relatifs depuis le `SKILL.md` local et depuis [`ovm-native`](../../skills/ovm-native/SKILL.md). **Aucun lien externe `http://` ou `https://` dans `skills/`** — regroupez les sources externes dans [docs/sources.md](../../docs/sources.md).
 4. **Ne codez pas en dur les chemins depuis la racine du dépôt** : dans les commandes Blender CLI, utilisez le motif `--python <nom-du-skill>/scripts/<script>.py` (ex. `<ovm-review>/scripts/check_mesh.py`) afin que la commande fonctionne quel que soit l'emplacement d'installation.
-5. **Images et légèreté du dépôt** : encodez les nouvelles images d'exemples en WebP (`cwebp -q 90 -m 6` recommandé) ; ne commitez ni `.blend`, ni `.zip`, ni les builds `dist/`.
+5. **Images et légèreté du dépôt** : seules les images `.webp` et `.svg` sont autorisées dans le dépôt (`examples/`, `proj/`, `skills/`, etc.) ; convertissez les images matricielles en WebP (`cwebp -q 90 -m 6` recommandé) et supprimez les originaux `.png`/`.jpg` avant de commiter (`tools/check.py` le vérifie). Ne commitez ni `.blend`, ni `.zip`, ni les builds `dist/`.
 
 **Modèle minimal de Skill :**
 

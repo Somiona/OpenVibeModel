@@ -36,7 +36,7 @@
 | Топология сгибов суставов, переходы 3-к-1, риг, веса, corrective shape keys и `pose_audit.py` | [`skills/ovm-rig-deform/`](../../skills/ovm-rig-deform/SKILL.md) (`SKILL.md`, `references/` и `scripts/`) |
 | Визуальное ревью, перенос 2D-пометок на cage и скрипты `check_mesh.py` | [`skills/ovm-review/`](../../skills/ovm-review/SKILL.md) (`SKILL.md`, `references/` и `scripts/`) |
 | Режим наставника по ручному моделированию и дизайну персонажей, песочницы и шаблоны | [`skills/ovm-teach/`](../../skills/ovm-teach/SKILL.md) (`SKILL.md` и `references/`) |
-| Примеры и сравнения с правом публикации (рекомендуется WebP `q90`) | `examples/` ([CC BY-NC-SA 4.0](../../examples/LICENSE)) и [docs/lessons.md](../../docs/lessons.md) |
+| Примеры и сравнения с правом публикации (только WebP или SVG; для растра рекомендуется WebP `q90`) | `examples/` ([CC BY-NC-SA 4.0](../../examples/LICENSE)) и [docs/lessons.md](../../docs/lessons.md) |
 | Внешние статьи, курсы и источники | [docs/sources.md](../../docs/sources.md) |
 | Текст README / Contributing и переводы i18n | [README.md](../../README.md), [CONTRIBUTING.md](../../CONTRIBUTING.md) и `docs/i18n/` |
 
@@ -52,7 +52,7 @@
 2. **Валидный однострочный YAML frontmatter**: имя папки должно совпадать с `name` (`ovm-[a-z0-9-]+`, короче 64 символов). `description` — в одну строку (до 1024 символов), без ASCII `: `, ` #` и `<>`; полезно добавлять краткие английские ключевые слова для точного авто-триггера на разных языках.
 3. **Самодостаточность и 100% офлайн**: подробные гайды кладите в `references/`, скрипты — в `scripts/`, с относительными ссылками из `SKILL.md` навыка и из [`ovm-native`](../../skills/ovm-native/SKILL.md). **Внутри `skills/` запрещены внешние `http://` / `https://` ссылки** — выносите источники в [docs/sources.md](../../docs/sources.md).
 4. **Без жёстких путей от корня репозитория**: в примерах CLI Blender используйте `<skill-name>/scripts/<file>.py` (например, `<ovm-review>/scripts/check_mesh.py`), чтобы команды работали из любой папки установки.
-5. **Изображения и чистота истории**: кодируйте новые иллюстрации в WebP (`cwebp -q 90 -m 6`); не коммитьте `.blend`, `.zip` и артефакты `dist/`.
+5. **Изображения и чистота истории**: в репозитории (`examples/`, `proj/`, `skills/` и др.) разрешены только `.webp` и `.svg` — конвертируйте растровые изображения в WebP (`cwebp -q 90 -m 6`) и удаляйте исходные `.png`/`.jpg` перед коммитом (`tools/check.py` проверяет это автоматически); не коммитьте `.blend`, `.zip` и артефакты `dist/`.
 
 **Минимальный шаблон навыка:**
 

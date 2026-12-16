@@ -36,7 +36,7 @@
 | 関節折りたたみ布線、3-to-1 増減線、リグ・ウェイト、ポーズ補正と `pose_audit.py` | [`skills/ovm-rig-deform/`](../../skills/ovm-rig-deform/SKILL.md)（`SKILL.md`・`references/`・`scripts/`） |
 | 視覚チェック・赤入れ逆算と `check_mesh.py` 検査スクリプト | [`skills/ovm-review/`](../../skills/ovm-review/SKILL.md)（`SKILL.md`・`references/`・`scripts/`） |
 | 手動モデリング＆キャラ設計メンター、練習場レシピと学習テンプレート | [`skills/ovm-teach/`](../../skills/ovm-teach/SKILL.md)（`SKILL.md`・`references/`） |
-| 公開権限のある作例比較画像（WebP `q90` 推奨） | `examples/`（[CC BY-NC-SA 4.0](../../examples/LICENSE)）と [docs/lessons.md](../../docs/lessons.md) |
+| 公開権限のある作例比較画像（WebP / SVG のみ許可、ラスターは WebP `q90` 推奨） | `examples/`（[CC BY-NC-SA 4.0](../../examples/LICENSE)）と [docs/lessons.md](../../docs/lessons.md) |
 | 参考にした外部記事・講座・資料の出典 | [docs/sources.md](../../docs/sources.md) |
 | README・コントリビュートガイド本文および翻訳 | [README.md](../../README.md)・[CONTRIBUTING.md](../../CONTRIBUTING.md)・`docs/i18n/` |
 
@@ -52,7 +52,7 @@
 2. **1 行形式の YAML フロントマター**：ディレクトリ名と `name`（`ovm-[a-z0-9-]+`、64 文字未満）を一致させます。`description` は 1 行・1024 文字以内で、半角 `: `・` #`・`<>` を含めないでください。多言語プロンプトから自動ヒットしやすくするため、簡潔な英語キーワードを添えるのがおすすめです。
 3. **完全オフラインとリンク到達性**：詳細ガイドは `references/`、スクリプトは `scripts/` に置き、そのスキルの `SKILL.md` と主入口 [`ovm-native`](../../skills/ovm-native/SKILL.md) の両方から相対リンクで辿れるようにします。`skills/` 内では**外部 `http://` / `https://` リンク禁止**です（出典は [docs/sources.md](../../docs/sources.md) へ）。
 4. **リポジトリ相対パスをハードコードしない**：Blender CLI の実行例は `--python <スキル名>/scripts/<スクリプト>.py`（例：`<ovm-review>/scripts/check_mesh.py`）の形式で書き、どこにインストールされても動かせるようにします。
-5. **画像・大型ファイル**：作例画像は WebP（`cwebp -q 90 -m 6` 推奨）で圧縮し、`.blend`・`.zip`・`dist/` 出力はコミットしないでください。
+5. **画像・大型ファイル**：リポジトリ内の画像（`examples/`・`proj/`・`skills/` など）は **`.webp` または `.svg` のみ許可**されます。ラスター画像は事前に WebP（`cwebp -q 90 -m 6` 推奨）へ変換して元の `.png`/`.jpg` を削除し、他形式の画像や `.blend`・`.zip`・`dist/` 出力はコミットしないでください（`tools/check.py` で強制検証されます）。
 
 **最小テンプレート：**
 

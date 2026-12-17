@@ -47,16 +47,16 @@ result = audit("MeshName", mirror="X", pairs=[("Arm.L", "Arm.R")])
 
 ```sh
 blender --background --factory-startup --disable-autoexec --python-exit-code 1 \
-  --python <ovm-rig-deform>/scripts/pose_audit.py -- --object Cube --mirror X
+  --python <ovm-rig-deform>/scripts/pose_audit.py -- --object Cube --mirror X --out work/pose_cube.json
 ```
 
-需按当前动作采多帧时，传入待检查的场景文件。帧列表第一项是比较基线，明确选中立帧，脚本不会自动激活 Action。示例中的文件、对象名、顶点组和帧号均需按实际情况替换。`--contacts` 会多花时间。禁用自动执行可能影响依赖自定义脚本的驱动。
+需按当前动作采多帧时，传入待检查的场景文件。**统一推荐传 `--out work/<report>.json` 落盘再读**（独占新建不覆盖，避免 Blender 启动横幅或插件日志污染 stdout JSON；省略 `--out` 时默认打到 stdout）。检查前确认目标物体（及 `--relative-to` 参考对象）在当前视图层处于可见状态，否则脚本会直接报错以防对未变形静息网格产生假通过。帧列表第一项是比较基线，明确选中立帧，脚本不会自动激活 Action。示例中的文件、对象名、顶点组和帧号均需按实际情况替换。`--contacts` 会多花时间。禁用自动执行可能影响依赖自定义脚本的驱动。
 
 ```sh
 blender --background --factory-startup --disable-autoexec "scene.blend" \
   --python-exit-code 1 --python <ovm-rig-deform>/scripts/pose_audit.py -- \
   --object "MeshName" --frames 1 12 24 36 --region "Arm.L" "Arm.R" \
-  --mirror X --pair "Arm.L" "Arm.R" --contacts
+  --mirror X --pair "Arm.L" "Arm.R" --contacts --out work/pose_audit.json
 ```
 
 - 报告中的编号从 0 开始。`--region` 为任一指定顶点组有正权重的点，统计触及选区的边和面。局部镜像平面通过对象原点，`--tolerance` 用网格局部单位，按模型大小选取。`--pair` 可重复，手动指定交换的组。几何有意不对称、未找到配对或多层重合应人工确认。

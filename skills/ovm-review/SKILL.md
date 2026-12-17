@@ -36,10 +36,10 @@ description: 验收与诊断 Blender 角色模型：按里程碑（C1 白模大�
 ```sh
 blender -b --factory-startup --disable-autoexec model.blend \
   --python-exit-code 1 --python <ovm-review>/scripts/check_mesh.py \
-  -- --out mesh.json
+  -- --out work/mesh.json
 ```
 
-- 仅测指定物体可追加 `--object "Head"`（可重复）；省略 `--out mesh.json` 时直接打印摘要。
+- 仅测指定物体可追加 `--object "Head"`（可重复）；统一推荐用 `--out work/<report>.json` 落盘再读，避免 Blender 启动日志污染 stdout（省略 `--out` 时直接打印摘要）；体检前确认待检对象在当前视图层可见。
 - 详细字段含义、常见异常信号修复表与测试边界见 [references/mesh-check.md](references/mesh-check.md)。
 - 维护脚本时可运行离线合成自测（无需角色文件）：
   `blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python <ovm-review>/scripts/test_mesh.py`

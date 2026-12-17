@@ -101,6 +101,8 @@ Snow 是怎么从设定图里走出来的？我们把每天给 Snow 改过的细
 
 ```sh
 npx skills add Somiona/OpenVibeModel
+# Windows PowerShell 5.1 默认执行策略会拦截 npx.ps1，改用：
+npx.cmd skills add Somiona/OpenVibeModel
 ```
 
 这会安装 **11 个按工作流拆分的平级技能**。每个技能自带清晰的 YAML `description` 触发条件——日常聊天直接提建模、补齐角色三视图、写 GPT-Image / Nano Banana 生图提示词、开本地视觉看板核色批注、修耳根、调关节绑骨权重、检查 `.blend` 拓扑，或者想让 Agent 教你自己手动建模与角色设计时，Agent 会按需自动加载，不会把整套文档硬塞进上下文。
@@ -146,8 +148,10 @@ npx skills add Somiona/OpenVibeModel --skill ovm-review
 # 不用 npx：直接克隆仓库，把路径告诉 Agent
 git clone https://github.com/Somiona/OpenVibeModel.git
 
-# 或导出干净的 11 个技能目录（纯 Python 3.9+ 标准库，无任何外部依赖）
+# 或导出干净的 11 个技能目录（纯 Python 3.9+ 标准库，无任何外部依赖；Windows 下用 py -3 或 python）
 python3 tools/export.py dist/
+# Windows PowerShell:
+py -3 tools/export.py dist/
 ```
 
 </details>
@@ -219,7 +223,7 @@ flowchart LR
 | [**`ovm-refsheet`**](skills/ovm-refsheet/SKILL.md) | 只有单张立绘、缺少正/侧/背工程视图、需跨风格/头身比转译或 3D 白模反哺生图 | 开放 3D 风格与服饰/装备词表、读图盲区核对、一步直出与两步降级、以及「参考图职责解耦 + 3D 白模先行 → 渲染反哺 Paint-Over」混合路径 |
 | [**`ovm-imgen-gpt-image`**](skills/ovm-imgen-gpt-image/SKILL.md) | 为 GPT-Image-2.6（Flare / Sunburst）编写或调试生图/改图提示词与 API 参数 | 模型与参数矩阵、文生图/SVG/GIF 模板、`markup` 叠加局部改图、多图参考融合、多轮一致性与故障排查 |
 | [**`ovm-imgen-nano-banana`**](skills/ovm-imgen-nano-banana/SKILL.md) | 为 Nano Banana 3 编写或调试生图/改图提示词与调用参数 | 核心写词习惯与模式矩阵、涂鸦/蒙版局部编辑、透明抠图与分层 PNG/SVG、精确 HEX 品牌色控、检索/媒体锚定与 4K/8K 放大 |
-| [**`ovm-native`**](skills/ovm-native/SKILL.md) | 拿到参考图规划建模、配双 MCP、定坐标与整体修形 | 总工作流、[Blender 双 MCP 实时编辑指南](skills/ovm-native/references/blender-mcp.md)、读图约束、造型判断与拓扑规则 |
+| [**`ovm-native`**](skills/ovm-native/SKILL.md) | 拿到参考图或想法规划建模、配双 MCP、跨平台排障、定坐标与整体修形 | 总工作流、[跨平台环境避坑](skills/ovm-native/references/environment.md)、[Blender 双 MCP 实时编辑指南](skills/ovm-native/references/blender-mcp.md)、读图约束、造型判断与拓扑规则 |
 | [**`ovm-native-mesh`**](skills/ovm-native-mesh/SKILL.md) | 用编辑模式 / BMesh / Python 铺面、桥接与镜像 | 原生建网实操指南、可离线运行的 [`cage.py`](skills/ovm-native-mesh/scripts/cage.py) |
 | [**`ovm-head-face`**](skills/ovm-head-face/SKILL.md) | 建头、修脸、眨眼穿模、耳根折痕、毛束与面型 | 颅面后脑、眼口环线与半眨眼修正、耳根毛束、猫科 / 动漫 / 长吻 / Q 版面型 |
 | [**`ovm-body-wardrobe`**](skills/ovm-body-wardrobe/SKILL.md) | 建双足躯干四肢、关节夹面、手爪尾巴、服装穿插 | 关节桥接与增线算例、手足肉垫与尾巴、分层衣物与接触区处理 |

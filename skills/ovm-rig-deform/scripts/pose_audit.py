@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import math
+from pathlib import Path
 import sys
 from collections import Counter
 
@@ -147,8 +148,8 @@ def audit(name, frames=None, *, region=(), mirror=None, pairs=(), tolerance=None
     ctx = bpy.context
     scene = ctx.scene
     obj = ctx.view_layer.objects.get(name)
-    if not obj or obj.type != "MESH" or obj.mode != "OBJECT":
-        raise ValueError("Expected a mesh in Object Mode in the active view layer")
+    if not obj or obj.type != "MESH" or obj.mode != "OBJECT" or not obj.visible_get():
+        raise ValueError("Expected a visible mesh in Object Mode in the active view layer")
     if frames is not None and (ctx.mode != "OBJECT" or (ctx.screen and ctx.screen.is_animation_playing)):
         raise ValueError("Sampling frames requires Object Mode and stopped playback")
     if mirror not in (None, "X", "Y", "Z") or (not mirror and (pairs or tolerance is not None)):
@@ -163,8 +164,8 @@ def audit(name, frames=None, *, region=(), mirror=None, pairs=(), tolerance=None
     reference = None
     if relative_to is not None:
         reference = ctx.view_layer.objects.get(relative_to)
-        if not anchors or not reference:
-            raise ValueError("relative_to requires anchors and an object in the view layer")
+        if not anchors or not reference or not reference.visible_get():
+            raise ValueError("relative_to requires anchors and a visible object in the view layer")
     p = _coordinates(m)
     mask, weights, groups, info = _weights(obj, region, pairs)
     edges = _read(m.edges, "vertices", 2, np.int32)
@@ -192,6 +193,8 @@ def audit(name, frames=None, *, region=(), mirror=None, pairs=(), tolerance=None
                 scene.frame_set(frame)
             dg = ctx.evaluated_depsgraph_get()
             ev = obj.evaluated_get(dg)
+            if not ev.is_evaluated:
+                raise ValueError(f"{name}: object is not evaluated in dependency graph (hidden or excluded)")
             mesh = ev.data
             if _signature(mesh) != sig:
                 raise ValueError(f"Evaluated connectivity differs at frame {scene.frame_current}. "
@@ -206,7 +209,10 @@ def audit(name, frames=None, *, region=(), mirror=None, pairs=(), tolerance=None
             if anchors:
                 transform = ev.matrix_world.copy()
                 if reference is not None:
-                    transform = reference.evaluated_get(dg).matrix_world.inverted() @ transform
+                    ref_ev = reference.evaluated_get(dg)
+                    if not ref_ev.is_evaluated:
+                        raise ValueError(f"{relative_to}: reference object is not evaluated in dependency graph")
+                    transform = ref_ev.matrix_world.inverted() @ transform
                 coords = q[list(anchors)] @ np.array(transform.to_3x3()).T + np.array(transform.translation)
                 if anchor_origin is None:
                     anchor_origin = coords.copy()
@@ -229,7 +235,7 @@ def audit(name, frames=None, *, region=(), mirror=None, pairs=(), tolerance=None
     return report
 
 
-if __name__ == "__main__":
+def main(argv):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--object", required=True, dest="name")
     parser.add_argument("--frames", nargs="+", type=int)
@@ -240,5 +246,17 @@ if __name__ == "__main__":
     parser.add_argument("--contacts", action="store_true")
     parser.add_argument("--anchors", type=int, nargs="+", default=[])
     parser.add_argument("--relative-to", help="Object for anchor coordinates (default: world)")
-    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    print(json.dumps(audit(**vars(parser.parse_args(args))), ensure_ascii=False, allow_nan=False))
+    parser.add_argument("--out", type=Path, help="New JSON report path. Never overwrites.")
+    parsed = parser.parse_args(argv)
+    params = vars(parsed)
+    out_path = params.pop("out")
+    payload = json.dumps(audit(**params), ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    if out_path:
+        with out_path.open("x", encoding="utf-8") as stream:
+            stream.write(payload)
+    else:
+        print(payload, end="")
+
+
+if __name__ == "__main__":
+    main(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])

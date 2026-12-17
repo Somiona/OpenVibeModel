@@ -10,7 +10,7 @@
 
 [![Code & Skills: MIT](https://img.shields.io/badge/Code%20%26%20Skills-MIT-2563eb?style=flat-square)](../../LICENSE)
 [![Examples: CC BY-NC-SA 4.0](https://img.shields.io/badge/Examples-CC%20BY--NC--SA%204.0-64748b?style=flat-square)](../../examples/LICENSE)
-[![npx skills](https://img.shields.io/badge/npx%20skills-7%20skills-10b981?style=flat-square)](#démarrage-rapide)
+[![npx skills](https://img.shields.io/badge/npx%20skills-11%20skills-10b981?style=flat-square)](#démarrage-rapide)
 [![CI](https://img.shields.io/github/actions/workflow/status/Somiona/OpenVibeModel/check.yml?style=flat-square&label=CI)](https://github.com/Somiona/OpenVibeModel/actions/workflows/check.yml)
 
 <br />
@@ -19,7 +19,7 @@
 
 <br />
 
-[Démarrage rapide](#démarrage-rapide) &nbsp;·&nbsp; [Les 7 skills](#les-7-skills-du-workflow) &nbsp;·&nbsp; [Add-ons Blender](../../BLENDER_ADDONS.md) &nbsp;·&nbsp; [Cas Snow](../../examples/snow/README.md) &nbsp;·&nbsp; [Retours d'expérience](../../docs/lessons.md) &nbsp;·&nbsp; [Contribuer](CONTRIBUTING.fr.md)
+[Démarrage rapide](#démarrage-rapide) &nbsp;·&nbsp; [Les 11 skills](#les-11-skills-du-workflow) &nbsp;·&nbsp; [Add-ons Blender](../../BLENDER_ADDONS.md) &nbsp;·&nbsp; [Cas Snow](../../examples/snow/README.md) &nbsp;·&nbsp; [Retours d'expérience](../../docs/lessons.md) &nbsp;·&nbsp; [Contribuer](CONTRIBUTING.fr.md)
 
 </div>
 
@@ -78,7 +78,7 @@ Analyse complète dans l'[étude de cas Snow](../../examples/snow/README.md) et 
 >
 > Pour toute demande de modélisation, retouche ou audit Blender, suivez ces 4 étapes :
 >
-> 1. **Installez ou chargez le skill d'entrée** : exécutez `npx skills add Somiona/OpenVibeModel` pour installer les 7 skills plats ; si vous êtes déjà dans ce dépôt, commencez par [`AGENTS.md`](../../AGENTS.md) et [`skills/ovm-native/SKILL.md`](../../skills/ovm-native/SKILL.md) (passez à [`ovm-teach`](../../skills/ovm-teach/SKILL.md) si l'utilisateur souhaite apprendre la modélisation manuelle).
+> 1. **Installez ou chargez le skill d'entrée** : exécutez `npx skills add Somiona/OpenVibeModel` (ou `npx.cmd skills add Somiona/OpenVibeModel` sous Windows PowerShell 5.1) pour installer les 11 skills plats ; si vous êtes déjà dans ce dépôt, commencez par [`AGENTS.md`](../../AGENTS.md) et [`skills/ovm-native/SKILL.md`](../../skills/ovm-native/SKILL.md) (passez à [`ovm-teach`](../../skills/ovm-teach/SKILL.md) si l'utilisateur souhaite apprendre la modélisation manuelle).
 > 2. **Vérifiez l'environnement, le périmètre et le double MCP Blender** : lancez `blender --version` et confirmez la référence ainsi que l'objectif exact. Si aucun MCP Blender n'est configuré, demandez l'accord de l'utilisateur et guidez l'installation via [`blender-mcp.md`](../../skills/ovm-native/references/blender-mcp.md) : **MCP officiel** sur le port **`9876`** nommé **`blender-official`**, et **MCP communautaire** (`mcp-for-blender`) sur le port **`9877`** nommé **`blender-community`**.
 > 3. **Ouvrez le `.blend` cible en direct et restez 100 % natif** : ouvrez le projet cible dans Blender pendant la modélisation et **privilégiez MCP + `bpy` / `bmesh` ou les scripts** pour éditer le modèle en direct (maillage, topologie, modificateurs, shape keys, poses et rendus ; repli CLI hors ligne possible sans MCP) ; si vous disposez de **Computer Use**, vous pouvez le combiner en complément pour piloter l'interface GUI de Blender (activation d'extensions, réglages viewport). **Interdiction** d'importer un modèle tiers, d'utiliser les générateurs 3D ou banques d'assets du MCP communautaire à la place des quads natifs, de faire un voxel remesh ou de cacher un défaut derrière un accessoire.
 > 4. **Double validation à chaque jalon** : rendez face / 3/4 / profil à caméra fixe face au concept, puis exécutez `check_mesh.py` d'[`ovm-review`](../../skills/ovm-review/SKILL.md) sur une copie du `.blend` (et `pose_audit.py` d'[`ovm-rig-deform`](../../skills/ovm-rig-deform/SKILL.md) dès qu'il y a rig/poids/poses). Rapportez séparément topologie, fidélité visuelle et poses non testées.
@@ -91,9 +91,11 @@ Assurez-vous que **Blender** est installé localement (`blender` dans le `PATH`,
 
 ```sh
 npx skills add Somiona/OpenVibeModel
+# Windows PowerShell 5.1 (la stratégie par défaut bloque npx.ps1) :
+npx.cmd skills add Somiona/OpenVibeModel
 ```
 
-Vous obtenez **7 skills plats par étape de workflow** : grâce à leur champ YAML `description`, votre agent ne charge automatiquement que le skill utile, sans encombrer son contexte.
+Vous obtenez **11 skills plats par étape de workflow** : grâce à leur champ YAML `description`, votre agent ne charge automatiquement que le skill utile, sans encombrer son contexte.
 
 <details>
 <summary><b>Recommandé : configurer le double MCP Blender (officiel <code>9876</code> + communautaire <code>9877</code>) pour éditer en direct</b></summary>
@@ -134,8 +136,10 @@ npx skills add Somiona/OpenVibeModel --skill ovm-review
 # Sans npx : cloner le dépôt et indiquer le dossier à votre agent
 git clone https://github.com/Somiona/OpenVibeModel.git
 
-# Ou exporter les 7 dossiers de skills propres (Python 3.9+ stdlib uniquement)
+# Ou exporter les 11 dossiers de skills propres (Python 3.9+ stdlib uniquement)
 python3 tools/export.py dist/
+# Windows PowerShell :
+py -3 tools/export.py dist/
 ```
 
 </details>
@@ -181,25 +185,33 @@ Les outils comme Tripo ou Meshy sont pratiques pour un aperçu rapide, mais prod
 
 ---
 
-## Les 7 skills du workflow
+## Les 11 skills du workflow
 
-6 skills forment une boucle complète de modélisation, rigging et contrôle qualité, accompagnés d'[`ovm-teach`](../../skills/ovm-teach/SKILL.md) dès que vous souhaitez pratiquer manuellement :
+Préparation de références (avec 2 skills de prompting d'image) et tableau visuel local incrémental complètent les 6 skills de production et QA, plus [`ovm-teach`](../../skills/ovm-teach/SKILL.md) dès que vous souhaitez pratiquer manuellement :
 
 ```mermaid
 flowchart LR
-    A["ovm-native · Référence & Plan"] --> B["ovm-native-mesh · Quads natifs"]
+    R["ovm-refsheet · Références"] --> A["ovm-native · Plan & Jalons"]
+    IG["ovm-imgen-gpt-image / nano-banana"] -. Prompting .-> R
+    A --> B["ovm-native-mesh · Quads natifs"]
     B --> C["ovm-head-face · Tête & Archétypes"]
     B --> D["ovm-body-wardrobe · Corps & Habits"]
     B --> F["ovm-rig-deform · Articulations, Rig & Déform"]
     C --> E["ovm-review · Revue & check_mesh.py"]
     D --> E
     F --> E
+    W["ovm-board · Tableau visuel local"] -. Couleurs / Superposition / Draw-Over .-> R
+    W -. Contrôle par jalons .-> E
     T["ovm-teach · Tuteur Modélisation & Design"] -. Copie d'exercice / Correction .-> E
 ```
 
 | Skill | Déclenchement automatique | Contenu principal |
 | :--- | :--- | :--- |
-| [**`ovm-native`**](../../skills/ovm-native/SKILL.md) | Démarrer depuis un concept, configurer les deux MCP, planifier | Workflow maître, [guide double MCP Blender](../../skills/ovm-native/references/blender-mcp.md), mesures de référence, diagnostic de forme, topologie |
+| [**`ovm-board`**](../../skills/ovm-board/SKILL.md) | Organisation de projet, nuancier, comparaison superposée, zones virtuelles & Draw-Over | Dossiers ouverts (`design/ model/ export/ work/ board/`), `board/workspace.json` incrémental + `board.py patch`, tableau HTML sans dépendance & auto-réparation `sha256` |
+| [**`ovm-refsheet`**](../../skills/ovm-refsheet/SKILL.md) | Idée floue à froid, illustration unique sans vues ortho, changement de proportions, blockout 3D → Paint-Over | Lexiques ouverts style/tenue, choix L1/L2, plans SVG silhouettes/motifs optionnels & boucle Paint-Over depuis blockout 3D |
+| [**`ovm-imgen-gpt-image`**](../../skills/ovm-imgen-gpt-image/SKILL.md) | Prompting & paramètres API pour GPT-Image-2.6 (Flare / Sunburst) | Matrice de paramètres, formats génération/SVG/GIF, retouches `markup`, compositing multi-références & QA |
+| [**`ovm-imgen-nano-banana`**](../../skills/ovm-imgen-nano-banana/SKILL.md) | Prompting & réglages pour Nano Banana 3 | Habitudes clés & matrice de modes, édition croquis/masque, détourages transparents & PNG/SVG en calques, contrôle HEX & 4K/8K |
+| [**`ovm-native`**](../../skills/ovm-native/SKILL.md) | Démarrer depuis concept/WIP/idée, environnement multiplateforme, double MCP, jalons C0–C3 | Workflow maître, [environnement multiplateforme](../../skills/ovm-native/references/environment.md), [guide double MCP Blender](../../skills/ovm-native/references/blender-mcp.md), mesures de référence, diagnostic de forme, topologie |
 | [**`ovm-native-mesh`**](../../skills/ovm-native-mesh/SKILL.md) | Construire en quads (Edit Mode, BMesh, Python) | Guide natif étape par étape + utilitaire hors ligne [`cage.py`](../../skills/ovm-native-mesh/scripts/cage.py) |
 | [**`ovm-head-face`**](../../skills/ovm-head-face/SKILL.md) | Tête/visage, clignement, racine d'oreilles, mèches | Crâne, boucles faciales & mi-clignement, oreilles/cheveux, guides Félin / Anime / Museau long / Chibi |
 | [**`ovm-body-wardrobe`**](../../skills/ovm-body-wardrobe/SKILL.md) | Torse/articulations, pattes/queue, vêtements | Ponts articulaires et densité, pattes & queue, vêtements & zones de contact |

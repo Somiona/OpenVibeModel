@@ -25,11 +25,14 @@ Par exemple, si quelqu'un remarque que « le regard ne colle pas » et que vous 
 
 ## 1. Où placer votre modification ?
 
-Le dépôt repose sur **7 skills plats** compatibles avec `npx skills` (`skills/<name>/SKILL.md`) :
+Le dépôt repose sur **11 skills plats** compatibles avec `npx skills` (`skills/<name>/SKILL.md`) :
 
 | Ce que vous souhaitez ajouter ou améliorer | Emplacement |
 | :--- | :--- |
-| Workflow maître, prise de cotes, diagnostic de forme, topologie | [`skills/ovm-native/`](../../skills/ovm-native/SKILL.md) (`SKILL.md` & `references/`) |
+| Workflow maître, environnement multiplateforme, prise de cotes, diagnostic de forme, topologie | [`skills/ovm-native/`](../../skills/ovm-native/SKILL.md) (`SKILL.md` & `references/`) |
+| Structure de projet ouverte et tableau visuel local incrémental sans dépendance (`board.py` & modules UI) | [`skills/ovm-board/`](../../skills/ovm-board/SKILL.md) (`SKILL.md`, `references/`, `scripts/` & `assets/`) |
+| Démarrage à froid, feuilles de référence orthographiques, lexiques style/tenue et parcours hybride blockout 3D | [`skills/ovm-refsheet/`](../../skills/ovm-refsheet/SKILL.md) (`SKILL.md` & `references/`) |
+| Prompting générique de génération d'images pour GPT-Image-2.6 et Nano Banana 3 | [`skills/ovm-imgen-gpt-image/`](../../skills/ovm-imgen-gpt-image/SKILL.md) · [`skills/ovm-imgen-nano-banana/`](../../skills/ovm-imgen-nano-banana/SKILL.md) |
 | Construction en Edit Mode / BMesh / Python et `cage.py` | [`skills/ovm-native-mesh/`](../../skills/ovm-native-mesh/SKILL.md) (`SKILL.md` & `scripts/`) |
 | Crâne, boucles yeux/bouche et clignement, racine d'oreilles, cheveux, archétypes | [`skills/ovm-head-face/`](../../skills/ovm-head-face/SKILL.md) (`SKILL.md` & `references/`) |
 | Torse bipède et articulations, pattes/griffes, queue, vêtements multicouches | [`skills/ovm-body-wardrobe/`](../../skills/ovm-body-wardrobe/SKILL.md) (`SKILL.md` & `references/`) |

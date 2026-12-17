@@ -30,7 +30,7 @@ description: 面向 3D 建模全周期的开放式项目目录约定与零依赖
 - **允许按需扩展主题目录**：当项目进入贴图绘制、专门绑定或渲染验收等阶段，Agent 可征得或告知用户后按需增设 `textures/`、`rig/`、`renders/` 等顶层目录；右侧「资产库」会自动动态扫描并生成对应筛选标签，无需修改任何前端代码。
 - **Agent 定期整理 + 看板惰性自愈**：跨多轮迭代后，Agent 应定期将淘汰草稿整理进子目录（如 `design/archive/`），**画板绝不在后台替用户搬运或删除真实磁盘文件**。`board/workspace.json` 为每张图记录 `sha256`；日常打开零扫盘，仅当某张图因整理被移动导致原路径缺失时，`board.py` 会自动按 `sha256` 找回新路径并自愈回写 `workspace.json`。
 
-可按需执行一次目录初始化（纯 Python 3.9+ 标准库，不覆盖已有文件）：
+可按需执行一次目录初始化（纯 Python 3.9+ 标准库，不覆盖已有文件；Windows 下若 `python3` 命中微软商店别名，改用 `py -3` 或 `python`，详见 [跨平台环境避坑](../ovm-native/references/environment.md)）：
 
 ```sh
 python3 <ovm-board>/scripts/board.py init .

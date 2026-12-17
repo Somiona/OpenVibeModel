@@ -22,7 +22,7 @@ description: 在 Blender 中从空网格逐点建边、挤出面带、按索引�
 建模或修形过程中，推荐直接用 **Blender 界面打开目标 `.blend` 项目**，并通过已配置的 **`blender-official`（9876）** 或 **`blender-community`（9877）** MCP 执行 `bpy` / `bmesh` 代码来实时编辑模型（环境安装与端口配置见 [Blender 双 MCP 指南](../ovm-native/references/blender-mcp.md)）：
 
 - 不仅用于从零铺点起线与改布线，也适用于实时挪点调形、切分/焊接接缝、配置修改器（Mirror / Subdivision / Solidify）、制作与微调形态键（Shape Keys）、调整姿态/相机以及多角度截屏复看。
-- 遇到不确定的 Blender Python API 时，优先查 `blender-official` 内建的 API 文档工具，避免用错版本参数；大改前先另存版本快照，切回物体模式后再保存磁盘文件。
+- 遇到不确定的 Blender Python API 时，优先查 `blender-official`（或 `blender-community` v2.6+ 的 `bpy_api_lookup`）内建文档工具，避免用错版本参数；大改前先另存版本快照，切回物体模式后再保存磁盘文件；**实时 MCP 会话中严禁调用 `bpy.ops.wm.read_factory_settings` / `read_homefile`**（会断连 MCP 或令视口上下文失效，清场请用 `bpy.data` 内存清理 + `temp_override`）。
 - 如果 Agent 具备 **Computer Use** 能力，可按需配合操作 Blender GUI（如切换视口着色/线框、启用插件或处理界面弹窗），但几何、拓扑与批量修改一律优先使用 MCP 与脚本保证精度和可复现性。
 - 严禁借用社区 MCP 的第三方模型下载或一键 AI 生成 3D 接口来替代原生四边面编辑。
 

@@ -61,7 +61,7 @@ def project(obj, graph):
         evaluated.to_mesh_clear()
 
 
-def inspect(skin_name, collections, xs):
+def inspect(skin_name, collections, xs, hair_objects=()):
     import bpy
 
     ctx = bpy.context
@@ -69,20 +69,37 @@ def inspect(skin_name, collections, xs):
     skin = ctx.view_layer.objects.get(skin_name)
     if not skin or skin.type != "MESH" or not skin.visible_get():
         raise ValueError("Pick a visible skin mesh in the active view layer")
-    if not collections:
-        raise ValueError("Specify at least one hair collection")
+    collections = list(collections or ())
+    hair_objects = list(hair_objects or ())
+    if not collections and not hair_objects:
+        raise ValueError("Specify at least one hair collection (--hair) or hair mesh (--hair-object)")
     hair = {}
     for name in collections:
-        group = next((c for c in scene.collection.children_recursive if c.name == name), None)
+        if scene.collection.name == name:
+            group = scene.collection
+        else:
+            group = next((c for c in scene.collection.children_recursive if c.name == name), None)
         if not group:
             raise ValueError(f"Missing scene collection: {name}")
         members = [o for o in group.all_objects if o.type == "MESH"]
-        if not members or skin in members:
+        if skin in members:
+            raise ValueError(
+                f"{name}: collection also contains skin '{skin_name}'; "
+                "move hair to its own collection or pass --hair-object"
+            )
+        if not members:
             raise ValueError(f"{name}: choose a mesh hair collection without the skin")
         for obj in members:
             if obj.name not in ctx.view_layer.objects or not obj.visible_get():
                 raise ValueError(f"{obj.name}: hidden or excluded, check the requested layer")
             hair[obj.name] = obj
+    for obj_name in hair_objects:
+        obj = ctx.view_layer.objects.get(obj_name)
+        if not obj or obj.type != "MESH" or not obj.visible_get():
+            raise ValueError(f"{obj_name}: pick a visible hair mesh in the active view layer")
+        if obj == skin:
+            raise ValueError(f"{obj_name}: hair object must not be the same as --skin")
+        hair[obj.name] = obj
     # Record requested viewport subdivision, not the independent render levels.
     levels = sorted({m.levels for o in [skin, *hair.values()]
                      for m in o.modifiers if m.type == "SUBSURF" and m.show_viewport})
@@ -94,18 +111,22 @@ def inspect(skin_name, collections, xs):
         "projection": "World XY, rear +Y, evaluated meshes in Blender units",
         "viewport_subsurf_levels": levels,
         "unit_system": scene.unit_settings.system, "scale_length": scene.unit_settings.scale_length,
-        "skin": skin_name, "hair_collections": collections, "hair_meshes": len(hair), "rows": rows,
+        "skin": skin_name, "hair_collections": collections, "hair_objects": hair_objects,
+        "hair_meshes": len(hair), "rows": rows,
     }
 
 
 def main(argv):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skin", required=True, help="Exact name of the visible head mesh")
-    parser.add_argument("--hair", action="append", required=True, help="Hair collection. Repeatable.")
+    parser.add_argument("--hair", action="append", default=[], help="Hair collection. Repeatable.")
+    parser.add_argument("--hair-object", action="append", default=[], help="Visible hair mesh object name. Repeatable.")
     parser.add_argument("--x", type=float, nargs="+", required=True, help="World X in Blender units")
     parser.add_argument("--out", type=Path, help="New JSON file, no overwrite")
     args = parser.parse_args(argv)
-    result = inspect(args.skin, args.hair, args.x)
+    if not args.hair and not args.hair_object:
+        parser.error("Provide at least one --hair collection or --hair-object")
+    result = inspect(args.skin, args.hair, args.x, hair_objects=args.hair_object)
     data = json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False)
     if args.out:
         with args.out.open("x", encoding="utf-8") as f:

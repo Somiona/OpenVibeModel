@@ -25,11 +25,14 @@ Say someone notices *"the eyes look off"*, and you discover that locking the eye
 
 ## 1. Where Should Your Change Go?
 
-OpenVibeModel uses **7 flat, `npx skills`-compatible workflow skills** (`skills/<name>/SKILL.md`):
+OpenVibeModel uses **11 flat, `npx skills`-compatible workflow skills** (`skills/<name>/SKILL.md`):
 
 | What You Want to Add or Improve | Location |
 | :--- | :--- |
-| Master workflow, reference measurement, visual judgment, topology rules | [`skills/ovm-native/`](../../skills/ovm-native/SKILL.md) (`SKILL.md` & `references/`) |
+| Master workflow, cross-platform env, reference measurement, visual judgment, topology rules | [`skills/ovm-native/`](../../skills/ovm-native/SKILL.md) (`SKILL.md` & `references/`) |
+| Lightweight open workspace layout & zero-dependency local incremental visual board (`board.py` & frontend modules) | [`skills/ovm-board/`](../../skills/ovm-board/SKILL.md) (`SKILL.md`, `references/`, `scripts/` & `assets/`) |
+| Cold-start concept discovery, orthographic reference sheets, style/garment lexicons & 3D-first hybrid workflow | [`skills/ovm-refsheet/`](../../skills/ovm-refsheet/SKILL.md) (`SKILL.md` & `references/`) |
+| General image-gen prompting skills for GPT-Image-2.6 & Nano Banana 3 | [`skills/ovm-imgen-gpt-image/`](../../skills/ovm-imgen-gpt-image/SKILL.md) · [`skills/ovm-imgen-nano-banana/`](../../skills/ovm-imgen-nano-banana/SKILL.md) |
 | Edit Mode / BMesh / Python native mesh building & `cage.py` | [`skills/ovm-native-mesh/`](../../skills/ovm-native-mesh/SKILL.md) (`SKILL.md` & `scripts/`) |
 | Cranium, eye/mouth loops & blinks, ear seams, hair locks, character archetypes | [`skills/ovm-head-face/`](../../skills/ovm-head-face/SKILL.md) (`SKILL.md` & `references/`) |
 | Bipedal torso/joints, paws/claws, tails, layered clothing & contacts | [`skills/ovm-body-wardrobe/`](../../skills/ovm-body-wardrobe/SKILL.md) (`SKILL.md` & `references/`) |

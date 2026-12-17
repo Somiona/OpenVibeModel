@@ -25,11 +25,14 @@
 
 ## 1. Куда вносить изменения?
 
-Репозиторий состоит из **7 плоских навыков**, совместимых с `npx skills` (`skills/<name>/SKILL.md`):
+Репозиторий состоит из **11 плоских навыков**, совместимых с `npx skills` (`skills/<name>/SKILL.md`):
 
 | Что вы хотите добавить или улучшить | Куда положить |
 | :--- | :--- |
-| Главный пайплайн, чтение референсов, диагностика формы, топология | [`skills/ovm-native/`](../../skills/ovm-native/SKILL.md) (`SKILL.md` и `references/`) |
+| Главный пайплайн, кроссплатформенная среда, чтение референсов, диагностика формы, топология | [`skills/ovm-native/`](../../skills/ovm-native/SKILL.md) (`SKILL.md` и `references/`) |
+| Открытая структура папок и локальная инкрементальная визуальная доска без зависимостей (`board.py` и фронтенд) | [`skills/ovm-board/`](../../skills/ovm-board/SKILL.md) (`SKILL.md`, `references/`, `scripts/` и `assets/`) |
+| Холодный старт концепта, ортографические референс-листы, лексиконы стилей и гибридный путь «3D-блокаут → Paint-Over» | [`skills/ovm-refsheet/`](../../skills/ovm-refsheet/SKILL.md) (`SKILL.md` и `references/`) |
+| Универсальные навыки промптинга для GPT-Image-2.6 и Nano Banana 3 | [`skills/ovm-imgen-gpt-image/`](../../skills/ovm-imgen-gpt-image/SKILL.md) · [`skills/ovm-imgen-nano-banana/`](../../skills/ovm-imgen-nano-banana/SKILL.md) |
 | Построение сетки в Edit Mode / BMesh / Python и `cage.py` | [`skills/ovm-native-mesh/`](../../skills/ovm-native-mesh/SKILL.md) (`SKILL.md` и `scripts/`) |
 | Череп, петли глаз/рта и моргание, стыки ушей, пряди волос, типажи | [`skills/ovm-head-face/`](../../skills/ovm-head-face/SKILL.md) (`SKILL.md` и `references/`) |
 | Двуногое тело и суставы, лапы/когти, хвост, слои одежды и контакты | [`skills/ovm-body-wardrobe/`](../../skills/ovm-body-wardrobe/SKILL.md) (`SKILL.md` и `references/`) |

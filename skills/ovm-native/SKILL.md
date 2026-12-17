@@ -15,6 +15,7 @@ description: 根据参考图、已有半成品工程或模糊想法在 Blender �
 | --- | --- | --- |
 | 项目整理与本地增量看板（按需视觉协作） | [ovm-board](../ovm-board/SKILL.md) | 需整理项目目录（`design/ model/ export/ work/ board/`），或需在浏览器里核色、多图等高叠图、纯黑剪影/白模 Draw-Over 涂鸦与红标批注时启用 |
 | 冷启动收敛与工程参考图（可选前置） | [ovm-refsheet](../ovm-refsheet/SKILL.md) | 只有模糊想法/零散参考图需探索收敛，或只有单张立绘、缺少正/侧/背工程视图、需跨风格/头身比转译、或需白模渲染反哺 Paint-Over 时启用 |
+| 跨平台环境探测与命令避坑（按需） | [environment.md](references/environment.md) | 首次配置、`blender` / `python` 找不到、Windows PowerShell 5.1 编码/策略报错或 Git Bash 路径异常时查阅 |
 | Blender 双 MCP 配置与实时编辑 | [blender-mcp.md](references/blender-mcp.md) | 引导用户安装 `blender-official`（9876）与 `blender-community`（9877），用 Blender 打开目标项目结合 MCP + `bpy` 实时编辑模型 |
 | 读图与坐标约束 | [reference.md](references/reference.md) | 从单图、设定表或多视图提取锚点、深度线索与不确定区 |
 | 造型判断与隔离 | [judgment.md](references/judgment.md) | 判断失真来自视角、比例、体积、拓扑还是附件 |
@@ -33,7 +34,7 @@ description: 根据参考图、已有半成品工程或模糊想法在 Blender �
 不要机械照本宣科盘问。先观察对话与当前目录里**已经有什么**，只问最关键的缺口（默认先在对话里轻快确认，不必一开始就启动看板）：
 
 1. **环境与模式确认**：
-   - 确认本地 `blender` 与双 MCP（`blender-official` 9876 / `blender-community` 9877）可用情况；尚未配置且用户希望实时交互时，按 [Blender 双 MCP 指南](references/blender-mcp.md) 征得同意后协助安装；未启用 MCP 时也可全程用本地 `bpy`/`bmesh` 离线脚本完成。
+   - 确认本地 `blender` 与 Python/双 MCP（`blender-official` 9876 / `blender-community` 9877）可用情况（遇到 Windows/Unix 路径或 Shell 兼容问题查 [environment.md](references/environment.md)）；尚未配置且用户希望实时交互时，按 [Blender 双 MCP 指南](references/blender-mcp.md) 征得同意后协助安装；未启用 MCP 时也可全程用本地 `bpy`/`bmesh` 离线脚本完成。
    - 若用户明确想自己动手学建模或角色设计，直接转入 [ovm-teach](../ovm-teach/SKILL.md) 在独立学习目录中带练。
 2. **若目录里已有工程或半成品素材**：
    - 先梳理现有 `.blend`、参考图与渲染现状；**若文件较散乱，主动询问是否需要先整理目录**（征得同意后再整理，绝不擅自搬删用户原文件）。

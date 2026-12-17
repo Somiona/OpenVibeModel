@@ -25,11 +25,14 @@
 
 ## 1. どこを編集すればいい？
 
-本リポジトリは `npx skills` に対応した **7 つのフラットなワークフロースキル**（`skills/<name>/SKILL.md`）で構成されています：
+本リポジトリは `npx skills` に対応した **11 つのフラットなワークフロースキル**（`skills/<name>/SKILL.md`）で構成されています：
 
 | 追加・改善したい内容 | 編集先 |
 | :--- | :--- |
-| メインワークフロー、三面図の計測、造形判断、トポロジ原則 | [`skills/ovm-native/`](../../skills/ovm-native/SKILL.md)（`SKILL.md`・`references/`） |
+| メインワークフロー、クロスプラットフォーム環境、三面図の計測、造形判断、トポロジ原則 | [`skills/ovm-native/`](../../skills/ovm-native/SKILL.md)（`SKILL.md`・`references/`） |
+| 軽量オープンディレクトリ規約とゼロ依存ローカル増分ビジュアルボード（`board.py`・フロントエンド） | [`skills/ovm-board/`](../../skills/ovm-board/SKILL.md)（`SKILL.md`・`references/`・`scripts/`・`assets/`） |
+| コールドスタート企画収束、三面図リファレンス補完、スタイル／衣装語彙と 3D 先行ハイブリッド手順 | [`skills/ovm-refsheet/`](../../skills/ovm-refsheet/SKILL.md)（`SKILL.md`・`references/`） |
+| GPT-Image-2.6・Nano Banana 3 向け汎用画像生成プロンプト設計 | [`skills/ovm-imgen-gpt-image/`](../../skills/ovm-imgen-gpt-image/SKILL.md) · [`skills/ovm-imgen-nano-banana/`](../../skills/ovm-imgen-nano-banana/SKILL.md) |
 | 編集モード / BMesh / Python の構築手法と `cage.py` | [`skills/ovm-native-mesh/`](../../skills/ovm-native-mesh/SKILL.md)（`SKILL.md`・`scripts/`） |
 | 頭蓋・後頭部、目口ループとまばたき、耳根と髪束、各キャラ顔型 | [`skills/ovm-head-face/`](../../skills/ovm-head-face/SKILL.md)（`SKILL.md`・`references/`） |
 | 二足体幹と関節、手足と尻尾、レイヤー衣装と干渉対策 | [`skills/ovm-body-wardrobe/`](../../skills/ovm-body-wardrobe/SKILL.md)（`SKILL.md`・`references/`） |

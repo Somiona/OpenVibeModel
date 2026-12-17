@@ -104,7 +104,7 @@ def review_files(root, start, scope):
 def check_script_commands(skills_root):
     for path in skills_root.rglob("*.md"):
         text = path.read_text(encoding="utf-8")
-        for skill_name, rel_script in re.findall(r"--python <(ovm-[a-z0-9-]+)>/([^\s]+\.py)", text):
+        for skill_name, rel_script in re.findall(r"(?:--python|python3?)\s+<(ovm-[a-z0-9-]+)>/([^\s]+\.py)", text):
             target = skills_root / skill_name / rel_script
             check(target.is_file(), f"Missing CLI script referenced in {path}: {skill_name}/{rel_script}")
 

@@ -22,7 +22,7 @@ description: 面向 3D 建模前置的冷启动探索与工程参考图编排技
 
 | 何时查阅 | 文档 | 用途 |
 | :--- | :--- | :--- |
-| 项目整理、原图核色、多图等高对比与 Draw-Over 验收看板 | [ovm-board](../ovm-board/SKILL.md) | 维护开放目录（`design/ model/ export/ board/`）与唯一 `board/workspace.json`，按需用 `serve` / `patch` 视觉协作 |
+| 项目整理、原图核色、多图等高对比与 Draw-Over 验收看板 | [ovm-board](../ovm-board/SKILL.md) | 维护开放目录（`design/ model/ export/ work/ board/`）与唯一 `board/workspace.json`，按需用 `serve` / `patch` 视觉协作 |
 | 需确定目标 3D 美术风格、渲染取向、头身比或跨比例转译 | [style-and-proportion-lexicon.md](references/style-and-proportion-lexicon.md) | 非封闭的 3D 风格谱系（二游细分/兽人细分/PBR/Q版）、头身比梯度与跨比例转译原则 |
 | 角色含复杂服装分层、铠甲、冷热兵器、现代机能或科幻硬表面装备 | [garment-gear-lexicon.md](references/garment-gear-lexicon.md) | 非封闭的服饰/装备/武器词表与 2D 立绘常隐藏的 3D 挂载结构透镜 |
 | 固化 `design/spec.md`、选择 L1/L2/混合路线（含 SVG 蓝图与 3D 反哺）或做建模验收 | [ref-spec-and-qa.md](references/ref-spec-and-qa.md) | 规格单结构、L1/L2 分级放行、SVG 轮廓与硬边花纹战术、3D 白模 Paint-Over 闭环与自检清单 |

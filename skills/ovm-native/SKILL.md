@@ -13,7 +13,7 @@ description: 根据参考图、已有半成品工程或模糊想法在 Blender �
 
 | 阶段 / 任务 | 对应技能或文档 | 什么时候读 |
 | --- | --- | --- |
-| 项目整理与本地增量看板（按需视觉协作） | [ovm-board](../ovm-board/SKILL.md) | 需整理项目目录（`design/ model/ export/ board/`），或需在浏览器里核色、多图等高叠图、纯黑剪影/白模 Draw-Over 涂鸦与红标批注时启用 |
+| 项目整理与本地增量看板（按需视觉协作） | [ovm-board](../ovm-board/SKILL.md) | 需整理项目目录（`design/ model/ export/ work/ board/`），或需在浏览器里核色、多图等高叠图、纯黑剪影/白模 Draw-Over 涂鸦与红标批注时启用 |
 | 冷启动收敛与工程参考图（可选前置） | [ovm-refsheet](../ovm-refsheet/SKILL.md) | 只有模糊想法/零散参考图需探索收敛，或只有单张立绘、缺少正/侧/背工程视图、需跨风格/头身比转译、或需白模渲染反哺 Paint-Over 时启用 |
 | Blender 双 MCP 配置与实时编辑 | [blender-mcp.md](references/blender-mcp.md) | 引导用户安装 `blender-official`（9876）与 `blender-community`（9877），用 Blender 打开目标项目结合 MCP + `bpy` 实时编辑模型 |
 | 读图与坐标约束 | [reference.md](references/reference.md) | 从单图、设定表或多视图提取锚点、深度线索与不确定区 |

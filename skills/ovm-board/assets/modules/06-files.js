@@ -9,6 +9,7 @@ const FOLDER_FRIENDLY_LABELS = {
   design: "design · 设计",
   model: "model · 建模",
   export: "export · 导出",
+  work: "work · 工作区",
   textures: "textures · 贴图",
   rig: "rig · 绑定"
 };
@@ -209,7 +210,7 @@ function buildDynamicFolderChips(api, allAssets) {
   if (Array.isArray(api.state.data.liveTopDirs)) {
     api.state.data.liveTopDirs.forEach(pushDir);
   }
-  const preferred = ["design", "model", "export"];
+  const preferred = ["design", "model", "export", "work"];
   const assetDirs = new Set();
   let hasRoot = false;
   allAssets.forEach(a => {

@@ -215,7 +215,7 @@ flowchart LR
 
 | 技能 | 自动触发场景 | 核心内容 |
 | :--- | :--- | :--- |
-| [**`ovm-board`**](skills/ovm-board/SKILL.md) | 工程目录初始化、色卡校准、多图等高叠图对照、虚拟分区整理与红标/涂鸦批注 | 轻量开放目录（`design/ model/ export/ board/`）、唯一增量 `board/workspace.json` + `board.py patch`、零依赖交互 HTML 无限画板与 `sha256` 路径自愈 |
+| [**`ovm-board`**](skills/ovm-board/SKILL.md) | 工程目录初始化、色卡校准、多图等高叠图对照、虚拟分区整理与红标/涂鸦批注 | 轻量开放目录（`design/ model/ export/ work/ board/`）、唯一增量 `board/workspace.json` + `board.py patch`、零依赖交互 HTML 无限画板与 `sha256` 路径自愈 |
 | [**`ovm-refsheet`**](skills/ovm-refsheet/SKILL.md) | 只有单张立绘、缺少正/侧/背工程视图、需跨风格/头身比转译或 3D 白模反哺生图 | 开放 3D 风格与服饰/装备词表、读图盲区核对、一步直出与两步降级、以及「参考图职责解耦 + 3D 白模先行 → 渲染反哺 Paint-Over」混合路径 |
 | [**`ovm-imgen-gpt-image`**](skills/ovm-imgen-gpt-image/SKILL.md) | 为 GPT-Image-2.6（Flare / Sunburst）编写或调试生图/改图提示词与 API 参数 | 模型与参数矩阵、文生图/SVG/GIF 模板、`markup` 叠加局部改图、多图参考融合、多轮一致性与故障排查 |
 | [**`ovm-imgen-nano-banana`**](skills/ovm-imgen-nano-banana/SKILL.md) | 为 Nano Banana 3 编写或调试生图/改图提示词与调用参数 | 核心写词习惯与模式矩阵、涂鸦/蒙版局部编辑、透明抠图与分层 PNG/SVG、精确 HEX 品牌色控、检索/媒体锚定与 4K/8K 放大 |

@@ -25,11 +25,11 @@ class BoardToolTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             ovm_board.cmd_init(argparse.Namespace(project_dir=str(root)))
 
-    def test_init_creates_open_four_dirs(self):
+    def test_init_creates_open_five_dirs(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             self._init(root)
-            for name in ("design", "model", "export", "board"):
+            for name in ("design", "model", "export", "work", "board"):
                 self.assertTrue((root / name).is_dir())
             self.assertFalse((root / "00-source").exists())
 

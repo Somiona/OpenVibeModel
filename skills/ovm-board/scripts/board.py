@@ -7,6 +7,7 @@ Lightweight open project convention (Agent may add topic folders like textures/ 
   design/   — Concept art, reference images, spec.md & turnaround iterations
   model/    — Blender projects, milestone snapshots & review renders
   export/   — Final deliverables (VRM / FBX / GLB / textures)
+  work/     — Agent working scripts & scratch intermediates (build scripts, temp renders, audit JSON)
   board/    — Fixed 3-file incremental board state:
                 workspace.json  (persistent swatches, layouts, zones, cards, links & current checks)
                 feedback.md     (latest user submission summary, overwritten on submit)
@@ -14,7 +15,7 @@ Lightweight open project convention (Agent may add topic folders like textures/ 
 
 Subcommands:
   init  <project_dir>
-      Initialize lightweight open folders (design / model / export / board) without touching existing files.
+      Initialize lightweight open folders (design / model / export / work / board) without touching existing files.
   patch <workspace.json> <patch.json> [--project-dir .]
       Incrementally update persistent board/workspace.json: preserve user swatches/groups/zones/layouts/cards/links,
       append new Main-Rail images horizontally rightward, replace checks, and clear previous user annotations/sketches.
@@ -54,6 +55,7 @@ STANDARD_DIRS = (
     ("design", "创意与设计参考（原画、参考图、spec.md 与三视图迭代）"),
     ("model", "Blender 工程、版本快照与同机位验收渲染"),
     ("export", "最终交付产物（VRM / FBX / GLB / 贴图包）"),
+    ("work", "Agent 工作代码与临时中间产物（构建脚本、临时渲染、体检 JSON 等）"),
     ("board", "唯一增量画板状态（workspace.json）与最新提交反馈（feedback.md / .json）"),
 )
 
@@ -207,7 +209,7 @@ def scan_project_assets(project_root: Path) -> tuple[list[str], list[dict]]:
             "size": size,
             "mtime": mtime,
         })
-    preferred_order = ["design", "model", "export"]
+    preferred_order = ["design", "model", "export", "work"]
     top_dirs = [d for d in preferred_order if d in top_dirs_set] + sorted(d for d in top_dirs_set if d not in preferred_order)
     return top_dirs, items
 

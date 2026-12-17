@@ -111,7 +111,9 @@ def demo(argv):
     parser = argparse.ArgumentParser(description="Save an open eyelid patch in a new .blend")
     parser.add_argument("--out", type=Path, required=True)
     dest = parser.parse_args(argv).out.absolute()
-    if not bpy.app.background or bpy.data.filepath or bpy.data.is_dirty:
+    # is_dirty is not checked: Blender 4.5 LTS reports it True under
+    # --factory-startup, and read_factory_settings below resets state anyway.
+    if not bpy.app.background or bpy.data.filepath:
         raise RuntimeError("Run in a fresh Blender background process without a .blend")
     if dest.suffix != ".blend" or dest.exists() or dest.is_symlink():
         raise ValueError("Choose a new .blend path")

@@ -1,9 +1,12 @@
 import math
 from pathlib import Path
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/ovm-native-mesh/scripts"))
+import cage as cage_module
 from cage import Cage, eye_patch
 
 
@@ -43,6 +46,24 @@ class NativeTests(unittest.TestCase):
         boundary = [(a, b) for a, b in edges if (b, a) not in directed]
         self.assertEqual(len(boundary), 64)
         self.assertEqual({i for pair in boundary for i in pair}, set(groups[0] + groups[-1]))
+
+    def test_demo_accepts_dirty_factory_startup(self):
+        # Blender 4.5 LTS reports is_dirty=True under --factory-startup even
+        # with no .blend loaded; the demo resets to factory settings itself,
+        # so a dirty flag alone must not block it.
+        bpy = mock.MagicMock()
+        bpy.app.background = True
+        bpy.data.filepath = ""
+        bpy.data.is_dirty = True
+        bpy.data.meshes.new.return_value.validate.return_value = False
+        bpy.context.screen.areas = []
+        bpy.ops.wm.save_as_mainfile.return_value = {"FINISHED"}
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "eye_demo.blend"
+            with mock.patch.dict(sys.modules, {"bpy": bpy}):
+                cage_module.demo(["--out", str(out)])
+        bpy.ops.wm.read_factory_settings.assert_called_once_with(use_empty=True)
+        bpy.ops.wm.save_as_mainfile.assert_called_once()
 
 
 if __name__ == "__main__":

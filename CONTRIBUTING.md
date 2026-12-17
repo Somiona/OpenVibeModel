@@ -25,11 +25,14 @@
 
 ## 1. 改哪里？目录速查
 
-本仓库采用兼容 `npx skills` 的 **7 个平级工作流技能**架构（`skills/<name>/SKILL.md`），按你想补充的内容直接对应修改：
+本仓库采用兼容 `npx skills` 的 **11 个平级工作流技能**架构（`skills/<name>/SKILL.md`），按你想补充的内容直接对应修改：
 
 | 你想贡献的内容 | 对应位置 |
 | :--- | :--- |
 | 总工作流、读图提取坐标、造型判断、拓扑分区规则 | [`skills/ovm-native/`](skills/ovm-native/SKILL.md)（`SKILL.md` 与 `references/`） |
+| 轻量项目目录规范与零依赖本地增量视觉看板（`board.py` 与前端模块） | [`skills/ovm-board/`](skills/ovm-board/SKILL.md)（`SKILL.md`、`references/`、`scripts/` 与 `assets/`） |
+| 立绘补全 3D 工程三视图、风格/服饰词表与 3D 白模先行混合路径 | [`skills/ovm-refsheet/`](skills/ovm-refsheet/SKILL.md)（`SKILL.md` 与 `references/`） |
+| GPT-Image-2.6 与 Nano Banana 3 底层通用生图/改图提示词工程 | [`skills/ovm-imgen-gpt-image/`](skills/ovm-imgen-gpt-image/SKILL.md) · [`skills/ovm-imgen-nano-banana/`](skills/ovm-imgen-nano-banana/SKILL.md) |
 | 编辑模式 / BMesh / Python 建网手法与 `cage.py` | [`skills/ovm-native-mesh/`](skills/ovm-native-mesh/SKILL.md)（`SKILL.md` 与 `scripts/`） |
 | 颅面后脑、眼口环线与眨眼、耳根毛发、各角色面型 | [`skills/ovm-head-face/`](skills/ovm-head-face/SKILL.md)（`SKILL.md` 与 `references/`） |
 | 躯干关节、手足尾巴、分层服装与接触防穿插 | [`skills/ovm-body-wardrobe/`](skills/ovm-body-wardrobe/SKILL.md)（`SKILL.md` 与 `references/`） |

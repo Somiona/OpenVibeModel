@@ -10,7 +10,7 @@
 
 [![Code & Skills: MIT](https://img.shields.io/badge/Code%20%26%20Skills-MIT-2563eb?style=flat-square)](LICENSE)
 [![Examples: CC BY-NC-SA 4.0](https://img.shields.io/badge/Examples-CC%20BY--NC--SA%204.0-64748b?style=flat-square)](examples/LICENSE)
-[![npx skills](https://img.shields.io/badge/npx%20skills-7%20skills-10b981?style=flat-square)](#快速开始)
+[![npx skills](https://img.shields.io/badge/npx%20skills-11%20skills-10b981?style=flat-square)](#快速开始)
 [![CI](https://img.shields.io/github/actions/workflow/status/Somiona/OpenVibeModel/check.yml?style=flat-square&label=CI)](https://github.com/Somiona/OpenVibeModel/actions/workflows/check.yml)
 
 <br />
@@ -19,7 +19,7 @@
 
 <br />
 
-[快速开始](#快速开始) &nbsp;·&nbsp; [工作流与技能](#7-个工作流技能) &nbsp;·&nbsp; [常用插件](BLENDER_ADDONS.md) &nbsp;·&nbsp; [Snow 案例](examples/snow/README.md) &nbsp;·&nbsp; [Snow 的诞生日记](#snow-的诞生日记) &nbsp;·&nbsp; [踩坑复盘](docs/lessons.md) &nbsp;·&nbsp; [参与贡献](CONTRIBUTING.md)
+[快速开始](#快速开始) &nbsp;·&nbsp; [工作流与技能](#11-个工作流技能) &nbsp;·&nbsp; [常用插件](BLENDER_ADDONS.md) &nbsp;·&nbsp; [Snow 案例](examples/snow/README.md) &nbsp;·&nbsp; [Snow 的诞生日记](#snow-的诞生日记) &nbsp;·&nbsp; [踩坑复盘](docs/lessons.md) &nbsp;·&nbsp; [参与贡献](CONTRIBUTING.md)
 
 </div>
 
@@ -88,7 +88,7 @@ Snow 是怎么从设定图里走出来的？我们把每天给 Snow 改过的细
 >
 > 接到用户的 Blender 角色建模、局部修形或网格体检请求后，请严格按以下 4 步执行：
 >
-> 1. **装技能或直读入口**：运行 `npx skills add Somiona/OpenVibeModel` 安装全部 7 个平级工作流技能；若已在本仓库目录内，先读 [`AGENTS.md`](AGENTS.md) 与 [`skills/ovm-native/SKILL.md`](skills/ovm-native/SKILL.md)（若用户想自己学手动建模或角色设计，切入 [`ovm-teach`](skills/ovm-teach/SKILL.md)）。
+> 1. **装技能或直读入口**：运行 `npx skills add Somiona/OpenVibeModel` 安装全部 11 个平级工作流技能；若已在本仓库目录内，先读 [`AGENTS.md`](AGENTS.md) 与 [`skills/ovm-native/SKILL.md`](skills/ovm-native/SKILL.md)（若用户想自己学手动建模或角色设计，切入 [`ovm-teach`](skills/ovm-teach/SKILL.md)）。
 > 2. **开工前验环境并引导配置双 MCP**：运行 `blender --version` 确认本地 Blender 可执行，并确认参考图与任务范围（新建全身 / 只做头部 / 局部修形 / 仅做质检）。若未配置 Blender MCP，按 [`blender-mcp.md`](skills/ovm-native/references/blender-mcp.md) 征得同意后协助用户安装：**官方 MCP** 端口开到 **`9876`**、配置名为 **`blender-official`**；**社区 MCP**（`mcp-for-blender`）端口调到 **`9877`**、配置名为 **`blender-community`**。
 > 3. **打开目标项目实时编辑，严守原生四边面底线**：建模过程中用 Blender 界面打开目标 `.blend` 工程，**优先通过 MCP 结合 `bpy` / `bmesh` 或脚本**实时编辑模型（建网、布线、调形、修改器、形态键、姿态与截屏，无 MCP 时也可退回纯离线 CLI）；若具备 **Computer Use** 能力，可按需配合操作 Blender GUI（如启用插件、调端口或视口交互）。**禁止**导入现成第三方模型、调用社区 MCP 内的一键 3D 生成或外部素材库下载、体素重构（Remesh）或拿饰品遮盖裂缝。
 > 4. **每轮必做双验收**：渲染同机位正/斜/侧视图与原画对照，并在 `.blend` 副本上跑 [`ovm-review`](skills/ovm-review/SKILL.md) 里的 `check_mesh.py`（涉及绑定/权重/动态形变时配合 [`ovm-rig-deform`](skills/ovm-rig-deform/SKILL.md) 里的 `pose_audit.py`），分开汇报拓扑统计、视觉相似度与未测试姿势。
@@ -103,7 +103,7 @@ Snow 是怎么从设定图里走出来的？我们把每天给 Snow 改过的细
 npx skills add Somiona/OpenVibeModel
 ```
 
-这会安装 **7 个按工作流拆分的平级技能**。每个技能自带清晰的 YAML `description` 触发条件——日常聊天直接提建模、修耳根、调关节绑骨权重、检查 `.blend` 拓扑，或者想让 Agent 教你自己手动建模与角色设计时，Agent 会按需自动加载，不会把整套文档硬塞进上下文。
+这会安装 **11 个按工作流拆分的平级技能**。每个技能自带清晰的 YAML `description` 触发条件——日常聊天直接提建模、补齐角色三视图、写 GPT-Image / Nano Banana 生图提示词、开本地视觉看板核色批注、修耳根、调关节绑骨权重、检查 `.blend` 拓扑，或者想让 Agent 教你自己手动建模与角色设计时，Agent 会按需自动加载，不会把整套文档硬塞进上下文。
 
 <details>
 <summary><b>推荐联动：配置 Blender 双 MCP（官方 <code>9876</code> + 社区 <code>9877</code>，打开目标项目实时编辑模型）</b></summary>
@@ -146,7 +146,7 @@ npx skills add Somiona/OpenVibeModel --skill ovm-review
 # 不用 npx：直接克隆仓库，把路径告诉 Agent
 git clone https://github.com/Somiona/OpenVibeModel.git
 
-# 或导出干净的 7 个技能目录（纯 Python 3.9+ 标准库，无任何外部依赖）
+# 或导出干净的 11 个技能目录（纯 Python 3.9+ 标准库，无任何外部依赖）
 python3 tools/export.py dist/
 ```
 
@@ -193,24 +193,32 @@ Tripo、Meshy 这类一键 3D 生成工具适合快速看概念草模，但输�
 
 ---
 
-## 7 个工作流技能
+## 11 个工作流技能
 
-6 个生产与验收技能组成闭环，另配 1 个跨会话交互导师技能 [`ovm-teach`](skills/ovm-teach/SKILL.md) 支持随时转入手工带练：
+前置补图（含 2 个底层通用生图提示词技能）与全周期增量看板配合 6 个生产与验收技能组成闭环，另配 1 个跨会话交互导师技能 [`ovm-teach`](skills/ovm-teach/SKILL.md) 支持随时转入手工带练：
 
 ```mermaid
 flowchart LR
-    A["ovm-native · 读图与规划"] --> B["ovm-native-mesh · 点边面建网"]
+    R["ovm-refsheet · 工程参考图"] --> A["ovm-native · 读图与规划"]
+    IG["ovm-imgen-gpt-image / nano-banana"] -. 底层提示词编译 .-> R
+    A --> B["ovm-native-mesh · 点边面建网"]
     B --> C["ovm-head-face · 头部与面型"]
     B --> D["ovm-body-wardrobe · 躯干与服装"]
     B --> F["ovm-rig-deform · 关节布线与绑骨形变"]
     C --> E["ovm-review · 视觉对照与质检"]
     D --> E
     F --> E
+    W["ovm-board · 全周期本地视觉看板"] -. 核色 / 虚拟分区 / 叠图 / 批注 .-> R
+    W -. 同机位对照与批注 .-> E
     T["ovm-teach · 手动建模与设计导师"] -. 安全副本 / 练习场批改 .-> E
 ```
 
 | 技能 | 自动触发场景 | 核心内容 |
 | :--- | :--- | :--- |
+| [**`ovm-board`**](skills/ovm-board/SKILL.md) | 工程目录初始化、色卡校准、多图等高叠图对照、虚拟分区整理与红标/涂鸦批注 | 轻量开放目录（`design/ model/ export/ board/`）、唯一增量 `board/workspace.json` + `board.py patch`、零依赖交互 HTML 无限画板与 `sha256` 路径自愈 |
+| [**`ovm-refsheet`**](skills/ovm-refsheet/SKILL.md) | 只有单张立绘、缺少正/侧/背工程视图、需跨风格/头身比转译或 3D 白模反哺生图 | 开放 3D 风格与服饰/装备词表、读图盲区核对、一步直出与两步降级、以及「参考图职责解耦 + 3D 白模先行 → 渲染反哺 Paint-Over」混合路径 |
+| [**`ovm-imgen-gpt-image`**](skills/ovm-imgen-gpt-image/SKILL.md) | 为 GPT-Image-2.6（Flare / Sunburst）编写或调试生图/改图提示词与 API 参数 | 模型与参数矩阵、文生图/SVG/GIF 模板、`markup` 叠加局部改图、多图参考融合、多轮一致性与故障排查 |
+| [**`ovm-imgen-nano-banana`**](skills/ovm-imgen-nano-banana/SKILL.md) | 为 Nano Banana 3 编写或调试生图/改图提示词与调用参数 | 核心写词习惯与模式矩阵、涂鸦/蒙版局部编辑、透明抠图与分层 PNG/SVG、精确 HEX 品牌色控、检索/媒体锚定与 4K/8K 放大 |
 | [**`ovm-native`**](skills/ovm-native/SKILL.md) | 拿到参考图规划建模、配双 MCP、定坐标与整体修形 | 总工作流、[Blender 双 MCP 实时编辑指南](skills/ovm-native/references/blender-mcp.md)、读图约束、造型判断与拓扑规则 |
 | [**`ovm-native-mesh`**](skills/ovm-native-mesh/SKILL.md) | 用编辑模式 / BMesh / Python 铺面、桥接与镜像 | 原生建网实操指南、可离线运行的 [`cage.py`](skills/ovm-native-mesh/scripts/cage.py) |
 | [**`ovm-head-face`**](skills/ovm-head-face/SKILL.md) | 建头、修脸、眨眼穿模、耳根折痕、毛束与面型 | 颅面后脑、眼口环线与半眨眼修正、耳根毛束、猫科 / 动漫 / 长吻 / Q 版面型 |

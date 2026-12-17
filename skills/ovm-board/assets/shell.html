@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OVM Visual Board</title>
+<style>
+__BOARD_THEME_CSS__
+</style>
+</head>
+<body>
+<div class="ambient-bg" aria-hidden="true">
+  <svg viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" class="ambient-shapes">
+    <rect x="970" y="-45" width="210" height="160" rx="80" fill="#3CDD8C" opacity="0.20"/>
+    <rect x="-50" y="560" width="220" height="220" rx="52" fill="#E699D9" opacity="0.18"/>
+    <rect x="860" y="610" width="260" height="90" rx="45" fill="#E8E8FC" opacity="0.62"/>
+    <circle cx="140" cy="110" r="78" fill="#FFCCCC" opacity="0.25"/>
+  </svg>
+</div>
+
+<!-- Screen-space SVG for Sidebar ↔ Artwork leader lines -->
+<svg id="leaderSvg" class="leader-svg" aria-hidden="true"></svg>
+
+<div class="app">
+  <header class="floating-header">
+    <nav class="nav-pill">
+      <div class="nav-brand">
+        <span class="brand-dot" id="liveDot" title="运行模式"></span>
+        <span class="brand-name" id="boardTitle">OVM Board</span>
+        <span class="stage-chip" id="stageBadge">Board</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="change-counter" id="changeCounter" style="display:none;" title="点击预览当前全部改动"></button>
+        <button class="icon-pill" id="btnTogglePanel" title="收起 / 展开右侧面板">◨</button>
+        <button class="pill-cta" id="btnPrimarySubmit">提交反馈</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="workspace" id="workspaceGrid">
+    <section class="stage-card" id="stageCard">
+      <div class="canvas-viewport bg-gallery" id="canvasArea"></div>
+      <div class="head-ruler" id="headRuler" aria-hidden="true"></div>
+      <div class="marquee-box" id="marqueeBox" style="display:none;"></div>
+      <div class="context-bar" id="contextBar" style="display:none;"></div>
+      <div class="check-popover" id="checkPopover" style="display:none;"></div>
+      <div class="add-menu" id="addMenu" style="display:none;" role="menu"></div>
+      <input type="file" id="fileImportInput" accept="image/*" multiple style="display:none;" />
+      <div class="drop-banner" id="dropBanner">松开即可贴入画板（靠近中央地平线自动吸附基准轨）</div>
+      <div class="top-right-huds" id="topRightHuds">
+        <button type="button" class="pending-hud" id="pendingChecksHud" style="display:none;" title="点击跳转到待核对项"></button>
+        <button type="button" class="hud-pill" id="ratioHud" style="display:none;" title="点击聚焦到当前测量目标"></button>
+      </div>
+      <div class="zoom-hud-host" id="zoomHudHost"></div>
+      <div class="help-hud" id="helpHud">
+        <button type="button" class="help-btn" id="btnHelp" title="画板操作速查">?</button>
+        <div class="help-popover" id="helpPopover" style="display:none;">
+          <div class="help-title">画板操作速查</div>
+          <div class="help-row"><span>右键画布 / 图内</span><kbd>添加 / 取色 / 批注</kbd></div>
+          <div class="help-row"><span>左键拖空白处</span><kbd>框选多选</kbd></div>
+          <div class="help-row"><span>点空白处 / Esc</span><kbd>通用释放</kbd></div>
+          <div class="help-row"><span>加选 / 减选</span><kbd>Shift + 点击</kbd></div>
+          <div class="help-row"><span>平移画布</span><kbd>双指 / Space+左键 / 中键</kbd></div>
+          <div class="help-row"><span>缩放画布</span><kbd>捏合 / Ctrl+滚轮</kbd></div>
+          <div class="help-row"><span>全局适配 / 聚焦</span><kbd>0 / F</kbd></div>
+          <div class="help-row"><span>撤销 / 重做</span><kbd>Ctrl / Cmd + Z / Shift+Z</kbd></div>
+          <div class="help-row"><span>粘贴截图</span><kbd>Ctrl / Cmd + V</kbd></div>
+        </div>
+      </div>
+
+      <!-- Pure canvas-rendering & viewport dock (never switches right panel) -->
+      <div class="floating-dock" id="viewportDock">
+        <div class="dock-slot" id="dockTools"></div>
+      </div>
+    </section>
+
+    <!-- Mobile-app-style focused inspector card -->
+    <aside class="panel-card" id="panelCard">
+      <div class="panel-intro">
+        <div class="panel-title-row">
+          <h2 class="panel-heading" id="panelHeading">色卡</h2>
+          <div class="panel-header-actions" id="panelHeaderActions"></div>
+        </div>
+        <p class="panel-desc" id="boardSubtitle"></p>
+      </div>
+      <div class="panel-body" id="panelBody"></div>
+      <nav class="panel-tabbar" id="panelTabbar" role="tablist"></nav>
+    </aside>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="submitModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <span class="stage-chip mint" id="modalModeTag">直连模式</span>
+        <h3 class="modal-title" id="modalTitle">确认并回传给 Agent</h3>
+      </div>
+      <button class="icon-pill" id="btnCloseModal" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-summary" id="modalSummary"></div>
+    <label class="field-label" for="globalNote">补充说明（可选）</label>
+    <textarea class="soft-input" id="globalNote" rows="2" placeholder="例如：其余按默认，请按确认后的色卡与修改意见出下一版"></textarea>
+    <details class="preview-details">
+      <summary>预览回传内容</summary>
+      <pre class="preview-code" id="feedbackPreview"></pre>
+    </details>
+    <div class="modal-actions">
+      <button class="pill-cta mint-cta" id="btnConfirmLive" style="display:none;flex:1;">提交并自动回传给 Agent</button>
+      <button class="pill-cta" id="btnConfirmCopy" style="flex:1;">一键复制反馈给 Agent</button>
+      <button class="ghost-pill" id="btnExportJson">导出 JSON</button>
+    </div>
+  </div>
+</div>
+
+<div class="loupe" id="loupe">
+  <canvas id="loupeCanvas" width="90" height="90"></canvas>
+  <div class="loupe-info">
+    <div class="loupe-hex-row">
+      <span class="loupe-dot" id="loupeSwatch"></span>
+      <span id="loupeHex">#000000</span>
+    </div>
+    <div class="loupe-coord" id="loupeCoord">(0.000, 0.000)</div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="rot-angle-hud" id="rotAngleHud">0°</div>
+
+<script id="board-data" type="application/json">__BOARD_DATA_JSON__</script>
+<script>
+__BOARD_CORE_JS__
+__BOARD_MODULES_JS__
+OVMBoard.boot();
+</script>
+</body>
+</html>

@@ -50,6 +50,8 @@ blender --background --factory-startup --disable-autoexec --python-exit-code 1 \
   --python <ovm-rig-deform>/scripts/pose_audit.py -- --object Cube --mirror X
 ```
 
+Blender 自身的版本横幅与插件日志会混入 `stdout`，无法直接解析时可加 `--out <新文件路径>` 把 JSON 报告写入新文件（不覆盖既有文件，与 `check_mesh.py` / `rear_profile.py` 一致）；不加 `--out` 时仍打印到 `stdout`。
+
 需按当前动作采多帧时，传入待检查的场景文件。帧列表第一项是比较基线，明确选中立帧，脚本不会自动激活 Action。示例中的文件、对象名、顶点组和帧号均需按实际情况替换。`--contacts` 会多花时间。禁用自动执行可能影响依赖自定义脚本的驱动。
 
 ```sh

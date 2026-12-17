@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import math
+from pathlib import Path
 import sys
 from collections import Counter
 
@@ -229,7 +230,7 @@ def audit(name, frames=None, *, region=(), mirror=None, pairs=(), tolerance=None
     return report
 
 
-if __name__ == "__main__":
+def main(argv):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--object", required=True, dest="name")
     parser.add_argument("--frames", nargs="+", type=int)
@@ -240,5 +241,16 @@ if __name__ == "__main__":
     parser.add_argument("--contacts", action="store_true")
     parser.add_argument("--anchors", type=int, nargs="+", default=[])
     parser.add_argument("--relative-to", help="Object for anchor coordinates (default: world)")
-    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    print(json.dumps(audit(**vars(parser.parse_args(args))), ensure_ascii=False, allow_nan=False))
+    parser.add_argument("--out", type=Path, help="New JSON report path. Never overwrites.")
+    args = vars(parser.parse_args(argv))
+    out = args.pop("out")
+    payload = json.dumps(audit(**args), ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    if out:
+        with out.open("x", encoding="utf-8") as stream:
+            stream.write(payload)
+    else:
+        print(payload, end="")
+
+
+if __name__ == "__main__":
+    main(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])

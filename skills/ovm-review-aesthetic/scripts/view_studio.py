@@ -14,6 +14,9 @@ Features:
   (`--frames 1,61,150`) for pixel-exact same-camera before/after comparison,
   with automatic guards against timeline camera markers, VSE, compositing, and
   render border hijacking (all restored cleanly on exit).
+- Strict-replication orthographic helpers: `--ortho-align bottom` (uniform ground
+  line + shared horizontal ortho scale across front/side/back/left/right) and
+  `--overlay-ref <view>=<path>` (1:1 semi-transparent render-over-reference check).
 - Auto-adapts EEVEE engine name (`BLENDER_EEVEE` on 5.0+ vs `BLENDER_EEVEE_NEXT`
   on 4.2-4.x) and stitches contact sheets with zero `PIL`/`ffmpeg` dependency.
 - Side-by-side `--ref` compositing (PNG/JPG/WEBP via native `bpy.data.images.load`)
@@ -45,6 +48,8 @@ VIEW_DIRECTIONS = {
     "low_three_quarter": (Vector((0.58, -0.78, -0.22)).normalized(), Vector((0.0, 0.0, 1.0))),
     "top": (Vector((0.0, 0.0, 1.0)), Vector((0.0, 1.0, 0.0))),
 }
+
+HORIZONTAL_ORTHO_VIEWS = {"front", "back", "side", "right", "left"}
 
 
 def _png_chunk(tag, payload):
@@ -131,7 +136,7 @@ def resize_rgba_numpy(rgba_u8, target_w, target_h):
     return np.clip(np.rint(out), 0, 255).astype(np.uint8)
 
 
-def fit_image_into_slot(rgba_u8, slot_w, slot_h, bg_rgba=(32, 34, 38, 255)):
+def fit_image_into_slot(rgba_u8, slot_w, slot_h, bg_rgba=(32, 34, 38, 255), align="center"):
     """Fit an image into (slot_w, slot_h) preserving aspect ratio over neutral dark-gray padding."""
     sh, sw = rgba_u8.shape[:2]
     scale = min(slot_w / max(sw, 1), slot_h / max(sh, 1))
@@ -140,7 +145,7 @@ def fit_image_into_slot(rgba_u8, slot_w, slot_h, bg_rgba=(32, 34, 38, 255)):
     resized = resize_rgba_numpy(rgba_u8, new_w, new_h)
 
     slot = np.full((slot_h, slot_w, 4), bg_rgba, dtype=np.uint8)
-    y0 = (slot_h - new_h) // 2
+    y0 = (slot_h - new_h) if align == "bottom" else ((slot_h - new_h) // 2)
     x0 = (slot_w - new_w) // 2
 
     # Alpha-composite over neutral dark gray so transparent PNG/WEBP cutouts display cleanly.
@@ -151,6 +156,44 @@ def fit_image_into_slot(rgba_u8, slot_w, slot_h, bg_rgba=(32, 34, 38, 255)):
     slot[y0:y0 + new_h, x0:x0 + new_w, :3] = blended_rgb
     slot[y0:y0 + new_h, x0:x0 + new_w, 3] = 255
     return slot
+
+
+def composite_overlay_image(render_path, ref_path, out_path, *, alpha=0.45, align="center"):
+    """Blend rendered view PNG over a fitted reference image for 1:1 silhouette checking."""
+    ren = load_image_rgba_via_blender(render_path)
+    ref = load_image_rgba_via_blender(ref_path)
+    h, w = ren.shape[:2]
+    ref_slot = fit_image_into_slot(ref, w, h, bg_rgba=(220, 220, 224, 255), align=align)
+    a = max(0.0, min(1.0, float(alpha)))
+    ren_rgb = ren[:, :, :3].astype(np.float32)
+    ref_rgb = ref_slot[:, :, :3].astype(np.float32)
+    out = np.empty((h, w, 4), dtype=np.uint8)
+    out[:, :, :3] = np.clip(np.rint(ref_rgb * (1.0 - a) + ren_rgb * a), 0, 255).astype(np.uint8)
+    out[:, :, 3] = 255
+    write_png_rgba(out_path, out)
+    return {"path": str(out_path), "width": w, "height": h, "alpha": round(a, 3), "ref_path": str(ref_path)}
+
+
+def parse_overlay_refs(raw_items, views):
+    """Parse repeatable --overlay-ref entries (`view=path` or bare `path` for views[0])."""
+    mapping = {}
+    if not raw_items:
+        return mapping
+    default_view = views[0] if views else "front"
+    for item in raw_items:
+        if "=" in item:
+            vname, pstr = item.split("=", 1)
+            vname = vname.strip()
+            pstr = pstr.strip()
+        else:
+            vname, pstr = default_view, item.strip()
+        if vname not in VIEW_DIRECTIONS:
+            raise ValueError(f"Unknown overlay view '{vname}'. Valid: {sorted(VIEW_DIRECTIONS)}")
+        resolved = Path(pstr).resolve()
+        if not resolved.is_file():
+            raise FileNotFoundError(f"Overlay reference image not found: {resolved}")
+        mapping[vname] = resolved
+    return mapping
 
 
 def stitch_contact_sheet(image_paths, out_path, cols=2, pad=4, ref_paths=None):
@@ -305,7 +348,20 @@ def build_camera_basis(cam_dir, world_up):
     return right, up, cam_z
 
 
-def fit_camera_ndc(points, cam_dir, world_up, *, lens_mode, lens_mm, res_x, res_y, margin=1.15):
+def fit_camera_ndc(
+    points,
+    cam_dir,
+    world_up,
+    *,
+    lens_mode,
+    lens_mm,
+    res_x,
+    res_y,
+    margin=1.15,
+    ortho_align="center",
+    forced_ortho_scale=None,
+    bottom_pad_ratio=0.02,
+):
     """Iteratively solve camera location & ortho_scale to tightly fit points in NDC."""
     right, up, cam_z = build_camera_basis(cam_dir, world_up)
     r_np = np.array(right, dtype=np.float64)
@@ -322,13 +378,6 @@ def fit_camera_ndc(points, cam_dir, world_up, *, lens_mode, lens_mm, res_x, res_
     py = rel @ u_np
     pz = rel @ z_np  # Positive = closer to camera along cam_z.
 
-    # Re-center target in camera X/Y plane for balanced framing.
-    shift_x = 0.5 * (px.min() + px.max())
-    shift_y = 0.5 * (py.min() + py.max())
-    center = center + shift_x * r_np + shift_y * u_np
-    px = px - shift_x
-    py = py - shift_y
-
     aspect = res_x / max(res_y, 1)
     sensor_w = 36.0
     if aspect >= 1.0:
@@ -338,21 +387,44 @@ def fit_camera_ndc(points, cam_dir, world_up, *, lens_mode, lens_mm, res_x, res_
         eff_sh = sensor_w
         eff_sw = sensor_w * aspect
 
+    # Always center horizontally along camera right axis.
+    shift_x = 0.5 * (px.min() + px.max())
+
     if lens_mode == "ORTHO":
         span_x = max(float(px.max() - px.min()), 1e-4)
         span_y = max(float(py.max() - py.min()), 1e-4)
-        if aspect >= 1.0:
+        if forced_ortho_scale is not None:
+            ortho_scale = float(forced_ortho_scale)
+        elif aspect >= 1.0:
             ortho_scale = max(span_x, span_y * aspect) * margin
+        else:
+            ortho_scale = max(span_y, span_x / aspect) * margin
+        if aspect >= 1.0:
             half_w = ortho_scale * 0.5
             half_h = half_w / aspect
         else:
-            ortho_scale = max(span_y, span_x / aspect) * margin
             half_h = ortho_scale * 0.5
             half_w = half_h * aspect
+
+        if ortho_align == "bottom":
+            # Pin model bottom (py.min()) near bottom edge with fixed small margin while preventing top clipping.
+            slack_ratio = max(0.0, 1.0 - span_y / max(2.0 * half_h, 1e-6))
+            eff_pad = min(max(0.0, float(bottom_pad_ratio)), slack_ratio * 0.5)
+            shift_y = float(py.min()) + half_h * (1.0 - 2.0 * eff_pad)
+        else:
+            shift_y = 0.5 * (py.min() + py.max())
+
+        center = center + shift_x * r_np + shift_y * u_np
+        px = px - shift_x
+        py = py - shift_y
         dist = float(pz.max()) + max(radius * 2.5, 0.5)
         ndc_x = px / max(half_w, 1e-6)
         ndc_y = py / max(half_h, 1e-6)
     else:
+        shift_y = 0.5 * (py.min() + py.max())
+        center = center + shift_x * r_np + shift_y * u_np
+        px = px - shift_x
+        py = py - shift_y
         ortho_scale = None
         tan_x = (eff_sw * 0.5) / lens_mm
         tan_y = (eff_sh * 0.5) / lens_mm
@@ -447,14 +519,19 @@ def _try_offscreen_capture(cam_obj, out_path, res_x, res_y):
 
     scene = bpy.context.scene
     depsgraph = bpy.context.evaluated_depsgraph_get()
+    space = area.spaces.active
     vm = cam_obj.matrix_world.inverted()
     pm = cam_obj.calc_matrix_camera(depsgraph, x=res_x, y=res_y)
+    prev_show_empty = getattr(space, "show_object_viewport_empty", None)
     off = gpu.types.GPUOffScreen(res_x, res_y)
     try:
+        # Temporarily hide viewport Reference Image Empties (e.g. REF_Sheets) so they never pollute studio passes.
+        if prev_show_empty is not None:
+            space.show_object_viewport_empty = False
         off.draw_view3d(
             scene,
             bpy.context.view_layer,
-            area.spaces.active,
+            space,
             region,
             vm,
             pm,
@@ -467,6 +544,8 @@ def _try_offscreen_capture(cam_obj, out_path, res_x, res_y):
         write_png_rgba(out_path, rgba)
         return True, "gpu_offscreen"
     finally:
+        if prev_show_empty is not None:
+            space.show_object_viewport_empty = prev_show_empty
         off.free()
 
 
@@ -591,9 +670,13 @@ def render_studio(
     res_x=512,
     res_y=512,
     margin=1.15,
+    ortho_align="center",
+    uniform_ortho_scale=False,
     out_dir=Path("work/views"),
     contact_sheet=None,
     ref_paths=None,
+    overlay_refs=None,
+    overlay_alpha=0.45,
     backend="auto",
     visibility="auto",
 ):
@@ -601,6 +684,7 @@ def render_studio(
     for ref_p in resolved_refs:
         if not ref_p.is_file():
             raise FileNotFoundError(f"Reference image not found: {ref_p}")
+    resolved_overlays = parse_overlay_refs(overlay_refs, list(views))
 
     locked_views = {}
     locked_lens_mode = None
@@ -817,6 +901,29 @@ def render_studio(
             use_offscreen = healthy
 
         # Precompute per-view camera fits (locked or freshly fitted across all capture_frames).
+        effective_uniform_ortho = bool(
+            lens_mode == "ORTHO" and (uniform_ortho_scale or ortho_align == "bottom")
+        )
+        shared_horiz_ortho_scale = None
+        if effective_uniform_ortho:
+            prelim_scales = []
+            for view_name in views:
+                if view_name not in VIEW_DIRECTIONS:
+                    raise ValueError(f"Unknown view '{view_name}'. Valid: {sorted(VIEW_DIRECTIONS)}")
+                if view_name in locked_views or view_name not in HORIZONTAL_ORTHO_VIEWS:
+                    continue
+                cam_dir, world_up = VIEW_DIRECTIONS[view_name]
+                prelim = fit_camera_ndc(
+                    pts, cam_dir, world_up,
+                    lens_mode=lens_mode, lens_mm=lens_mm,
+                    res_x=res_x, res_y=res_y, margin=margin,
+                    ortho_align="center",
+                )
+                if prelim["ortho_scale"] is not None:
+                    prelim_scales.append(prelim["ortho_scale"])
+            if prelim_scales:
+                shared_horiz_ortho_scale = max(prelim_scales)
+
         view_fits = {}
         for view_name in views:
             if view_name not in VIEW_DIRECTIONS:
@@ -827,13 +934,17 @@ def render_studio(
                 )
             else:
                 cam_dir, world_up = VIEW_DIRECTIONS[view_name]
+                use_horiz_ortho = lens_mode == "ORTHO" and view_name in HORIZONTAL_ORTHO_VIEWS
                 view_fits[view_name] = fit_camera_ndc(
                     pts, cam_dir, world_up,
                     lens_mode=lens_mode, lens_mm=lens_mm,
                     res_x=res_x, res_y=res_y, margin=margin,
+                    ortho_align=(ortho_align if use_horiz_ortho else "center"),
+                    forced_ortho_scale=(shared_horiz_ortho_scale if use_horiz_ortho else None),
                 )
 
         rendered_paths = []
+        overlay_paths = []
         view_reports = []
         for f in capture_frames:
             if explicit_frames is not None:
@@ -884,17 +995,40 @@ def render_studio(
                     "min_margin_px": fit["min_margin_px"],
                     "likely_empty_frame": likely_empty,
                 }
+                if view_name in resolved_overlays and out_img.exists():
+                    ov_name = (
+                        f"overlay_{mode}_f{f:04d}_{view_name}.png"
+                        if explicit_frames is not None
+                        else f"overlay_{mode}_{view_name}.png"
+                    )
+                    ov_out = (out_dir / ov_name).resolve()
+                    ov_align = ortho_align if (lens_mode == "ORTHO" and view_name in HORIZONTAL_ORTHO_VIEWS) else "center"
+                    ov_meta = composite_overlay_image(
+                        out_img, resolved_overlays[view_name], ov_out, alpha=overlay_alpha, align=ov_align,
+                    )
+                    entry["overlay_path"] = ov_meta["path"]
+                    entry["overlay_ref"] = ov_meta["ref_path"]
+                    overlay_paths.append(ov_out)
                 if explicit_frames is not None:
                     entry["frame"] = f
                 view_reports.append(entry)
 
         sheet_info = None
+        overlay_sheet_info = None
         if contact_sheet:
             sheet_info = stitch_contact_sheet(
                 rendered_paths,
                 Path(contact_sheet).resolve(),
                 ref_paths=resolved_refs,
             )
+            if overlay_paths:
+                cs_p = Path(contact_sheet).resolve()
+                ov_sheet_path = cs_p.with_name(f"{cs_p.stem}_overlay{cs_p.suffix}")
+                overlay_sheet_info = stitch_contact_sheet(
+                    overlay_paths,
+                    ov_sheet_path,
+                    cols=min(3, len(overlay_paths)),
+                )
 
         result = {
             "blender": bpy.app.version_string,
@@ -903,6 +1037,9 @@ def render_studio(
             "engine_used": r.engine,
             "lens_mode": lens_mode,
             "lens_mm": lens_mm if lens_mode == "PERSP" else None,
+            "ortho_align": ortho_align if lens_mode == "ORTHO" else None,
+            "uniform_ortho_scale": effective_uniform_ortho if lens_mode == "ORTHO" else None,
+            "shared_horizontal_ortho_scale": round(float(shared_horiz_ortho_scale), 5) if shared_horiz_ortho_scale is not None else None,
             "resolution": [res_x, res_y],
             "frames": capture_frames,
             "locked_from": str(resolved_lock) if resolved_lock else None,
@@ -914,6 +1051,7 @@ def render_studio(
             "parts_legend": parts_legend,
             "views": view_reports,
             "contact_sheet": sheet_info,
+            "overlay_contact_sheet": overlay_sheet_info,
         }
         if resolved_refs:
             result["ref_images"] = [str(p) for p in resolved_refs]
@@ -973,6 +1111,10 @@ def main(argv):
                         help="Reuse exact camera framing & scale from a prior view_studio --out JSON report.")
     parser.add_argument("--res", default="512x512", help="Resolution WxH or square integer (e.g. 512 or 640x480).")
     parser.add_argument("--margin", type=float, default=1.15, help="Framing margin factor (>1.0).")
+    parser.add_argument("--ortho-align", default="center", choices=("center", "bottom"),
+                        help="Orthographic vertical alignment: center (default) or bottom (pins ground line + uniform horizontal scale).")
+    parser.add_argument("--uniform-ortho-scale", action="store_true",
+                        help="Share one identical ortho_scale across horizontal ortho views (front/side/back/left/right).")
     parser.add_argument("--out-dir", type=Path, default=Path("work/views"), help="Directory for rendered PNGs.")
     parser.add_argument("--contact-sheet", type=Path, help="Optional output path for stitched contact sheet PNG.")
     parser.add_argument(
@@ -981,6 +1123,18 @@ def main(argv):
         type=Path,
         default=[],
         help="Reference/benchmark image (PNG/JPG/WEBP, repeatable) composited on the left of --contact-sheet.",
+    )
+    parser.add_argument(
+        "--overlay-ref",
+        action="append",
+        default=[],
+        help="Overlay a view render over a matching orthographic ref (`view=path`, e.g. `front=design/front.png`, repeatable).",
+    )
+    parser.add_argument(
+        "--overlay-alpha",
+        type=float,
+        default=0.45,
+        help="Opacity (0..1) of the rendered view over --overlay-ref (default 0.45).",
     )
     parser.add_argument("--backend", default="auto", choices=("auto", "offscreen", "opengl", "render"))
     parser.add_argument("--out", type=Path, help="Optional JSON metadata report path.")
@@ -1004,9 +1158,13 @@ def main(argv):
         res_x=rx,
         res_y=ry,
         margin=args.margin,
+        ortho_align=args.ortho_align,
+        uniform_ortho_scale=args.uniform_ortho_scale,
         out_dir=args.out_dir,
         contact_sheet=args.contact_sheet,
         ref_paths=args.ref,
+        overlay_refs=args.overlay_ref,
+        overlay_alpha=args.overlay_alpha,
         backend=args.backend,
         visibility=args.visibility,
     )
@@ -1020,10 +1178,13 @@ def main(argv):
 
     # Compact <=10-line stdout summary.
     lens_str = "ortho" if report["lens_mode"] == "ORTHO" else f"{report['lens_mm']}mm"
+    if report["lens_mode"] == "ORTHO" and report.get("ortho_align") == "bottom":
+        lens_str += ":bottom"
     ref_note = f" refs={len(report['ref_images'])}" if report.get("ref_images") else ""
     sheet_note = f" sheet={report['contact_sheet']['path']}" if report["contact_sheet"] else ""
+    ov_note = f" overlay_sheet={report['overlay_contact_sheet']['path']}" if report.get("overlay_contact_sheet") else ""
     print(f"view_studio: mode={report['mode']} lens={lens_str} targets={len(report['targets'])} "
-          f"views={len(report['views'])}{ref_note}{sheet_note}")
+          f"views={len(report['views'])}{ref_note}{sheet_note}{ov_note}")
     if report.get("ref_warning"):
         print(f"  WARN: {report['ref_warning']}")
     for v in report["views"][:6]:

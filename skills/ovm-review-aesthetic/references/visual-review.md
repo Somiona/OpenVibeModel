@@ -15,7 +15,7 @@
 - **固定已对视角轮廓，只改单一正交缺失维度**：若正面已像原设、但打光后侧面鼓包（如额发像两个包），锁住正面外轮廓不动，只收薄正交维度前后截面，再同机位拍原角度 + 暴露角度双验；
 - **三渲二必测主灯响应**：NPR/赛璐璐角色须在锁姿势、机位、曝光下转动主灯——确认花纹保留且明暗交界随主灯真实移动，杜绝贴图画死阴影的假三渲二；
 - 主图有歪头时，保留一张**同姿态视图**核对神韵，另用**中性正交视图**看对称结构；
-- **保存一份修改前的控制笼**；
+- **大改前在单活体工作台留可逆基线**（常规迭代用原位 `ed.undo_push` + `PREVIEW_*` 形态键或隐藏备份对象，无需另存平行 `.blend` 副本；仅用户明确要求留分支快照时用 `save_as_mainfile(..., copy=True)`）；
 - **原画、辅助图、真实模型视图分开命名**，避免新旧图混淆或把参考图误判成渲染图。
 
 ---
@@ -48,6 +48,8 @@
 本技能内置的 `scripts/view_studio.py` 零外部依赖（自动兼容 EEVEE 4.x `BLENDER_EEVEE_NEXT` / 5.x `BLENDER_EEVEE` 与 Workbench），内置迭代 NDC `fit_view` 精确取景防 3/4 切边、瞄空自诊断、前台非侵入 `GPUOffScreen` 离屏抓取（含 8×8 RGB 读回健康探针防坏帧）、链接副本安全 `parts_color` 分色 pass，以及无 `PIL`/`ffmpeg` 依赖的拼图与 **`--ref` 并排合成**。
 
 常用 CLI 参数：
+- `--ortho-align center|bottom`（默认 `center`）：正交模式（`--lens ortho`）下设为 `bottom` 时，将模型最低点（如脚底 `Z_min`）统一落于画面下沿固定极小留白（约 2% 画面高），并**自动开启跨水平正交视角（`front / back / side / left / right`）统一 `ortho_scale` 与竖直范围**，杜绝 A-Pose 正面宽于侧面导致正/侧图身高不一致，直接对齐 `ovm-board`「底对齐叠图 / 卷帘对比」；如需居中但仍锁跨视角同尺度，可单传 `--uniform-ortho-scale`；
+- `--overlay-ref <view>=<path>`（可重复，如 `--overlay-ref front=design/front.png --overlay-ref side=design/side.png`；不带 `=` 时默认叠到首个视角）与 `--overlay-alpha <0..1>`（默认 `0.45`）：将渲染出的正交图（如 `wireframe` / `flat` / `clay`）与对应三视图单格按匹配对齐方式（`--ortho-align`）合成为 1:1 半透明叠图 `overlay_<view>.png`，供 Agent 与独立审图子 Agent 直接做像素级轮廓误差自检；
 - `--ref <path>`（可重复，原生支持 PNG / JPG / WEBP，依赖 Blender 内置 `bpy.data.images.load`）：与 `--contact-sheet` 联用时，将一张或多张参考图 / 风格标杆图按**原始纵横比居中缩放 + 中性深灰留边**自动排布在拼图左列（与右侧渲染视角网格以细分隔线清晰隔开），直接服务同屏出戏测试（见 `aesthetic-critique-and-taste.md`）；
 - `--lens` / `--focal`：焦距或正交（如 `50mm`、`85mm`、`120mm`、`300mm`、`ortho`，默认 `120mm`）；
 - `--mode`：
@@ -83,7 +85,17 @@ blender -b --factory-startup --disable-autoexec model.blend \
      --ref design/ref_face.png \
      --out-dir work/views_head --contact-sheet work/views_head/head_clay_vs_ref.png
 
-# 3. 无 --ref 纯多视角拼图 / 轮廓剪影 / 红漆法线验光 / 多件分色 / 线框 / 材质核查
+# 3. 严格复刻三视图：跨视角统一尺度的底对齐正交图 + 线框/模型 1:1 半透明叠图自检（直供 ovm-board 底对齐叠图与审图子 Agent）
+blender -b --factory-startup --disable-autoexec model.blend \
+  --python-exit-code 1 --python <ovm-review-aesthetic>/scripts/view_studio.py \
+  -- --lens ortho --ortho-align bottom --mode wireframe \
+     --views front,side,back \
+     --overlay-ref front=design/front.png --overlay-ref side=design/side.png \
+     --overlay-alpha 0.45 \
+     --out-dir work/views_ortho --contact-sheet work/views_ortho/sheet_ortho.png \
+     --out work/views_ortho/meta_ortho.json
+
+# 4. 无 --ref 纯多视角拼图 / 轮廓剪影 / 红漆法线验光 / 多件分色 / 线框 / 材质核查
 #    --mode silhouette   |   --mode red_gloss   |   --mode parts_color   |   --mode wireframe   |   --mode material
 ```
 
@@ -106,7 +118,7 @@ blender -b --factory-startup --disable-autoexec model.blend \
 
 ### 1. 向 `ovm-board` 推图与读取用户批注路径
 
-- **推图口径（`board.py patch`）**：挂接正/侧/背**纯正交对照图**（脚底统一落于画面下沿固定极小留白、中性浅灰无强投影），让用户在浏览器里能一键与原画「底对齐叠图」；同时附 **1 张对齐原画视角的 3/4 透视主图**（按需补纯黑剪影图）防止正交失神韵。
+- **推图口径（`board.py patch`）**：用 `view_studio.py --lens ortho --ortho-align bottom --mode flat`（未上色或需无影纯灰时亦可配 `clay` / `wireframe`）挂接正/侧/背**同尺度底对齐纯正交对照图**（脚底统一落于画面下沿固定极小留白、跨视角等高），让用户在浏览器里一键与原画「底对齐叠图 / 卷帘对比」；同时附 **1 张对齐原画视角的 3/4 透视主图**（按需补纯黑剪影图）防止正交失神韵。
 - **承接用户反馈文件**：用户在 `ovm-board` 上画笔涂鸦轮廓（**`board/sketch_*.png`**，Draw-Over / 赤入れ）或打红标批注（**`board/feedback.md`** / **`board/feedback.json`**）后，将 2D 涂改落回对应底笼顶点与截面，改后用**同一机位**重新出图复验。
 
 ### 2. 批注落回控制笼的四步纪律

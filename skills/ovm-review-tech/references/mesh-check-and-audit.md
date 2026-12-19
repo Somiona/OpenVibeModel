@@ -120,3 +120,24 @@ blender -b --factory-startup --disable-autoexec model.blend \
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
   --python <ovm-review-tech>/scripts/test_quad_mesh.py
 ```
+
+## 在窗口中检查未保存的网格
+
+确认目标窗口后，在 Blender Python 控制台或现有 MCP 连接里运行以下片段。把技能目录和网格全名换成实际值。目标网格应已退出编辑模式。若用户还在编辑，保留现场，等网格同步后再测。
+
+```python
+import bpy, runpy
+check = runpy.run_path("<ovm-review-tech>/scripts/check_quad_mesh.py")
+inspect_object = check["inspect_object"]
+describe = check["describe"]
+ctx = bpy.context
+obj = ctx.view_layer.objects["Body"]
+if obj.type != "MESH" or obj.data.is_editmode:
+    raise RuntimeError("Choose a mesh outside Edit Mode")
+row = inspect_object(obj, ctx.evaluated_depsgraph_get(), None)
+print(ctx.scene.name, ctx.view_layer.name, ctx.scene.frame_current_final, obj.name)
+print("cage", describe(row["cage"]))
+print("evaluated", describe(row["evaluated"]) if row["evaluated"] else row["skipped"])
+```
+
+此调用不切帧、不保存。隐藏物体可能只返回底笼数据，跳过求值时保留原因。有未打键的姿势时避免切帧。记录场景、帧、细分级别与对象名。只拿同一状态的截图和报告配对。后台读取的是磁盘快照，除非核对过版本，否则不能据此签收窗口中刚改的网格。

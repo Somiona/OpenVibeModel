@@ -75,9 +75,11 @@ Full breakdown in the [Snow Showcase](../../examples/snow/README.md) and [Lesson
 
 How did Snow step out of a 2D concept sheet? Here we log every daily tweak, dead-end experiment, and the reference renders that helped most along the way.
 
-**[2026-12-17 · Snow Just Wanted to Stand on Tiptoe — Why Did She Crouch Instead?](../../proj/snow/2026-12-17/README.md)**
+**[2026-12-19 · Snow, hold the guitar a little closer](../../proj/snow/2026-12-19/README.md)**
 
-Last time the camera stopped at the collar; this time you can finally see Snow from ear tips to paws. We kept the forepaws planted and rearranged the knees and hocks. Finally we added some fullness to the thighs — and the moment a leg lifted, the athletic shorts had an opinion of their own.
+With the wrist low and the elbow up, the shoulder sank. A side view revealed another problem. The guitar sat nearly two centimetres away from the hoodie pocket.
+
+[12-18 · Fitting the hoodie](../../proj/snow/2026-12-18/README.md) · [Building a guitar along one string](../../proj/snow/2026-12-18/README.md#顺着一根弦做一把琴) · [From standing to playing](../../docs/lessons.md#从站姿到演奏)
 
 [Read all diary entries →](../../proj/snow/README.md)
 
@@ -285,7 +287,7 @@ flowchart LR
 | [**`ovm-contribute`**](../../skills/ovm-contribute/SKILL.md) | **Upstream contribution**: with explicit user consent, sanitize real lessons & aesthetic insights into Issue/PR drafts | [Research & sanitization red lines](../../skills/ovm-contribute/references/research-and-sanitization.md), [Issue/PR playbook](../../skills/ovm-contribute/references/issue-and-pr-playbook.md) |
 
 > [!NOTE]
-> **Current Coverage & Skill Language**: Deep first-hand production experience comes from bipedal feline kemono modeling (Snow was iterated by **Astra 6.3** on Blender 5.4.0 Alpha) alongside multiple live foreground editing, hair, and cross-style sessions; cross-species, hard-surface/CAD, fabrication, and companion guides synthesize public industry craft and open-source ecosystem checks — real-world project feedback and PRs are warmly welcomed. Skill documents are authored in Chinese, which modern Coding Agents read effortlessly even when you prompt in English. All scripts use only standard `bpy`/`bmesh` and the Python standard library; no hosted inference service is included.
+> **Current Coverage & Skill Language**: Deep first-hand production experience comes from bipedal feline kemono modeling (Snow was iterated by **Astra 6.3** on Blender 5.4.0 Alpha) alongside the S561 guitar build, performance posing and multiple live foreground editing, hair, and cross-style sessions; cross-species, precision CAD, fabrication, and companion guides synthesize public industry craft and open-source ecosystem checks — real-world project feedback and PRs are warmly welcomed. Skill documents are authored in Chinese, which modern Coding Agents read effortlessly even when you prompt in English. All scripts use only standard `bpy`/`bmesh` and the Python standard library; no hosted inference service is included.
 
 ---
 

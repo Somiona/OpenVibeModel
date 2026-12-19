@@ -18,7 +18,7 @@
 > **这份清单不是 Agent Skill。**
 > 使用 OpenVibeModel 的 AI Coding Agent 技能本身不强制依赖任何第三方插件。本清单整理给**在 Blender 中亲自参与建模、拓扑精修、绑骨权重、拆 UV、做面捕与发布 Avatar 的人类创作者**，以**免费、开源、实用性与工作流完整性**为筛选标准。
 >
-> **给 Coding Agent 的提示**：如果用户本地**已经安装**了清单中的插件，或在与用户沟通确认后有意安装，Agent 可以通过 MCP / `bpy` 直接调用这些插件提供的操作符或复用其代码来加速编辑（例如曲面顺边、镜像对称、权重拷贝与异常排查、UV 整理、表情键与姿势修正键检查等）；未安装时仍无缝回退到原生 `bpy` / `bmesh` 方案。
+> **给 Coding Agent 的提示**：开工筹备阶段应先探测用户已装扩展，并结合 `skills/ovm-core/references/environment-and-mcp.md` 的插件表，向用户主动提议当前任务能用上的**整套免费开源插件**（不做硬性数量上限）；只要用户已装或同意安装的插件能让造型、发艺、顺边、UV、布尔或权重操作更简单干净，就优先调用插件配合前台共创，仅在拒绝安装或受限离线时无缝回退到原生 `bpy` / `bmesh` 方案。
 
 ### 推荐等级说明
 
@@ -42,10 +42,11 @@
 | **Loopkut** | ⭐⭐ | 实时预览并精确插入环切 |
 | **F2** | ⭐⭐ | 增强 Blender 原生补面效率 |
 | **Mio3 Flex** | ⭐⭐ | 通过路径平滑调整模型曲线与整体形态 |
+| **HairMesh** *(5.1+)* | ⭐⭐⭐ | 风格化体块头发/兽毛边界曲线放样（GPL-3.0，支持人类 `Shift+Alt+H` 交互与 Agent `.hairmesh` JSON 导入；默认零 UV，推荐与 `Mio3 UV` 成套安装） |
 
 > [!TIP]
-> **黄金组合：`PolyTailor` / `PolyQuilt` + `EdgeFlow` + `LoopTools`**
-> 尤其适合需要精细控制关节折叠、肌肉走向、面部表情环线与柔和轮廓的角色模型。
+> **黄金组合：`PolyTailor` / `PolyQuilt` + `EdgeFlow` + `LoopTools`（涉发艺再配 `HairMesh` + `Mio3 UV`）**
+> 尤其适合需要精细控制关节折叠、肌肉走向、面部表情环线、体块发束与柔和轮廓的角色模型。*注：旧版 `Bsurfaces` 在 Blender 5.x 已损坏，多截面放样请改用原生 Geometry Nodes 放样、`HairMesh` 或 `SurfacePsycho`。*
 
 ---
 
@@ -158,7 +159,9 @@
 | **Wanderer CAD** | ⭐⭐⭐ | 类似 Rhino / AutoCAD 的精确绘图、捕捉与命令行 |
 | **STEPper Reborn** | ⭐⭐⭐ | 导入工业标准 STEP 等 CAD 文件 |
 | **Sverchok** | ⭐⭐⭐ | 节点式参数化几何与程序化建模 |
+| **ND (Non-Destructive)** | ⭐⭐⭐ | 免费开源的非破坏硬表面布尔/倒角/镜像工作流（免费 `Hard Ops` 平替） |
 | **Bool Tool** | ⭐⭐⭐ | 快速布尔运算、切割与硬表面建模 |
+| **SurfacePsycho** | ⭐ | 可选，面向需要工业级 Class-A NURBS 曲面放样的场景 |
 | **3D Print Toolbox** | ⭐⭐⭐ | 非流形、几何质量、体积与打印前检查 |
 | **Dimensions** | ⭐⭐ | 持久化尺寸标注、测量与辅助线 |
 | **Mesh Align Plus** | ⭐⭐ | 按几何基准精确定位与对齐部件 |
@@ -203,13 +206,14 @@
 | 使用方向 | 精简推荐组合 |
 | :--- | :--- |
 | **角色建模与重拓扑** | `EdgeFlow`、`LoopTools`、`PolyTailor`、`PolyQuilt` |
-| **绑骨与权重** | `Rigify`、`EasyWeight`、`Mio3 Copy Weight` |
+| **风格化发艺与毛簇** | `HairMesh` *(5.1+)*、`Mio3 UV` |
+| **绑骨与权重** | `Rigify`、`EasyWeight`、`Mio3 Copy Weight`、`Robust Weight Transfer` |
 | **高质量关节形变** | `Pose Shape Keys`、`Auto Pose Tool`、`Pose Library` |
-| **VRChat Avatar** | `Cats`、`VRM Add-on`、`Vertex Group Assistant` |
+| **VRChat Avatar** | `VRM Add-on`、`Vertex Group Assistant`、`Mio3 Copy Weight` *(Cats 5.3+ 已停更，Agent 改用内置 `avatar_prep.py`)* |
 | **ARKit 面捕表情** | `Shape Key Helper`、`ARKit Blendshape Helper`、`Shape Keys+` |
 | **UV 与材质** | `Mio3 UV`、`Texel Density Checker`、`Node Wrangler` |
-| **装备硬表面** | `Bool Tool`、`EdgeFlow`、`Mesh Align Plus` |
-| **参数化 CAD** | `CAD Sketcher`、`Wanderer CAD`、`STEPper Reborn`、`Sverchok` |
+| **装备硬表面** | `ND`、`Bool Tool`、`EdgeFlow`、`Mesh Align Plus` |
+| **参数化 CAD / 工业曲面** | `CAD Sketcher`、`Wanderer CAD`、`STEPper Reborn`、`SurfacePsycho`、`Sverchok` |
 | **模型质量检查** | `3D Print Toolbox`、`EasyWeight` |
 
 ---

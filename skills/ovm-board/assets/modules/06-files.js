@@ -297,14 +297,24 @@ async function placeProjectAssetOnBoard(api, asset, worldPt) {
     if (!resp.ok) throw new Error("读取文件失败");
     if (asset.kind === "markdown") {
       const text = await resp.text();
+      const sha = resp.headers.get("X-File-Sha256") || "";
       const area = document.getElementById("canvasArea");
       const r = area.getBoundingClientRect();
       const pt = worldPt || api.screenToWorld(r.left + r.width / 2, r.top + r.height * 0.72);
+      const truncated = text.length > 128000;
+      const bodyText = truncated ? text.slice(0, 128000) : text;
       const card = {
         id: "card_file_" + Date.now(),
         title: asset.name || asset.path,
         filePath: asset.path,
-        markdown: text.slice(0, 16000),
+        markdown: bodyText,
+        baseSha256: sha,
+        lastSavedMarkdown: bodyText,
+        readOnlyTruncated: truncated,
+        dirty: false,
+        saveState: truncated ? "readonly" : "clean",
+        conflictDiskMarkdown: "",
+        conflictDiskSha256: "",
         wx: Math.round(pt.wx - 150),
         wy: Math.round(pt.wy - 80),
         wDisp: 310,
@@ -312,12 +322,12 @@ async function placeProjectAssetOnBoard(api, asset, worldPt) {
         userPositioned: true,
         editing: false,
         userCreated: true,
-        modified: true
+        modified: false
       };
       api.state.data.cards.push(card);
       api.setSelection([{ kind: "card", id: card.id }]);
       api.refresh();
-      api.showToast(`已将「${asset.name}」贴为画板便签`);
+      api.showToast(`已将「${asset.name}」贴为画板文档卡片（自动同步磁盘）`);
       return;
     }
 

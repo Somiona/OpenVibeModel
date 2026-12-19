@@ -249,7 +249,31 @@ function applySnapshot(api, snap, { restoreCamera = false } = {}) {
       points: (s.points || []).map(p => [p[0], p[1]])
     }));
   }
-  if (Array.isArray(snap.cards)) d.cards = snap.cards.map(c => ({ ...c, editing: false }));
+  if (Array.isArray(snap.cards)) {
+    const freshById = new Map((d.cards || []).map(c => [c.id, c]));
+    d.cards = snap.cards.map(sc => {
+      const merged = { ...sc, editing: false };
+      if (restoreCamera && sc.filePath) {
+        const fresh = freshById.get(sc.id);
+        if (fresh) {
+          if (!sc.dirty) {
+            merged.markdown = fresh.markdown;
+            merged.lastSavedMarkdown = fresh.markdown;
+            merged.baseSha256 = fresh.baseSha256 || "";
+            merged.readOnlyTruncated = Boolean(fresh.readOnlyTruncated);
+            merged.saveState = fresh.readOnlyTruncated ? "readonly" : "clean";
+            merged.conflictDiskMarkdown = "";
+            merged.conflictDiskSha256 = "";
+          } else if (fresh.baseSha256 && sc.baseSha256 && fresh.baseSha256 !== sc.baseSha256) {
+            merged.saveState = "conflict";
+            merged.conflictDiskMarkdown = fresh.markdown;
+            merged.conflictDiskSha256 = fresh.baseSha256;
+          }
+        }
+      }
+      return merged;
+    });
+  }
   if (Array.isArray(snap.links)) {
     d.links = snap.links.map(l => ({
       id: l.id, from: { ...l.from }, to: { ...l.to }, label: l.label || "", modified: Boolean(l.modified)

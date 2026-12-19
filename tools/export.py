@@ -4,7 +4,7 @@ from pathlib import Path
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-ENTRY = Path("ovm-native/SKILL.md")
+ENTRY = Path("ovm-core/SKILL.md")
 
 
 def collect():

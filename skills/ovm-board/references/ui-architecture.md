@@ -55,7 +55,8 @@
 ## 四、零依赖增量工程铁律
 
 - `scripts/board.py` 仅用 Python 3.9+ 标准库（多线程 `ThreadingHTTPServer`，单连接 `Connection: close` 防预览卡死）自动拼装 `shell.html`、`theme.css`、`core.js` 与 `modules/*.js`；
-- 唯一持久化状态为 `board/workspace.json`，新增轮次一律走 `board.py patch`，`board/` 内固定只维护 `workspace.json`、`feedback.md`、`feedback.json`（及按需生成的 `sketch_*.png`）；
+- 唯一持久化状态为 `board/workspace.json`，新增轮次一律走 `board.py patch`，`board/` 内固定只维护 `workspace.json`、`feedback.md`、`feedback.json`（及按需生成的 `sketch_*.png`）；所有写盘操作（含 `workspace.json`、反馈文件与 `filePath` 文档回写）统一使用同目录临时文件 `fsync + os.replace` 的 **Copy-on-Write 原子写盘**；
+- 绑定 `filePath` 的项目 `.md` 卡片（如 `design/spec.md`、`design/checklist.md`）由 `01b-cards.js` 与 `POST /api/save-card` 提供**失焦自动保存 + 30 秒周期自动保存**（限项目内非 `board/` 的 `.md` 文件）；服务端按 `baseSha256` 执行乐观锁校验，检测到磁盘外部变化时返回 `409 Conflict` 且绝不覆盖磁盘，前端暂停该卡自动保存并展示内联冲突横幅（提供「重新加载磁盘版本 / 覆盖写入磁盘 / 查看磁盘最新版」，不做重型自动合并）；`08-history.js` 恢复 `localStorage` 草稿时亦同步比对新旧 `baseSha256` 避免旧草稿覆盖新磁盘；
 - `checks` = Agent → User，`annotations` / `sketches` = User → Agent，严禁串台；
 - 覆盖层/锚点 `mousedown` 首行锁定活体坐标系，拖拽期间严禁触发整页画布重绘（留到 `mouseup` 同步）；
 - 改动后必须对 `core.js` 及全部 `modules/*.js` 跑 `node --check`，并实测 `board.py init / serve / patch / build` 及路径惰性自愈。

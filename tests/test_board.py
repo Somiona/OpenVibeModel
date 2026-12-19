@@ -106,6 +106,50 @@ class BoardToolTests(unittest.TestCase):
             self.assertNotIn("__BOARD_", html)
             self.assertIn("01a-zones.js", html)
 
+    def test_minimal_init_upload_fallback_and_show_guides_patch(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with contextlib.redirect_stdout(io.StringIO()):
+                ovm_board.cmd_init(argparse.Namespace(project_dir=str(root), minimal=True))
+            self.assertTrue((root / "board").is_dir())
+            self.assertFalse((root / "design").exists())
+
+            # Without design/ or custom uploadDir, uploads land in board/uploads/
+            dest = ovm_board.safe_upload_destination(root, "ref.png")
+            self.assertEqual(dest.parent, (root / "board" / "uploads").resolve())
+            self.assertFalse((root / "design").exists())
+
+            # Custom uploadDir inside project root is honored; escaping paths fall back safely
+            (root / "refs").mkdir()
+            dest_custom = ovm_board.safe_upload_destination(root, "ref.png", upload_dir="refs")
+            self.assertEqual(dest_custom.parent, (root / "refs").resolve())
+            dest_escape = ovm_board.safe_upload_destination(root, "ref.png", upload_dir="../outside")
+            self.assertEqual(dest_escape.parent, (root / "board" / "uploads").resolve())
+
+            # Patch merges showGuides & uploadDir cleanly on legacy minimal workspace
+            ws = {"title": "Legacy", "images": []}
+            merged = ovm_board.apply_incremental_patch(ws, {"showGuides": False, "uploadDir": "refs"}, root)
+            self.assertIs(merged["showGuides"], False)
+            self.assertEqual(merged["uploadDir"], "refs")
+            self.assertEqual(merged["zones"], [])
+            self.assertEqual(merged["cards"], [])
+
+    def test_writable_card_confinement_and_atomic_write(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "design").mkdir()
+            (root / "board").mkdir()
+            self.assertIsNotNone(ovm_board.resolve_confined_writable_md(root, "design/spec.md"))
+            self.assertIsNotNone(ovm_board.resolve_confined_writable_md(root, "board/project-map.md"))
+            self.assertIsNone(ovm_board.resolve_confined_writable_md(root, "board/feedback.md"))
+            self.assertIsNone(ovm_board.resolve_confined_writable_md(root, "board/workspace.json"))
+            self.assertIsNone(ovm_board.resolve_confined_writable_md(root, "../escape.md"))
+            self.assertIsNone(ovm_board.resolve_confined_writable_md(root, ".hidden/spec.md"))
+
+            target = root / "design" / "spec.md"
+            ovm_board.atomic_write_text(target, "# Spec v1\n")
+            self.assertEqual(target.read_text(encoding="utf-8"), "# Spec v1\n")
+
 
 if __name__ == "__main__":
     unittest.main()

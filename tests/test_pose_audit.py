@@ -8,7 +8,7 @@ import unittest
 from unittest import mock
 
 
-SCRIPT_PATH = Path(__file__).resolve().parents[1] / "skills/ovm-rig-deform/scripts/pose_audit.py"
+SCRIPT_PATH = Path(__file__).resolve().parents[1] / "skills/ovm-review-tech/scripts/pose_audit.py"
 
 
 def _load_pose_audit(fake_bpy):
@@ -86,6 +86,22 @@ class PoseAuditTests(unittest.TestCase):
             with mock.patch.object(mod, "audit", return_value=sample_report):
                 with self.assertRaises(FileExistsError):
                     mod.main(["--object", "Cube", "--out", str(out_path)])
+
+    def test_estimate_focus_tris_counts_only_focused_faces_and_handles_single_face(self):
+        fake_bpy = types.SimpleNamespace(context=types.SimpleNamespace())
+        mod = _load_pose_audit(fake_bpy)
+
+        # Single focused quad must not raise IndexError and yields 2 tris
+        self.assertEqual(mod._estimate_focus_tris([(0, 1, 2, 3)], [True]), 2)
+        self.assertEqual(mod._estimate_focus_tris([(0, 1, 2, 3)], [False]), 0)
+        self.assertEqual(mod._estimate_focus_tris([], []), 0)
+
+        # Narrow --region on a 60k-quad character must stay well below 50k tri budget
+        faces = [(0, 1, 2, 3)] * 60000
+        focus = [True] * 100 + [False] * 59900
+        self.assertEqual(mod._estimate_focus_tris(faces, focus), 200)
+        # Full-mesh focus exceeds 50k tri budget
+        self.assertEqual(mod._estimate_focus_tris(faces, [True] * 60000), 120000)
 
 
 if __name__ == "__main__":

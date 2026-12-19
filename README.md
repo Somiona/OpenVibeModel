@@ -2,15 +2,15 @@
 
 # OpenVibeModel
 
-**让 AI Coding Agent 在 Blender 里从点、边、面做真正可编辑的 3D 角色模型**
+**让 AI Coding Agent 在 Blender 里用原生可控工作流共创真正可编辑、好看的 3D 模型**
 
-<sub>纯离线原生四边面工作流 · 兼容 Claude Code / Codex / Cursor / Antigravity / Astra 6.3 · 支持 <code>npx skills</code> 一键安装</sub>
+<sub>19 个按职责正交拆分的工作流技能 · 单活体前台共创 · 审美与技术双轨验收 · 兼容 Claude Code / Codex / Cursor / Antigravity / Astra 6.3 · 支持 <code>npx skills</code> 一键安装</sub>
 
 <br />
 
 [![Code & Skills: MIT](https://img.shields.io/badge/Code%20%26%20Skills-MIT-2563eb?style=flat-square)](LICENSE)
 [![Examples: CC BY-NC-SA 4.0](https://img.shields.io/badge/Examples-CC%20BY--NC--SA%204.0-64748b?style=flat-square)](examples/LICENSE)
-[![npx skills](https://img.shields.io/badge/npx%20skills-11%20skills-10b981?style=flat-square)](#快速开始)
+[![npx skills](https://img.shields.io/badge/npx%20skills-19%20skills-10b981?style=flat-square)](#快速开始)
 [![CI](https://img.shields.io/github/actions/workflow/status/Somiona/OpenVibeModel/check.yml?style=flat-square&label=CI)](https://github.com/Somiona/OpenVibeModel/actions/workflows/check.yml)
 
 <br />
@@ -19,7 +19,7 @@
 
 <br />
 
-[快速开始](#快速开始) &nbsp;·&nbsp; [工作流与技能](#11-个工作流技能) &nbsp;·&nbsp; [常用插件](BLENDER_ADDONS.md) &nbsp;·&nbsp; [Snow 案例](examples/snow/README.md) &nbsp;·&nbsp; [Snow 的诞生日记](#snow-的诞生日记) &nbsp;·&nbsp; [踩坑复盘](docs/lessons.md) &nbsp;·&nbsp; [参与贡献](CONTRIBUTING.md)
+[快速开始](#快速开始) &nbsp;·&nbsp; [工作流与技能](#19-个工作流技能) &nbsp;·&nbsp; [常用插件](BLENDER_ADDONS.md) &nbsp;·&nbsp; [Snow 案例](examples/snow/README.md) &nbsp;·&nbsp; [Snow 的诞生日记](#snow-的诞生日记) &nbsp;·&nbsp; [踩坑复盘](docs/lessons.md) &nbsp;·&nbsp; [参与贡献](CONTRIBUTING.md)
 
 </div>
 
@@ -86,18 +86,18 @@ Snow 是怎么从设定图里走出来的？我们把每天给 Snow 改过的细
 > [!IMPORTANT]
 > **🤖 如果你是 Coding Agent（Claude Code / Codex / Cursor / Antigravity / Astra 6.3 等），请先读这里**
 >
-> 接到用户的 Blender 角色建模、局部修形或网格体检请求后，请严格按以下 4 步执行：
+> 接到用户的 3D 建模、风格改模、局部修形、绑骨材质或网格体检请求后，请按以下 4 步执行：
 >
-> 1. **装技能或直读入口**：运行 `npx skills add Somiona/OpenVibeModel` 安装全部 11 个平级工作流技能；若已在本仓库目录内，先读 [`AGENTS.md`](AGENTS.md) 与 [`skills/ovm-native/SKILL.md`](skills/ovm-native/SKILL.md)（若用户想自己学手动建模或角色设计，切入 [`ovm-teach`](skills/ovm-teach/SKILL.md)）。
-> 2. **开工前验环境并引导配置双 MCP**：运行 `blender --version` 确认本地 Blender 可执行，并确认参考图与任务范围（新建全身 / 只做头部 / 局部修形 / 仅做质检）。若未配置 Blender MCP，按 [`blender-mcp.md`](skills/ovm-native/references/blender-mcp.md) 征得同意后协助用户安装：**官方 MCP** 端口开到 **`9876`**、配置名为 **`blender-official`**；**社区 MCP**（`mcp-for-blender`）端口调到 **`9877`**、配置名为 **`blender-community`**。
-> 3. **打开目标项目实时编辑，严守原生四边面底线**：建模过程中用 Blender 界面打开目标 `.blend` 工程，**优先通过 MCP 结合 `bpy` / `bmesh` 或脚本**实时编辑模型（建网、布线、调形、修改器、形态键、姿态与截屏，无 MCP 时也可退回纯离线 CLI）；若具备 **Computer Use** 能力，可按需配合操作 Blender GUI（如启用插件、调端口或视口交互）。**禁止**导入现成第三方模型、调用社区 MCP 内的一键 3D 生成或外部素材库下载、体素重构（Remesh）或拿饰品遮盖裂缝。
-> 4. **每轮必做双验收**：渲染同机位正/斜/侧视图与原画对照，并在 `.blend` 副本上跑 [`ovm-review`](skills/ovm-review/SKILL.md) 里的 `check_mesh.py`（涉及绑定/权重/动态形变时配合 [`ovm-rig-deform`](skills/ovm-rig-deform/SKILL.md) 里的 `pose_audit.py`），分开汇报拓扑统计、视觉相似度与未测试姿势。
+> 1. **装技能或直读总控**：运行 `npx skills add Somiona/OpenVibeModel` 安装全部 19 个平级工作流技能；若已在本仓库目录内，先读 [`AGENTS.md`](AGENTS.md) 与 [`skills/ovm-core/SKILL.md`](skills/ovm-core/SKILL.md)（其余技能按意图组合加载；手动带练 [`ovm-teach`](skills/ovm-teach/SKILL.md) 仅在用户主动提出学习时切入）。
+> 2. **先做开工前 Setup Chore 再动模型**：先摸排用户现有项目结构并登记最小地图（不擅自重排目录），运行 `blender --version`（推荐 5.1+），按 [`environment-and-mcp.md`](skills/ovm-core/references/environment-and-mcp.md) 主动询问并协助配好双 MCP（**官方 `9876` / `blender-official`** + **社区 `9877` / `blender-community`**）与按任务表提议整套配套免费开源插件（凡已装插件更简单干净时优先调用插件），切勿未经询问直接静默退化到后台脚本；读齐参考图并按需启动 [`ovm-board`](skills/ovm-board/SKILL.md)（只把本地 URL 输出到对话，不自动强弹浏览器）。
+> 3. **单活体前台画布协作，严守原生可控底线**：3D 建模不是 Git worktree——以用户前台打开的 `.blend` 为唯一活体工作现场，通过 MCP + `bpy`/`bmesh` 结合 `ed.undo_push` 原生可撤销地实时修改，看到 `is_dirty == True` 时把它视为用户的最新基底而非借口到处另存副本（后台仅用于只读审计、渲染或多方案并行探索后的显式收敛）。按造型意图混用雕刻/体素起形、原生四边面、硬表面/CAD，**禁止**导入第三方成品模型、调用一键 AI 生成 3D 或拿体素重构/饰品遮挡裂缝。
+> 4. **审美与技术双轨闭环验收**：造型与观感必须经 [`ovm-review-aesthetic`](skills/ovm-review-aesthetic/SKILL.md) 多角度实拍（支持无建模上下文的独立子 Agent 挑刺并持续「审 → 改 → 审」收敛，动态优先用原生视频、否则拼联系表矩阵），拓扑与动态经 [`ovm-review-tech`](skills/ovm-review-tech/SKILL.md) 分域脚本（[`check_quad_mesh.py`](skills/ovm-review-tech/scripts/check_quad_mesh.py)、[`pose_audit.py`](skills/ovm-review-tech/scripts/pose_audit.py) 等）实测，绝不拿「脚本无报错」代替「人眼看着好看」。
 
 ---
 
 ## 快速开始
 
-确保本地已安装 **Blender**（命令行能跑 `blender`，或告知 Agent 安装路径），然后一行安装技能：
+确保本地已安装 **Blender**（推荐 **5.1+**，命令行能跑 `blender` 或告知 Agent 安装路径），然后一行安装全部技能：
 
 ```sh
 npx skills add Somiona/OpenVibeModel
@@ -105,13 +105,13 @@ npx skills add Somiona/OpenVibeModel
 npx.cmd skills add Somiona/OpenVibeModel
 ```
 
-这会安装 **11 个按工作流拆分的平级技能**。每个技能自带清晰的 YAML `description` 触发条件——日常聊天直接提建模、补齐角色三视图、写 GPT-Image / Nano Banana 生图提示词、开本地视觉看板核色批注、修耳根、调关节绑骨权重、检查 `.blend` 拓扑，或者想让 Agent 教你自己手动建模与角色设计时，Agent 会按需自动加载，不会把整套文档硬塞进上下文。
+这会安装 **19 个按职责正交拆分的平级技能**。每个技能只保留「道」与边界，通过清晰的 YAML `description` 按用户当前意图自由组合加载——无论是风格采风、参考补图、从零起形、精修五官/口腔/发型/服装、硬表面/CAD、NPR/Live3D 渲染、绑骨演戏、3D 打印与缝纫打版，还是 Live2D / Blockbench(YSM) 伴生资产或独立审美/技术双轨验收，都不会把整套参考文档硬塞进上下文。
 
 <details>
-<summary><b>推荐联动：配置 Blender 双 MCP（官方 <code>9876</code> + 社区 <code>9877</code>，打开目标项目实时编辑模型）</b></summary>
+<summary><b>推荐联动：配置 Blender 双 MCP（官方 <code>9876</code> + 社区 <code>9877</code>，单活体前台画布实时共创）</b></summary>
 <br />
 
-在 Blender 中同时开启两个插件并错开端口，Agent 就能直接连上你打开的 `.blend` 窗口，用 MCP 结合 `bpy` / `bmesh` 实时编辑模型、查 Blender Python API 文档并多角度截屏（完整安装与 Claude Code / Codex 命令见 [blender-mcp.md](skills/ovm-native/references/blender-mcp.md)）：
+在 Blender 中同时开启两个插件并错开端口，Agent 就能直接连上你前台打开的 `.blend` 窗口，用 MCP 结合 `bpy` / `bmesh` 原生可撤销地实时编辑模型、查 Blender Python API 文档并多角度截屏（完整安装、撤销契约与 Claude Code / Codex 配置见 [environment-and-mcp.md](skills/ovm-core/references/environment-and-mcp.md)）：
 
 - **官方 MCP（Blender 5.1+）**：安装 Blender Lab 官方 `MCP` 扩展，端口设为 **`9876`**，MCP 配置名 **`blender-official`**。
 - **社区 MCP（Blender 3.0+）**：运行 `uvx mcp-for-blender install-addon` 安装并在 3D 视口 `N` 面板将端口改为 **`9877`**，MCP 配置名 **`blender-community`**。
@@ -133,7 +133,7 @@ npx.cmd skills add Somiona/OpenVibeModel
 }
 ```
 
-> 也可以直接对 Agent 说：“按 OpenVibeModel 的 `blender-mcp.md` 帮我配置好 `blender-official`（9876）和 `blender-community`（9877）。”
+> 也可以直接对 Agent 说：“按 OpenVibeModel 的 `environment-and-mcp.md` 帮我配置好 `blender-official`（9876）和 `blender-community`（9877）。”
 
 </details>
 
@@ -142,13 +142,13 @@ npx.cmd skills add Somiona/OpenVibeModel
 <br />
 
 ```sh
-# 只安装网格验收与视觉复查技能（可当作通用 Blender 模型体检工具）
-npx skills add Somiona/OpenVibeModel --skill ovm-review
+# 只安装审美复核与技术体检技能（可当作通用 Blender 模型双轨质检工具）
+npx skills add Somiona/OpenVibeModel --skill ovm-review-aesthetic --skill ovm-review-tech
 
 # 不用 npx：直接克隆仓库，把路径告诉 Agent
 git clone https://github.com/Somiona/OpenVibeModel.git
 
-# 或导出干净的 11 个技能目录（纯 Python 3.9+ 标准库，无任何外部依赖；Windows 下用 py -3 或 python）
+# 或导出干净的 19 个技能目录（纯 Python 3.9+ 标准库，无任何外部依赖；Windows 下用 py -3 或 python）
 python3 tools/export.py dist/
 # Windows PowerShell:
 py -3 tools/export.py dist/
@@ -156,97 +156,151 @@ py -3 tools/export.py dist/
 
 </details>
 
-### 选一句直接发给 Agent（附上你的参考图）
+### 选一句直接发给 Agent（附上你的参考图或现有工程）
 
 **从零建角色 / 建头部**
 
 ```text
-看我附的参考图，按 OpenVibeModel 的 ovm-native 工作流，在本地用 Blender 从点、边、面建一个可编辑的头部模型（如做全身就改为“全身模型”）。先保留参考图里的眼神和剪影，看不见的背面先写成可修改的假设。交付可编辑的 .blend、正斜侧视图和 check_mesh.py 检查结果。
+看我附的参考图，按 OpenVibeModel 的 ovm-core 工作流，先帮我核对环境和 Blender 双 MCP，再在前台 Blender 里建一个可编辑的头部模型（如做全身就改为“全身模型”）。先把参考图里的神韵和剪影立住，看不见的背面先写成可修改的假设，跑完审美与技术双轨验收给我看对比图。
+```
+
+**跨风格改模或风格采风对齐**
+
+```text
+我想把当前 character.blend 改成偏清透二游质感、留住原角色神韵但换成兽耳短吻造型，但说不清具体想要哪种感觉——先用 ovm-visual-research 帮我找几组对标案例拼图对齐方向，再直接在前台 Blender 里迭代。
 ```
 
 **在已有 `.blend` 上精准修形**
 
 ```text
-打开当前目录下的 character.blend，对照我附的参考图/红线批注，只修耳根接缝和后脑轮廓，锁住眼口和视线不要动。改完给我对比图和网格质检报告。
+连接我前台开着的 character.blend，对照我附的参考图/批注，只修耳根接缝和后脑轮廓，锁住眼口和视线不要动；每次操作留好原生撤销步，改完给我同机位对比和质检报告。
 ```
 
-**只对现有模型做网格体检**
+**只对现有模型做双轨体检（审美 + 技术）**
 
 ```text
-用 ovm-review 检查 model.blend 的网格质量，列出开边、非流形、翻面和细分求值差异，并告诉我要优先修哪里。
+对 model.blend 分别做一次审美复核（ovm-review-aesthetic）和技术体检（ovm-review-tech）：先从多角度白模和渲染里挑出视觉别扭之处，再列出开边、非流形、翻面、权重与细分求值差异。
 ```
 
 **想自己学手动建模或角色设计（导师带练模式）**
 
 ```text
-我想自己学手动拉眼眶环线和耳根接缝，别直接帮我改主工程——用 ovm-teach 从当前 character.blend 复制一个安全练习副本（或帮我建个从零练习场），出个 15 分钟的小练习，我手改完再帮我批改。
+我想自己学手动拉眼眶环线和耳根接缝，别直接帮我改主工程——用 ovm-teach 从当前 character.blend 复制一个安全练习副本，出个 15 分钟的小练习，我手改完再帮我批改。
 ```
 
 ---
 
 ## 为什么不用 AI 一键生成 3D？
 
-Tripo、Meshy 这类一键 3D 生成工具适合快速看概念草模，但输出通常是密密麻麻、难以二次编辑的三角面。**OpenVibeModel 走的是另一条路**——把角色建模判断、布线方法和质检脚本封装成离线 Agent Skills，让 Coding Agent 直接在 Blender 里建出真正可编辑的原生网格：
+Tripo、Meshy 这类一键 3D 生成工具适合快速看概念草模，但输出通常是密密麻麻、难以二次编辑的三角面，而且很难按审美直觉定点微调。**OpenVibeModel 走的是另一条路**——把视觉审美判断、多种造型范式（雕刻/体素起形、原生四边面、硬表面/CAD）、角色与物理工艺、以及分域质检脚本封装成离线 Agent Skills，让 Coding Agent 直接在前台 Blender 里与你共创真正可编辑的原生资产：
 
-| 对比项 | AI 一键生成 3D | OpenVibeModel（Agent + Blender 原生网格） |
+| 对比项 | AI 一键生成 3D | OpenVibeModel（Agent + Blender 原生共创） |
 | :--- | :--- | :--- |
-| **网格质量** | 密集三角面或体素重构，后期难改 | **干净的四边面控制笼**，随时回到任意一步调点 |
-| **局部精修** | “抽卡式”重生成，调眼神容易毁整张脸 | **锁住保护区定点修改**（如只修耳根、不动眼口和视线） |
-| **问题定位** | 黑盒输出，看不出穿模或夹痕原因 | 附带 [`check_mesh.py`](skills/ovm-review/scripts/check_mesh.py) 与视角清单，定位到具体边和面 |
-| **运行方式** | 依赖云端 GPU 或付费 API | **100% 离线**，只需本地 Blender + 任意 Coding Agent |
+| **网格质量** | 密集三角面或体素重构，后期难改 | **按需混用雕刻起形、干净四边面底笼与精准硬表面/CAD**，随时回到任意一步调点 |
+| **协作方式** | 黑盒等待出图，难介入修改 | **单活体前台画布共创**：实时连前台 Blender、每步可原生 `Ctrl/Cmd+Z` 撤销 |
+| **审美与局部精修** | “抽卡式”重生成，调眼神容易毁整张脸 | **独立审美挑刺 + 锁保护区定点精修**（如只修耳根或发流，不动眼神与轮廓） |
+| **问题定位** | 看不出穿模、夹痕或绑定崩坏原因 | 附带 [`check_quad_mesh.py`](skills/ovm-review-tech/scripts/check_quad_mesh.py)、[`pose_audit.py`](skills/ovm-review-tech/scripts/pose_audit.py) 等分域脚本与多角度视角清单 |
+| **运行方式** | 依赖云端 GPU 或付费 API | **核心全离线**，只需本地 Blender + 任意 Coding Agent（外网采风仅按需启用） |
 
 ---
 
-## 11 个工作流技能
+## 19 个工作流技能
 
-前置补图（含 2 个底层通用生图提示词技能）与全周期增量看板配合 6 个生产与验收技能组成闭环，另配 1 个跨会话交互导师技能 [`ovm-teach`](skills/ovm-teach/SKILL.md) 支持随时转入手工带练：
+19 个平级技能按**前置采风与工作台 → 总控与三维造型范式 → 角色域 / LookDev / 绑定 / 制造 → 审美与技术双轨验收 → 伴生格式 / 教学 / 上游贡献**正交拆分，Agent 按任务意图自动组合加载（`ovm-teach` 为用户主动调用）：
 
 ```mermaid
 flowchart LR
-    R["ovm-refsheet · 工程参考图"] --> A["ovm-native · 读图与规划"]
-    IG["ovm-imgen-gpt-image / nano-banana"] -. 底层提示词编译 .-> R
-    A --> B["ovm-native-mesh · 点边面建网"]
-    B --> C["ovm-head-face · 头部与面型"]
-    B --> D["ovm-body-wardrobe · 躯干与服装"]
-    B --> F["ovm-rig-deform · 关节布线与绑骨形变"]
-    C --> E["ovm-review · 视觉对照与质检"]
-    D --> E
-    F --> E
-    W["ovm-board · 全周期本地视觉看板"] -. 核色 / 虚拟分区 / 叠图 / 批注 .-> R
-    W -. 同机位对照与批注 .-> E
-    T["ovm-teach · 手动建模与设计导师"] -. 安全副本 / 练习场批改 .-> E
+    subgraph Pre["前置采风 · 补图 · 工作台"]
+        VR["ovm-visual-research · 风格采风"]
+        RS["ovm-refsheet · 三视图与白模反哺"]
+        IG["ovm-imgen · 生图提示词"]
+        BD["ovm-board · 交互视觉看板"]
+    end
+
+    C["ovm-core · 总控 · 环境MCP · 词表 · 前台共创"]
+
+    subgraph Craft["造型范式与制作工艺"]
+        SC["ovm-blockout-sculpt · 雕刻与体素起形"]
+        PT["ovm-poly-topology · 原生四边面与重拓扑"]
+        HS["ovm-hardsurface · 硬表面与CAD"]
+        HF["ovm-head-face · 头面五官口腔发艺"]
+        BW["ovm-body-wardrobe · 躯干爪尾与服装"]
+        LD["ovm-lookdev · 材质渲染与NPR"]
+        RP["ovm-rig-perform · 绑骨权重与表情演出"]
+        FB["ovm-fabricate · 3D打印与缝纫打版"]
+    end
+
+    subgraph Loop["双轨验收 · 伴生 · 教学 · 贡献"]
+        RA["ovm-review-aesthetic · 审美审查与闭环"]
+        RT["ovm-review-tech · 分域技术体检"]
+        L2["ovm-live2d / ovm-blockbench · 伴生管线"]
+        TC["ovm-teach · 手动带练导师"]
+        CT["ovm-contribute · 脱敏回馈仓库"]
+    end
+
+    Pre --> C
+    IG -. 提示词编译 .-> RS
+    C --> Craft
+    Craft --> RA
+    Craft --> RT
+    RA -. 持续审改收敛 .-> Craft
+    BD -. 全周期对照与批注 .-> RA
+    C -. 跨介质管线 .-> L2
+    TC -. 安全副本批改 .-> RT
+    RA -. 经验沉淀 .-> CT
 ```
 
-| 技能 | 自动触发场景 | 核心内容 |
+### 总控、采风、补图与交互工作台
+
+| 技能 | 触发与定位 | 核心内容与脚本 |
 | :--- | :--- | :--- |
-| [**`ovm-board`**](skills/ovm-board/SKILL.md) | 工程目录初始化、色卡校准、多图等高叠图对照、虚拟分区整理与红标/涂鸦批注 | 轻量开放目录（`design/ model/ export/ work/ board/`）、唯一增量 `board/workspace.json` + `board.py patch`、零依赖交互 HTML 无限画板与 `sha256` 路径自愈 |
-| [**`ovm-refsheet`**](skills/ovm-refsheet/SKILL.md) | 只有单张立绘、缺少正/侧/背工程视图、需跨风格/头身比转译或 3D 白模反哺生图 | 开放 3D 风格与服饰/装备词表、读图盲区核对、一步直出与两步降级、以及「参考图职责解耦 + 3D 白模先行 → 渲染反哺 Paint-Over」混合路径 |
-| [**`ovm-imgen-gpt-image`**](skills/ovm-imgen-gpt-image/SKILL.md) | 为 GPT-Image-2.6（Flare / Sunburst）编写或调试生图/改图提示词与 API 参数 | 模型与参数矩阵、文生图/SVG/GIF 模板、`markup` 叠加局部改图、多图参考融合、多轮一致性与故障排查 |
-| [**`ovm-imgen-nano-banana`**](skills/ovm-imgen-nano-banana/SKILL.md) | 为 Nano Banana 3 编写或调试生图/改图提示词与调用参数 | 核心写词习惯与模式矩阵、涂鸦/蒙版局部编辑、透明抠图与分层 PNG/SVG、精确 HEX 品牌色控、检索/媒体锚定与 4K/8K 放大 |
-| [**`ovm-native`**](skills/ovm-native/SKILL.md) | 拿到参考图或想法规划建模、配双 MCP、跨平台排障、定坐标与整体修形 | 总工作流、[跨平台环境避坑](skills/ovm-native/references/environment.md)、[Blender 双 MCP 实时编辑指南](skills/ovm-native/references/blender-mcp.md)、读图约束、造型判断与拓扑规则 |
-| [**`ovm-native-mesh`**](skills/ovm-native-mesh/SKILL.md) | 用编辑模式 / BMesh / Python 铺面、桥接与镜像 | 原生建网实操指南、可离线运行的 [`cage.py`](skills/ovm-native-mesh/scripts/cage.py) |
-| [**`ovm-head-face`**](skills/ovm-head-face/SKILL.md) | 建头、修脸、眨眼穿模、耳根折痕、毛束与面型 | 颅面后脑、眼口环线与半眨眼修正、耳根毛束、猫科 / 动漫 / 长吻 / Q 版面型 |
-| [**`ovm-body-wardrobe`**](skills/ovm-body-wardrobe/SKILL.md) | 建双足躯干四肢、关节夹面、手爪尾巴、服装穿插 | 关节桥接与增线算例、手足肉垫与尾巴、分层衣物与接触区处理 |
-| [**`ovm-rig-deform`**](skills/ovm-rig-deform/SKILL.md) | 关节折叠布线、局部增减线与极点、绑骨权重、姿势修正与动态形变 | 3-to-1 全四边面收线（含 4 张 SVG 示意）、跨物种运动链（双足/四足/多肢/有翼）、权重与 Corrective Shape Keys、多帧动态诊断脚本 [`pose_audit.py`](skills/ovm-rig-deform/scripts/pose_audit.py) |
-| [**`ovm-review`**](skills/ovm-review/SKILL.md) | 对照原画与红线批注修形、对 `.blend` 做网格体检 | 同机位视觉复查、[俯视发缘测量](skills/ovm-review/references/rear-profile.md)、批注回映射底笼、[`check_mesh.py`](skills/ovm-review/scripts/check_mesh.py) 与 [`test_mesh.py`](skills/ovm-review/scripts/test_mesh.py) |
-| [**`ovm-teach`**](skills/ovm-teach/SKILL.md) | 用户明确想学手动建模、拓扑/绑骨或角色与模型设计原理 | 独立学习工作区（`MISSION.md` / 学习记录 / 术语表）、主工程安全练习副本与微型 `.blend` 练习场、Markdown 课单、角色设计课程地图与 MCP/脚本作业批改 |
+| [**`ovm-core`**](skills/ovm-core/SKILL.md) | **总控入口**：Setup Chore、单活体前台共创、跨技能路由与 Token 效能 | [环境与双 MCP（含撤销实测）](skills/ovm-core/references/environment-and-mcp.md)、[读图解码](skills/ovm-core/references/reference-reading.md)、[开放视觉词表](skills/ovm-core/references/visual-lexicon.md)、[意图→工具编排](skills/ovm-core/references/intent-to-tooling.md)、[`scene_probe.py`](skills/ovm-core/scripts/scene_probe.py) |
+| [**`ovm-visual-research`**](skills/ovm-visual-research/SKILL.md) | 需求模糊、找风格对标、生态扫描与分级采风档案 | [生态扫描与符号学](skills/ovm-visual-research/references/ecosystem-scouting-and-semiotics.md)、[视觉策展与分级归档（L0/L1/L2）](skills/ovm-visual-research/references/visual-curation-and-benchmarking.md) |
+| [**`ovm-board`**](skills/ovm-board/SKILL.md) | 全周期本地增量视觉看板、资产库、标尺叠图、红标涂鸦与卡片编辑 | 兼容现有目录的 `init --minimal`、唯一 `workspace.json` + `board.py patch` 热刷新、CoW `409` 防冲突写回、[board-schema.md](skills/ovm-board/references/board-schema.md)、[`board.py`](skills/ovm-board/scripts/board.py) |
+| [**`ovm-refsheet`**](skills/ovm-refsheet/SKILL.md) | 单张立绘补齐正/侧/背工程视图、跨头身比转译与 3D 白模反哺 Paint-Over | [白模混合路径](skills/ovm-refsheet/references/blockout-hybrid.md)、[风格比例与服饰词表](skills/ovm-refsheet/references/style-and-proportion-lexicon.md)、[三视图提示词](skills/ovm-refsheet/references/turnaround-prompts.md) |
+| [**`ovm-imgen`**](skills/ovm-imgen/SKILL.md) | 底层通用生图 / 改图提示词编译（GPT-Image 与 Nano Banana） | [GPT-Image](skills/ovm-imgen/references/gpt-image.md)、[Nano Banana](skills/ovm-imgen/references/nano-banana.md)、[局部改图与多轮一致性](skills/ovm-imgen/references/editing-and-consistency.md) |
+
+### 造型范式与三维制作工艺
+
+| 技能 | 触发与定位 | 核心内容与脚本 |
+| :--- | :--- | :--- |
+| [**`ovm-blockout-sculpt`**](skills/ovm-blockout-sculpt/SKILL.md) | 早期大形体积探索、体素/SDF 块面、多精度雕刻与重拓扑交接 | [雕刻起形工作流](skills/ovm-blockout-sculpt/references/sculpt-blockout-workflow.md)、[体素/SDF 体积块面](skills/ovm-blockout-sculpt/references/voxel-sdf-and-volumetric-massing.md)、[重拓扑交接](skills/ovm-blockout-sculpt/references/retopo-handoff-and-cage-bridge.md) |
+| [**`ovm-poly-topology`**](skills/ovm-poly-topology/SKILL.md) | 原生点边面控制笼、BMesh 编程铺面、环线算术与洁净重拓扑 | [原生网格与 cage.py](skills/ovm-poly-topology/references/native-mesh-and-cage.md)、[拓扑算术与重拓扑](skills/ovm-poly-topology/references/topology-arithmetic-and-retopo.md)、[`cage.py`](skills/ovm-poly-topology/scripts/cage.py) |
+| [**`ovm-hardsurface`**](skills/ovm-hardsurface/SKILL.md) | 机甲肌甲、武器道具、风格化巴洛克浮雕与参数化 CAD 桥接 | [曲面肌甲与布尔](skills/ovm-hardsurface/references/carapace-and-booleans.md)、[风格化与浮雕](skills/ovm-hardsurface/references/stylized-and-ornate-relief.md)、[build123d CAD 桥接](skills/ovm-hardsurface/references/cad-build123d-bridge.md)、[`hardsurface_ops.py`](skills/ovm-hardsurface/scripts/hardsurface_ops.py) |
+| [**`ovm-head-face`**](skills/ovm-head-face/SKILL.md) | 头部全谱系：颅面、比较解剖与艺术 Remix、五官眼口、口腔鼻腔、耳座与发艺 | 15 份精细参考：[头颈解剖与 Remix](skills/ovm-head-face/references/head-neck-anatomy.md) / [写实解剖图谱](skills/ovm-head-face/references/realistic-head-neck-anatomy.md)、[眼部工艺](skills/ovm-head-face/references/eye-craft.md)、[口腔与鼻腔](skills/ovm-head-face/references/oral-and-nasal-cavities.md)、[短吻](skills/ovm-head-face/references/muzzle-short.md) / [长吻](skills/ovm-head-face/references/muzzle-long.md) / [非人类特种面构](skills/ovm-head-face/references/nonhuman-facial-structures.md) / [人面](skills/ovm-head-face/references/anime-and-realistic-human.md) / [Q 版](skills/ovm-head-face/references/chibi-toy-and-mascot.md)、[毛束发艺心法](skills/ovm-head-face/references/hair-craft.md) / [7 条发艺产线](skills/ovm-head-face/references/hair-pipelines.md)、[俯视后脑](skills/ovm-head-face/references/rear-profile.md) |
+| [**`ovm-body-wardrobe`**](skills/ovm-body-wardrobe/SKILL.md) | 躯体四肢解剖与 Remix、关节接口、手足爪肉球尾巴与分层服装 | [躯体解剖与 Remix](skills/ovm-body-wardrobe/references/body-limb-anatomy-and-remix.md)、[双足躯干与关节](skills/ovm-body-wardrobe/references/body-and-joints.md)、[桥接接缝](skills/ovm-body-wardrobe/references/bridges-and-seams.md)、[手足爪尾与肉球](skills/ovm-body-wardrobe/references/hands-feet-paws-tail.md)、[分层服装](skills/ovm-body-wardrobe/references/wardrobe-and-folds.md)、[接触配饰](skills/ovm-body-wardrobe/references/contacts-and-accessories.md) |
+| [**`ovm-lookdev`**](skills/ovm-lookdev/SKILL.md) | UV/贴图、NPR×PBR 混合材质、三渲二 / Live3D 观感与 Blender 5 渲染 | [NPR×PBR 混合](skills/ovm-lookdev/references/lookdev-npr-pbr-hybrid.md)、[NPR/Live3D 与 2D 观感](skills/ovm-lookdev/references/npr-live3d-and-2d-feel.md)、[毛皮触感与色值极值](skills/ovm-lookdev/references/fur-skin-and-color-extremes.md)、[UV 与 Blender 5 渲染](skills/ovm-lookdev/references/uv-textures-and-blender5-render.md) |
+| [**`ovm-rig-perform`**](skills/ovm-rig-perform/SKILL.md) | 关节布线、骨骼、权重、PSD 修正键、刚体机械约束与双轨表情演出 | [关节布线（含 4 张 SVG）](skills/ovm-rig-perform/references/joint-topology.md)、[形变与 PSD](skills/ovm-rig-perform/references/deformation-and-psd.md)、[辅助骨与异形生物](skills/ovm-rig-perform/references/helper-bones-and-creatures.md)、[机械无环约束](skills/ovm-rig-perform/references/mechanical-rigid-rigs.md)、[表情演出](skills/ovm-rig-perform/references/expressions-and-acting.md)、5 套辅助脚本（[`rig_helpers.py`](skills/ovm-rig-perform/scripts/rig_helpers.py) / [`weight_hygiene.py`](skills/ovm-rig-perform/scripts/weight_hygiene.py) / [`avatar_prep.py`](skills/ovm-rig-perform/scripts/avatar_prep.py) 等） |
+| [**`ovm-fabricate`**](skills/ovm-fabricate/SKILL.md) | 面向实体制造：3D 打印壳体 / BJD 关节与 3D→2D 缝纫/兽装打版 | [3D 打印壳体与 BJD](skills/ovm-fabricate/references/3d-print-shells-and-bjd.md)、[3D→2D 缝纫打版](skills/ovm-fabricate/references/3d-to-2d-sewing-patterning.md) |
+
+### 双轨验收、伴生管线、教学与社区回馈
+
+| 技能 | 触发与定位 | 核心内容与脚本 |
+| :--- | :--- | :--- |
+| [**`ovm-review-aesthetic`**](skills/ovm-review-aesthetic/SKILL.md) | **审美轨道**：多角度实拍、独立无上下文挑刺、持续「审 → 改 → 审」收敛 | [审美批评与品位](skills/ovm-review-aesthetic/references/aesthetic-critique-and-taste.md)、[造型判断与收敛停机](skills/ovm-review-aesthetic/references/judgment-and-stopping.md)、[视觉复查与批注回映射](skills/ovm-review-aesthetic/references/visual-review.md)、[`view_studio.py`](skills/ovm-review-aesthetic/scripts/view_studio.py) |
+| [**`ovm-review-tech`**](skills/ovm-review-tech/SKILL.md) | **技术轨道**：按资产范式分域审计四边面/硬表面/打印/打版/贴图/动态绑骨 | [网格体检与审计](skills/ovm-review-tech/references/mesh-check-and-audit.md)、[系统级绑定与线框审计](skills/ovm-review-tech/references/systemic-rig-and-wireframe-audit.md)、[`check_quad_mesh.py`](skills/ovm-review-tech/scripts/check_quad_mesh.py)、[`test_quad_mesh.py`](skills/ovm-review-tech/scripts/test_quad_mesh.py)、[`pose_audit.py`](skills/ovm-review-tech/scripts/pose_audit.py)、[`check_hardsurface.py`](skills/ovm-review-tech/scripts/check_hardsurface.py)、[`check_print_mesh.py`](skills/ovm-review-tech/scripts/check_print_mesh.py)、[`check_pattern_mesh.py`](skills/ovm-review-tech/scripts/check_pattern_mesh.py)、[`check_maps.py`](skills/ovm-review-tech/scripts/check_maps.py)、[`rear_profile.py`](skills/ovm-review-tech/scripts/rear_profile.py) |
+| [**`ovm-live2d`**](skills/ovm-live2d/SKILL.md) | **伴生管线**：Live2D 拆件分层、网格与参数绑定、程序化链路与 VTS 检查 | [拆件与绑定工艺](skills/ovm-live2d/references/part-splitting-and-rig-craft.md)、[程序化链路与 VTS](skills/ovm-live2d/references/programmatic-routes-and-vts.md)、[`check_live2d_pack.py`](skills/ovm-live2d/scripts/check_live2d_pack.py) |
+| [**`ovm-blockbench`**](skills/ovm-blockbench/SKILL.md) | **伴生管线**：Minecraft Bedrock / `.bbmodel` 与 Yes Steve Model (YSM) | [Bedrock 与 `.bbmodel` 工艺](skills/ovm-blockbench/references/bedrock-and-bbmodel-craft.md)、[YSM 与 Molang 工艺](skills/ovm-blockbench/references/ysm-and-molang-craft.md)、[`check_bb_ysm.py`](skills/ovm-blockbench/scripts/check_bb_ysm.py) |
+| [**`ovm-teach`**](skills/ovm-teach/SKILL.md) | **手动带练导师**（用户显式调用）：在独立学习区用安全副本陪练与批改 | 独立 `MISSION.md` / 学习记录 / 术语表、主工程安全练习副本与微型 `.blend` 练习场、角色设计课程地图 |
+| [**`ovm-contribute`**](skills/ovm-contribute/SKILL.md) | **上游经验回馈**：经用户明确许可后脱敏沉淀真实踩坑与审美突破为 Issue/PR | [脱敏与隐私红线](skills/ovm-contribute/references/research-and-sanitization.md)、[Issue/PR 剧本](skills/ovm-contribute/references/issue-and-pr-playbook.md) |
 
 > [!NOTE]
-> **当前覆盖范围**：一线实测经验主要来自双足猫科兽人（Snow 案例由 **Astra 6.3** 在 Blender 5.4.0 Alpha 下迭代打磨）；动漫人脸、长吻兽面与 Q 版为通用方法推演出的试作指南，欢迎用更多角色来验证和补充。脚本只依赖标准 `bpy`/`bmesh` API，仓库本身不包含模型推理服务。
+> **当前覆盖范围**：一线深度实测经验来自双足猫科兽人（Snow 案例由 **Astra 6.3** 在 Blender 5.4.0 Alpha 下迭代打磨）以及多轮实时前台改模 / 发型 / 跨风格实测；其余跨物种、硬表面/CAD、物理制造与伴生管线综合了一手行业公开资料与开源生态验证，欢迎用更多真实项目持续校验和回馈。脚本只依赖标准 `bpy`/`bmesh` 与 Python 标准库，仓库本身不包含任何模型推理服务。
 
 ---
 
 ## Blender 角色建模常用插件精选
 
-> 本栏为面向人类建模师整理的免费 / 开源插件精选，**不属于 Agent Skill**（运行 OpenVibeModel 技能本身不要求安装这些插件）。如果用户已经安装，或在与 Coding Agent 沟通后有意安装，Agent 也可以直接调用插件功能或复用其代码来快捷完成对称、刷权重与查权重、检查表情/姿势键等编辑。
+> 本栏为面向人类建模师与前台人机协作整理的免费 / 开源插件精选，**不属于 Agent Skill**（运行 OpenVibeModel 技能本身不强制安装这些插件）。在开工前的 Setup Chore 阶段，Agent 会先检查本机已装扩展，再对照 `ovm-core` 插件表把当前任务用得上的整套插件征询你是否安装；装好后优先调用插件能力加速共创，未装或拒绝时无缝回退原生 `bpy`。
 
 | 环节 | 精选组合（⭐⭐⭐ 核心推荐） |
 | :--- | :--- |
 | **角色建模与重拓扑** | `PolyTailor` / `PolyQuilt` + `EdgeFlow` + `LoopTools` |
-| **绑骨、权重与关节形变** | `Rigify` + `EasyWeight` + `Pose Shape Keys` + `Mio3 Copy Weight` |
+| **风格化发艺与毛簇** | `HairMesh` *(5.1+)* + `Mio3 UV` |
+| **绑骨、权重与关节形变** | `Rigify` + `EasyWeight` + `Pose Shape Keys` + `Mio3 Copy Weight` + `Robust Weight Transfer` |
 | **UV 与材质** | `Mio3 UV` + `Texel Density Checker` + `Node Wrangler` |
-| **ARKit 面捕与 Avatar** | `Shape Key Helper` + `ARKit Blendshape Helper` + `VRM Add-on` / `Cats` |
-| **装备硬表面与 CAD** | `CAD Sketcher` + `Bool Tool` + `STEPper Reborn` + `3D Print Toolbox` |
+| **ARKit 面捕与 Avatar** | `Shape Key Helper` + `ARKit Blendshape Helper` + `VRM Add-on` + `MMD Tools` |
+| **装备硬表面与 CAD** | `ND` + `Bool Tool` + `CAD Sketcher` + `STEPper Reborn` + `3D Print Toolbox` |
 
 完整分类、推荐等级、VRChat Unity 配套工具与安装说明见 👉 [**Blender 角色建模常用插件推荐清单（BLENDER_ADDONS.md）**](BLENDER_ADDONS.md)。
 

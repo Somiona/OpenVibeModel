@@ -74,7 +74,7 @@
 
 如果也碰到耳根像贴片，先关掉头发和材质，沿一排面从头顶走到耳尖。觉得脸扁时，先留一份鼻尖不动的试稿。想让毛发蓬一点，先从最能看出问题的方向找出构成外轮廓的那几束。
 
-这几步已经写进 [耳根与发束](../../../skills/ovm-head-face/references/ears-hair.md)、[短吻与脸颊](../../../skills/ovm-head-face/references/feline-kemono.md) 和 [颈肩布线](../../../skills/ovm-body-wardrobe/references/body-joints.md)。想自己量最后那张图，可以照着 [俯视轮廓对照](../../../skills/ovm-review/references/rear-profile.md) 在自己的模型上跑一遍。
+这几步已经写进 [耳根耳座](../../../skills/ovm-head-face/references/ears-and-ear-seat.md)、[毛束发艺](../../../skills/ovm-head-face/references/hair-craft.md)、[短吻与脸颊](../../../skills/ovm-head-face/references/muzzle-short.md) 和 [颈肩布线](../../../skills/ovm-body-wardrobe/references/body-and-joints.md)。想自己量最后那张图，可以照着 [俯视轮廓对照](../../../skills/ovm-head-face/references/rear-profile.md) 在自己的模型上跑一遍。
 
 <details>
 <summary>展开看测量口径与验证范围</summary>

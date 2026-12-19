@@ -34,8 +34,10 @@ import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import mimetypes
+import os
 from pathlib import Path
 import re
+import tempfile
 import threading
 from urllib.parse import parse_qs, unquote, urlparse
 import webbrowser
@@ -50,6 +52,8 @@ MODULES_DIR = ASSETS_DIR / "modules"
 IGNORED_SCAN_DIRS = {".git", ".agents", ".codex", ".venv", "__pycache__", "node_modules", "board", "boards"}
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".svg"}
 TEXT_EXTS = {".md", ".txt", ".json"}
+WRITABLE_CARD_EXTS = {".md"}
+MAX_CARD_MD_CHARS = 128000
 
 STANDARD_DIRS = (
     ("design", "创意与设计参考（原画、参考图、spec.md 与三视图迭代）"),
@@ -147,13 +151,41 @@ def find_existing_by_sha256(project_root: Path, target_sha: str, hash_cache: dic
     return None
 
 
-def safe_upload_destination(project_root: Path, filename: str) -> Path:
+def normalize_workspace(ws: dict | None) -> dict:
+    """Schema-normalize any fresh, minimal, or legacy workspace.json in place without losing user fields."""
+    out = json.loads(json.dumps(ws if isinstance(ws, dict) else {}))
+    out.setdefault("title", "OVM Visual Board")
+    out.setdefault("stage", "工作画板")
+    for list_key in ("images", "zones", "cards", "links", "checks", "annotations", "sketches"):
+        if not isinstance(out.get(list_key), list):
+            out[list_key] = []
+    return out
+
+
+def resolve_upload_base(project_root: Path, upload_dir: str | None = None) -> Path:
+    root_res = project_root.resolve()
+    if upload_dir and not str(upload_dir).startswith(("/", "\\")) and "\x00" not in str(upload_dir):
+        raw_parts = Path(str(upload_dir)).parts
+        if raw_parts and not any(p in ("", "..") or p.startswith(".") for p in raw_parts):
+            try:
+                cand = (root_res / str(upload_dir)).resolve()
+                cand.relative_to(root_res)
+                return cand
+            except (ValueError, OSError):
+                pass
+    design_dir = root_res / "design"
+    if design_dir.is_dir():
+        return design_dir
+    return root_res / "board" / "uploads"
+
+
+def safe_upload_destination(project_root: Path, filename: str, upload_dir: str | None = None) -> Path:
     clean = sanitize_filename(filename or "image.png", "image.png")
     stem = Path(clean).stem or "image"
     ext = Path(clean).suffix.lower()
     if ext not in IMAGE_EXTS:
         ext = ".png"
-    base = project_root / "design"
+    base = resolve_upload_base(project_root, upload_dir)
     base.mkdir(parents=True, exist_ok=True)
     dest = base / f"{stem}{ext}"
     idx = 2
@@ -161,6 +193,36 @@ def safe_upload_destination(project_root: Path, filename: str) -> Path:
         dest = base / f"{stem}_{idx}{ext}"
         idx += 1
     return dest
+
+
+def atomic_write_bytes(path: Path, raw: bytes) -> None:
+    """Copy-on-Write atomic file write: write sibling temp file, fsync, then os.replace."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="wb",
+            dir=str(path.parent),
+            prefix=f".{path.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as tf:
+            tmp_path = Path(tf.name)
+            tf.write(raw)
+            tf.flush()
+            os.fsync(tf.fileno())
+        os.replace(tmp_path, path)
+        tmp_path = None
+    finally:
+        if tmp_path is not None and tmp_path.exists():
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass
+
+
+def atomic_write_text(path: Path, text: str) -> None:
+    atomic_write_bytes(path, text.encode("utf-8"))
 
 
 def resolve_confined_file(project_root: Path, rel_path: str) -> Path | None:
@@ -173,6 +235,62 @@ def resolve_confined_file(project_root: Path, rel_path: str) -> Path | None:
     except (ValueError, OSError):
         return None
     return candidate if candidate.is_file() else None
+
+
+def resolve_confined_writable_md(project_root: Path, rel_path: str) -> Path | None:
+    """Strictly confine writable card paths to project-internal .md files outside board/ system files."""
+    if not rel_path or rel_path.startswith(("/", "\\")) or "\x00" in rel_path:
+        return None
+    try:
+        root_res = project_root.resolve()
+        raw_parts = Path(rel_path).parts
+        if any(p in ("", "..") for p in raw_parts):
+            return None
+        candidate_raw = root_res / rel_path
+        if candidate_raw.suffix.lower() not in WRITABLE_CARD_EXTS:
+            return None
+        parent_res = candidate_raw.parent.resolve()
+        parent_res.relative_to(root_res)
+        candidate = candidate_raw.resolve() if candidate_raw.exists() else (parent_res / candidate_raw.name)
+        rel = candidate.relative_to(root_res)
+        if not rel.parts or any(p.startswith(".") for p in rel.parts):
+            return None
+        if rel.parts[0] == "boards":
+            return None
+        if rel.parts[0] == "board" and rel.parts[-1].lower() == "feedback.md":
+            return None
+        if candidate.exists() and not candidate.is_file():
+            return None
+        return candidate
+    except (ValueError, OSError):
+        return None
+
+
+def hydrate_file_cards(payload: dict, base_dir: Path, project_root: Path | None) -> None:
+    """Sync filePath-bound Markdown cards from disk and attach exact baseSha256 for CAS conflict detection."""
+    if project_root is None:
+        return
+    for card in payload.get("cards", []):
+        fp = card.get("filePath")
+        if not fp:
+            continue
+        resolved_md = resolve_confined_file(project_root, fp) or resolve_image_path(fp, base_dir, project_root)
+        if resolved_md is not None and resolved_md.is_file():
+            try:
+                raw_bytes = resolved_md.read_bytes()
+                sha = hashlib.sha256(raw_bytes).hexdigest()
+                text = raw_bytes.decode("utf-8", errors="replace")
+                if len(text) > MAX_CARD_MD_CHARS:
+                    card["markdown"] = text[:MAX_CARD_MD_CHARS]
+                    card["readOnlyTruncated"] = True
+                else:
+                    card["markdown"] = text
+                    card["readOnlyTruncated"] = False
+                card["baseSha256"] = sha
+                if not card.get("title"):
+                    card["title"] = resolved_md.name
+            except OSError:
+                pass
 
 
 def scan_project_assets(project_root: Path) -> tuple[list[str], list[dict]]:
@@ -253,20 +371,8 @@ def heal_and_resolve_images(
                 pass
         img["dataUri"] = encode_image_data_uri(resolved)
 
-    # Also hydrate any Markdown card bound to a real .md file (read-only view sync on load)
-    if project_root is not None:
-        for card in payload.get("cards", []):
-            fp = card.get("filePath")
-            if not fp:
-                continue
-            resolved_md = resolve_image_path(fp, base_dir, project_root)
-            if resolved_md is not None and resolved_md.is_file():
-                try:
-                    card["markdown"] = resolved_md.read_text(encoding="utf-8")[:16000]
-                    if not card.get("title"):
-                        card["title"] = resolved_md.name
-                except OSError:
-                    pass
+    # Also hydrate any Markdown card bound to a real .md file with exact baseSha256 for CAS conflict checks
+    hydrate_file_cards(payload, base_dir, project_root)
 
     return payload, healed
 
@@ -277,9 +383,12 @@ def compile_html(
     project_root: Path | None = None,
     live_save: bool = False,
     hash_cache: dict[Path, tuple[int, int, str]] | None = None,
+    extra_runtime: dict | None = None,
 ) -> tuple[str, dict, bool]:
-    payload, healed = heal_and_resolve_images(data, base_dir, project_root, hash_cache=hash_cache)
+    payload, healed = heal_and_resolve_images(normalize_workspace(data), base_dir, project_root, hash_cache=hash_cache)
     payload["liveSave"] = live_save
+    if extra_runtime:
+        payload.update(extra_runtime)
 
     shell = SHELL_PATH.read_text(encoding="utf-8")
     theme_css = THEME_PATH.read_text(encoding="utf-8").replace("</style>", "<\\/style>")
@@ -309,8 +418,8 @@ def apply_incremental_patch(workspace: dict, patch: dict, project_root: Path) ->
     - Replaces checks with new round's focused verification items (Agent -> User)
     - Clears previous user annotations & sketches (User -> Agent exclusive channel!)
     """
-    ws = json.loads(json.dumps(workspace))
-    for k in ("title", "stage", "subtitle", "defaultTab"):
+    ws = normalize_workspace(workspace)
+    for k in ("title", "stage", "subtitle", "defaultTab", "showGuides", "uploadDir"):
         if k in patch and patch[k] is not None:
             ws[k] = patch[k]
 
@@ -407,22 +516,39 @@ def apply_incremental_patch(workspace: dict, patch: dict, project_root: Path) ->
 def strip_runtime_data_uris(ws_obj: dict) -> dict:
     clean = json.loads(json.dumps(ws_obj))
     clean.pop("liveSave", None)
+    clean.pop("workspaceSha256", None)
     for im in clean.get("images", []):
         im.pop("dataUri", None)
+    for card in clean.get("cards", []):
+        for rk in (
+            "baseSha256",
+            "readOnlyTruncated",
+            "dirty",
+            "saveState",
+            "lastSavedMarkdown",
+            "conflictDiskMarkdown",
+            "conflictDiskSha256",
+            "editing",
+            "userCreated",
+            "modified",
+        ):
+            card.pop(rk, None)
     return clean
 
 
 def cmd_init(args: argparse.Namespace) -> int:
     root = Path(args.project_dir).expanduser().resolve()
     root.mkdir(parents=True, exist_ok=True)
+    target_dirs = (("board", "唯一增量画板状态（workspace.json）与最新提交反馈（feedback.md / .json）"),) if getattr(args, "minimal", False) else STANDARD_DIRS
     created = []
-    for name, desc in STANDARD_DIRS:
+    for name, desc in target_dirs:
         d = root / name
         if not d.exists():
             d.mkdir(parents=True, exist_ok=True)
             created.append(name)
         print(f"  {name}/  — {desc}")
-    print(f"\nWorkspace ready at: {root} (created {len(created)} new folders)")
+    mode_tag = "minimal (board/ only)" if getattr(args, "minimal", False) else "standard"
+    print(f"\nWorkspace ready at: {root} [{mode_tag}] (created {len(created)} new folders)")
     return 0
 
 
@@ -433,8 +559,7 @@ def cmd_patch(args: argparse.Namespace) -> int:
     patch = json.loads(patch_path.read_text(encoding="utf-8"))
     existing = json.loads(ws_path.read_text(encoding="utf-8")) if ws_path.exists() else {}
     merged = apply_incremental_patch(existing, patch, project_root)
-    ws_path.parent.mkdir(parents=True, exist_ok=True)
-    ws_path.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    atomic_write_text(ws_path, json.dumps(merged, ensure_ascii=False, indent=2) + "\n")
     print(f"Patched workspace: {ws_path}", flush=True)
     return 0
 
@@ -446,8 +571,7 @@ def cmd_build(args: argparse.Namespace) -> int:
     html_text, _, _ = compile_html(data, data_path.parent, project_root=project_root, live_save=False)
 
     out_path = Path(args.output).expanduser().resolve()
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(html_text, encoding="utf-8")
+    atomic_write_text(out_path, html_text)
     print(f"Built self-contained board: {out_path}", flush=True)
     if args.open:
         webbrowser.open(out_path.as_uri())
@@ -457,25 +581,46 @@ def cmd_build(args: argparse.Namespace) -> int:
 def cmd_serve(args: argparse.Namespace) -> int:
     data_path = Path(args.data).expanduser().resolve()
     project_root = infer_project_root(data_path, args.project_dir)
-    data = json.loads(data_path.read_text(encoding="utf-8"))
     hash_cache: dict[Path, tuple[int, int, str]] = {}
+    write_lock = threading.Lock()
+    state_box: dict[str, object] = {"data": {}, "hydrated": {}, "disk_sha": ""}
 
-    html_str, hydrated_payload, healed = compile_html(
-        data, data_path.parent, project_root=project_root, live_save=True, hash_cache=hash_cache
-    )
-    if healed:
-        # Persist newly recorded sha256 or self-healed paths cleanly back into workspace.json
-        data_path.write_text(
-            json.dumps(strip_runtime_data_uris(hydrated_payload), ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
-        data = strip_runtime_data_uris(hydrated_payload)
+    def sync_from_disk_locked(force: bool = False) -> None:
+        raw_bytes = data_path.read_bytes()
+        disk_sha = hashlib.sha256(raw_bytes).hexdigest()
+        if not force and disk_sha == state_box["disk_sha"]:
+            return
+        parsed = normalize_workspace(json.loads(raw_bytes.decode("utf-8")))
+        hydrated, healed = heal_and_resolve_images(parsed, data_path.parent, project_root, hash_cache=hash_cache)
+        if healed:
+            clean_text = json.dumps(strip_runtime_data_uris(hydrated), ensure_ascii=False, indent=2) + "\n"
+            atomic_write_text(data_path, clean_text)
+            disk_sha = hashlib.sha256(clean_text.encode("utf-8")).hexdigest()
+            parsed = strip_runtime_data_uris(hydrated)
+        state_box["data"] = parsed
+        state_box["hydrated"] = hydrated
+        state_box["disk_sha"] = disk_sha
 
-    html_bytes = html_str.encode("utf-8")
+    with write_lock:
+        sync_from_disk_locked(force=True)
+
     out_feedback = Path(args.out).expanduser().resolve() if args.out else (data_path.parent / "feedback.json")
     out_feedback.parent.mkdir(parents=True, exist_ok=True)
     out_md = out_feedback.with_suffix(".md")
     saved_event = threading.Event()
+
+    def render_live_html_bytes() -> bytes:
+        with write_lock:
+            sync_from_disk_locked()
+            fresh_html, _, _ = compile_html(
+                state_box["data"],  # type: ignore[arg-type]
+                data_path.parent,
+                project_root=project_root,
+                live_save=True,
+                hash_cache=hash_cache,
+                extra_runtime={"workspaceSha256": state_box["disk_sha"]},
+            )
+            return fresh_html.encode("utf-8")
 
     def send_json(handler: BaseHTTPRequestHandler, status: int, obj: dict) -> None:
         raw = json.dumps(obj, ensure_ascii=False).encode("utf-8")
@@ -501,9 +646,10 @@ def cmd_serve(args: argparse.Namespace) -> int:
         def do_HEAD(self) -> None:
             parsed = urlparse(self.path)
             if parsed.path in ("/", "/index.html"):
+                body_bytes = render_live_html_bytes()
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(html_bytes)))
+                self.send_header("Content-Length", str(len(body_bytes)))
                 self.send_header("Connection", "close")
                 self.end_headers()
             else:
@@ -512,13 +658,24 @@ def cmd_serve(args: argparse.Namespace) -> int:
         def do_GET(self) -> None:
             parsed = urlparse(self.path)
             if parsed.path in ("/", "/index.html"):
+                body_bytes = render_live_html_bytes()
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(html_bytes)))
+                self.send_header("Content-Length", str(len(body_bytes)))
                 self.send_header("Cache-Control", "no-store")
                 self.send_header("Connection", "close")
                 self.end_headers()
-                self.wfile.write(html_bytes)
+                self.wfile.write(body_bytes)
+            elif parsed.path == "/api/version":
+                with write_lock:
+                    sync_from_disk_locked()
+                    cur = state_box["data"]  # type: ignore[assignment]
+                    ver_obj = {
+                        "workspaceSha256": state_box["disk_sha"],
+                        "stage": cur.get("stage", ""),
+                        "imageCount": len(cur.get("images") or []),
+                    }
+                send_json(self, 200, ver_obj)
             elif parsed.path == "/api/files":
                 top_dirs, files = scan_project_assets(project_root)
                 send_json(self, 200, {"root": project_root.name, "topDirs": top_dirs, "files": files})
@@ -533,9 +690,11 @@ def cmd_serve(args: argparse.Namespace) -> int:
                 if not mime:
                     mime = "text/plain; charset=utf-8" if target.suffix.lower() in TEXT_EXTS else "application/octet-stream"
                 raw = target.read_bytes()
+                file_hash = hashlib.sha256(raw).hexdigest()
                 self.send_response(200)
                 self.send_header("Content-Type", mime)
                 self.send_header("Content-Length", str(len(raw)))
+                self.send_header("X-File-Sha256", file_hash)
                 self.send_header("Cache-Control", "no-store")
                 self.send_header("Connection", "close")
                 self.end_headers()
@@ -575,12 +734,62 @@ def cmd_serve(args: argparse.Namespace) -> int:
                     rel = hit.relative_to(project_root.resolve()).as_posix()
                     send_json(self, 200, {"ok": True, "reused": True, "relPath": rel, "sha256": sha})
                     return
-                dest = safe_upload_destination(project_root, filename)
-                dest.write_bytes(body)
+                with write_lock:
+                    sync_from_disk_locked()
+                    cur_upload_dir = state_box["data"].get("uploadDir")  # type: ignore[union-attr]
+                dest = safe_upload_destination(project_root, filename, upload_dir=cur_upload_dir)
+                atomic_write_bytes(dest, body)
                 st = dest.stat()
                 hash_cache[dest] = (st.st_size, st.st_mtime_ns, sha)
                 rel = dest.relative_to(project_root.resolve()).as_posix()
                 send_json(self, 200, {"ok": True, "reused": False, "relPath": rel, "sha256": sha})
+                return
+
+            if self.path == "/api/save-card":
+                try:
+                    req = json.loads(body.decode("utf-8"))
+                except json.JSONDecodeError as exc:
+                    send_json(self, 400, {"ok": False, "error": str(exc)})
+                    return
+                rel_req = str(req.get("filePath") or "").strip()
+                markdown_text = str(req.get("markdown") if req.get("markdown") is not None else "")
+                base_sha = str(req.get("baseSha256") or "").lower().strip()
+                force = bool(req.get("force"))
+                target = resolve_confined_writable_md(project_root, rel_req)
+                if target is None:
+                    send_json(self, 403, {"ok": False, "error": "仅允许保存项目目录内的非 board/ .md 文件"})
+                    return
+                rel_posix = target.relative_to(project_root.resolve()).as_posix()
+                new_bytes = markdown_text.encode("utf-8")
+                with write_lock:
+                    if target.exists():
+                        disk_bytes = target.read_bytes()
+                        disk_sha = hashlib.sha256(disk_bytes).hexdigest()
+                        if not force and base_sha and disk_sha != base_sha:
+                            disk_text = disk_bytes.decode("utf-8", errors="replace")
+                            send_json(
+                                self,
+                                409,
+                                {
+                                    "ok": False,
+                                    "conflict": True,
+                                    "filePath": rel_posix,
+                                    "diskSha256": disk_sha,
+                                    "diskMarkdown": disk_text[:MAX_CARD_MD_CHARS],
+                                    "message": "磁盘上的文件已被外部修改",
+                                },
+                            )
+                            return
+                        if new_bytes == disk_bytes:
+                            send_json(self, 200, {"ok": True, "unchanged": True, "filePath": rel_posix, "sha256": disk_sha})
+                            return
+                    atomic_write_bytes(target, new_bytes)
+                    new_sha = hashlib.sha256(new_bytes).hexdigest()
+                    for c in state_box["hydrated"].get("cards", []):  # type: ignore[union-attr]
+                        if c.get("filePath") == rel_req or c.get("filePath") == rel_posix:
+                            c["markdown"] = markdown_text
+                            c["baseSha256"] = new_sha
+                send_json(self, 200, {"ok": True, "unchanged": False, "filePath": rel_posix, "sha256": new_sha})
                 return
 
             if self.path == "/api/save":
@@ -597,31 +806,33 @@ def cmd_serve(args: argparse.Namespace) -> int:
                         try:
                             raw_png = base64.b64decode(uri.split(",", 1)[1])
                             sk_path = out_feedback.parent / f"sketch_{img_id}.png"
-                            sk_path.write_bytes(raw_png)
+                            atomic_write_bytes(sk_path, raw_png)
                             saved_sketches.append(sk_path.name)
                         except Exception:
                             pass
                 payload_out = obj.get("payload", obj)
                 if saved_sketches and isinstance(payload_out, dict):
                     payload_out["sketchFiles"] = saved_sketches
-                out_feedback.write_text(
+                atomic_write_text(
+                    out_feedback,
                     json.dumps(payload_out, ensure_ascii=False, indent=2) + "\n",
-                    encoding="utf-8",
                 )
                 if obj.get("markdown"):
-                    out_md.write_text(str(obj["markdown"]) + "\n", encoding="utf-8")
+                    atomic_write_text(out_md, str(obj["markdown"]) + "\n")
 
-                # Persist complete live workspace state back into board/workspace.json (incremental single-board!)
+                # Persist complete live workspace state back into board/workspace.json (Copy-on-Write!)
                 ws_state = obj.get("workspaceState")
                 if isinstance(ws_state, dict):
-                    merged_ws = dict(data)
-                    for k in ("images", "zones", "cards", "links", "swatches", "swatchGroups", "checks"):
-                        if k in ws_state:
-                            merged_ws[k] = ws_state[k]
-                    data_path.write_text(
-                        json.dumps(strip_runtime_data_uris(merged_ws), ensure_ascii=False, indent=2) + "\n",
-                        encoding="utf-8",
-                    )
+                    with write_lock:
+                        sync_from_disk_locked()
+                        merged_ws = dict(state_box["data"])  # type: ignore[arg-type]
+                        for k in ("images", "zones", "cards", "links", "swatches", "swatchGroups", "checks"):
+                            if k in ws_state:
+                                merged_ws[k] = ws_state[k]
+                        clean_text = json.dumps(strip_runtime_data_uris(merged_ws), ensure_ascii=False, indent=2) + "\n"
+                        atomic_write_text(data_path, clean_text)
+                        state_box["data"] = strip_runtime_data_uris(merged_ws)
+                        state_box["disk_sha"] = hashlib.sha256(clean_text.encode("utf-8")).hexdigest()
 
                 send_json(self, 200, {"ok": True, "sketchFiles": saved_sketches, "feedback": out_feedback.name})
                 saved_event.set()
@@ -633,7 +844,8 @@ def cmd_serve(args: argparse.Namespace) -> int:
     if args.save_html:
         archive_path = Path(args.save_html).expanduser().resolve()
         archive_path.parent.mkdir(parents=True, exist_ok=True)
-        offline_html, _, _ = compile_html(data, data_path.parent, project_root=project_root, live_save=False, hash_cache=hash_cache)
+        with write_lock:
+            offline_html, _, _ = compile_html(state_box["data"], data_path.parent, project_root=project_root, live_save=False, hash_cache=hash_cache)  # type: ignore[arg-type]
         archive_path.write_text(offline_html, encoding="utf-8")
         print(f"Saved offline archive: {archive_path}", flush=True)
 
@@ -667,8 +879,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="OVM Visual Board incremental workbench")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_init = sub.add_parser("init", help="Initialize lightweight open folders (design/model/export/board)")
+    p_init = sub.add_parser("init", help="Initialize lightweight open folders (or --minimal board/ only)")
     p_init.add_argument("project_dir", help="Target project directory")
+    p_init.add_argument("--minimal", action="store_true", help="Create only board/ without adding other top-level folders")
     p_init.set_defaults(func=cmd_init)
 
     p_patch = sub.add_parser("patch", help="Incrementally patch persistent board/workspace.json")

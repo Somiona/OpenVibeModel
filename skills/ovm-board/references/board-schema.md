@@ -14,17 +14,19 @@
 | `stage` | string | 当前阶段徽章（如 `立绘读图与核色` / `三视图 v1 验收` / `3D 白模对照`） |
 | `subtitle` | string | 可选简短说明（通常留空保持界面清爽） |
 | `defaultTab` | string | 右侧默认激活页：`palette` / `checks` / `notes` / `files` |
-| `showGuides` | boolean | 主轴头身比标尺默认开启（`core5`） |
+| `showGuides` | boolean | 主轴头身比标尺开关（默认开启 `core5`；局部特写对比可设为 `false`，`board.py patch` 支持增量覆盖） |
+| `uploadDir` | string | 可选拖图落盘相对目录（默认：项目存在 `design/` 时落入 `design/`；保留原目录未建 `design/` 的最小模式落入 `board/uploads/`） |
 | `images` | array | `[{ "id": "src", "label": "原立绘", "path": "design/concept.jpg", "rail": true }]` — `rail: true`（默认）放入中央 `Z=0` 主轴区，后续补丁新图沿主轴横向往右排开；`rail: false` 放入自由区（装备/局部/风格参考）。`sha256` 与 `wx`/`wy`/`wDisp`/`hDisp`/`rot` 由脚本和前端自动维护（用于路径惰性自愈与排版保留） |
 | `zones` | array | 可选纯画板自由区逻辑分区（默认空数组 `[]`）：`[{ "id": "z_gear", "title": "右臂机械参考", "wx": -40, "wy": -860, "wDisp": 420, "hDisp": 280 }]` — 不可嵌套、不可重叠、不改动磁盘文件；分区标题栏右侧 `🔗` 可直接把整组参考连线标到图中具体部位 |
-| `cards` | array | 自由区 Markdown 便签卡片：`[{ "id": "spec", "title": "spec.md", "filePath": "design/spec.md" }]`（填 `filePath` 时 `board.py` 每次启动自动同步读取最新文件内容展示）或直接写 `"markdown": "..."` |
+| `cards` | array | 自由区 Markdown 便签与项目记忆卡片：`[{ "id": "spec", "title": "spec.md", "filePath": "design/spec.md" }, { "id": "checklist", "title": "checklist.md", "filePath": "design/checklist.md" }]`（填 `filePath` 时 `board.py` 每次加载自动读取最新磁盘 `.md` 并附 `baseSha256`；直连模式下用户在画板编辑后支持**失焦立即保存 + 每 30 秒自动尝试保存**，走 `POST /api/save-card` Copy-on-Write 原子写盘，遇外部磁盘修改返 `409` 并提示用户选择「重新加载磁盘版本 / 覆盖写入磁盘」）或直接写 `"markdown": "..."` 临时便签 |
 | `links` | array | 跨元素关联连线：`[{ "from": { "kind": "zone", "id": "z_gear" }, "to": { "kind": "image", "id": "src", "x": 0.34, "y": 0.45 }, "label": "机械臂参考组" }]` — `kind` 支持 `"image" \| "card" \| "zone"`；指向图片时附归一化 `(x, y)` 精准锚点。用户在画板上可拖拽圆点重定位，点线后按 `Delete` 删除 |
 | `swatches` | array | `[{ "group": "本体毛色", "label": "主橘毛", "imageId": "src", "x": 0.42, "y": 0.58, "hex": "auto" }]` — `x`/`y` 以图片左上角为 `(0, 0)`、右下角为 `(1, 1)`；`"auto"` 自动用 Canvas 实采 5×5 中值像素 |
 | `swatchGroups` | array | 可选色卡分组顺序（前端新建/重命名分组后自动回写保留） |
 | `checks` | array | **Agent → User 专属**，聚焦 3–6 条关键核对/自检项。凡涉及画面局部结构**务必附 `anchor: { "imageId": "src", "x": 0.30, "y": 0.22 }`**（未确认前在图上显示醒目黄点，悬停预览、点击就地确认/纠偏，确认后退场）；仅全局决策省略 `anchor`（由右上角「N 项待核对」统一承接）。带 `choices` 呈现选择卡，无 `choices` 呈现「准确 / 纠偏/补充」核对卡 |
 | `annotations` | array | **User → Agent 专属**，Agent 始终留空或省略；仅由用户在画板中主动点标/框选提交 |
 
-> **外部拖图落盘与去重**：用户拖入或粘贴图片时，前端先计算 `SHA-256` 调 `POST /api/check-hash` 比对全项目；项目内已有相同文件直接复用原路径，仅新文件才 `POST /api/upload` 落盘到 `design/`。
+> **外部拖图落盘与去重**：用户拖入或粘贴图片时，前端先计算 `SHA-256` 调 `POST /api/check-hash` 比对全项目；项目内已有相同文件直接复用原路径，仅新文件才 `POST /api/upload` 落盘到 `uploadDir`（默认有 `design/` 时进 `design/`，最小模式进 `board/uploads/`）。
+> **热重载与不强弹浏览器**：`board.py serve` 默认不传 `--open`，由 Agent 将 `http://127.0.0.1:<port>/` 输出到对话供用户自行点开；后续对 `board/workspace.json` 执行 `board.py patch` 后，运行中的服务会自动通过 `GET /api/version` 与 `GET /` 检测磁盘变化并提示页面刷新，无需重启进程。
 
 ---
 
@@ -76,7 +78,7 @@
 
 ---
 
-## 三、增量补丁示例（`board.py patch board/workspace.json board/patch.json`）
+## 三、增量补丁示例（`board.py patch board/workspace.json work/patch.json`）
 
 后续产出三视图 v1、v2 或 3D 白模同机位渲染图时，**只写增量补丁**——不重复抄已有色卡与原立绘，`board.py patch` 会自动把新主轴图横向排在现有主轴图右侧、保留用户的色卡/分组/分区/连线、替换 `checks` 并清空上轮 `annotations`：
 

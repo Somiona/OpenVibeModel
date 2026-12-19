@@ -103,8 +103,59 @@ OVMBoard.registerModule({
       api.showToast("已导出 board-feedback.json");
     };
 
+    const reloadBtn = document.getElementById("reloadNoticeBtn");
+    const initialWsSha = api.state.raw && api.state.raw.workspaceSha256 ? String(api.state.raw.workspaceSha256) : "";
+    if (api.state.liveSave && initialWsSha && reloadBtn) {
+      let pollBusy = false;
+      const pollVersion = async () => {
+        if (pollBusy || api.state.submitted || document.visibilityState === "hidden") return;
+        pollBusy = true;
+        try {
+          const res = await fetch("/api/version", { cache: "no-store" });
+          if (res.ok) {
+            const info = await res.json();
+            if (info && info.workspaceSha256 && info.workspaceSha256 !== initialWsSha) {
+              const stageTxt = info.stage ? `（${info.stage}）` : "";
+              reloadBtn.textContent = "↻ 有新补丁 · 刷新";
+              reloadBtn.title = `画板工作区已在磁盘更新${stageTxt}，点击刷新加载最新图与核对项`;
+              reloadBtn.style.display = "inline-flex";
+            }
+          }
+        } catch (_) {
+          /* ignore transient poll error */
+        } finally {
+          pollBusy = false;
+        }
+      };
+      setInterval(pollVersion, 8000);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") pollVersion();
+      });
+      reloadBtn.onclick = async () => {
+        if (typeof api.flushDirtyFileCards === "function") {
+          const flushRes = await api.flushDirtyFileCards();
+          if (!flushRes.ok && flushRes.conflicts && flushRes.conflicts.length) {
+            const names = flushRes.conflicts.map(c => c.filePath || c.title).join("、");
+            api.showToast(`存在文档冲突（${names}），请先处理冲突卡片再刷新`);
+            return;
+          }
+        }
+        window.location.reload();
+      };
+    }
+
     liveBtn.onclick = async () => {
       liveBtn.disabled = true;
+      if (typeof api.flushDirtyFileCards === "function") {
+        const flushRes = await api.flushDirtyFileCards();
+        if (!flushRes.ok && flushRes.conflicts && flushRes.conflicts.length) {
+          liveBtn.disabled = false;
+          closeModal();
+          const names = flushRes.conflicts.map(c => c.filePath || c.title).join("、");
+          api.showToast(`存在磁盘冲突（${names}），请先在卡片上选择「重新加载」或「覆盖写入」后再提交`);
+          return;
+        }
+      }
       const { markdown, payload } = collectAll();
       const sketchExports = typeof api.buildSketchExports === "function" ? api.buildSketchExports() : [];
       const workspaceState = buildWorkspaceState(api);

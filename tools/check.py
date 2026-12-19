@@ -8,7 +8,7 @@ import zipfile
 
 from export import ENTRY, ROOT, export
 
-IGNORED_DIRS = {".git", ".codex", ".agents", ".venv", "dist", "work", "__pycache__"}
+IGNORED_DIRS = {".git", ".codex", ".agents", ".venv", "dist", "work", "temp", "__pycache__"}
 DISALLOWED_IMAGE_SUFFIXES = {
     ".png",
     ".jpg",
@@ -39,10 +39,10 @@ def skill_dirs(skills_root):
         check(len(parts) == 2, f"Use flat skills/<name>/SKILL.md: {path}")
         text = path.read_text(encoding="utf-8")
         match = re.match(
-            r"---\nname: (ovm-[a-z0-9]+(?:-[a-z0-9]+)*)\ndescription: ([^\n]+)\n---\n",
+            r"---\nname: (ovm-[a-z0-9]+(?:-[a-z0-9]+)*)\ndescription: ([^\n]+)\n(?:disable-model-invocation: (?:true|false)\n)?---\n",
             text,
         )
-        check(match, f"Expected single-line name and description: {path}")
+        check(match, f"Expected single-line name and description (and optional disable-model-invocation): {path}")
         name, desc = match.groups()
         check(name == parts[0] and name not in dirs and len(name) < 64, f"Invalid name: {name}")
         check(

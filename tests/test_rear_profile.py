@@ -4,7 +4,7 @@ import types
 import unittest
 from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/ovm-review/scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/ovm-review-tech/scripts"))
 import rear_profile
 from rear_profile import envelope, profiles
 

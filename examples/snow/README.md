@@ -22,7 +22,7 @@
 
 [![Snow 头部的正面、斜侧和侧面布线，以及耳根、眼睑、口周的局部特写](output/Topology.webp)](output/Topology.webp)
 
-上排从正面转到侧面，沿蓝线看眼尾怎样绕向太阳穴，沿橙线看短吻怎样接入两颊。下排从左到右依次是[耳根](../../skills/ovm-head-face/references/ears-hair.md)、[眨眼中途和张口时的环线](../../skills/ovm-head-face/references/face-patches.md)。这张图来自较早的头部修形阶段，后续版本调整了后脑和耳根的轮廓。
+上排从正面转到侧面，沿蓝线看眼尾怎样绕向太阳穴，沿橙线看短吻怎样接入两颊。下排从左到右依次是[耳根](../../skills/ovm-head-face/references/ears-and-ear-seat.md)、[眨眼中途和张口时的环线](../../skills/ovm-head-face/references/face-loops-and-patches.md)。这张图来自较早的头部修形阶段，后续版本调整了后脑和耳根的轮廓。
 
 ## 表情与动态范围
 
@@ -30,4 +30,4 @@
 
 ---
 
-想看这套模型背后踩过的坑和每一轮修改依据，可以接着读 [Snow 项目踩坑复盘](../../docs/lessons.md) 或 [猫科兽人面型指南](../../skills/ovm-head-face/references/feline-kemono.md)。本案例记录的是整理技能前多轮迭代的阶段成果，尚未测试以单一提示词从零一次性复现整只角色。
+想看这套模型背后踩过的坑和每一轮修改依据，可以接着读 [Snow 项目踩坑复盘](../../docs/lessons.md) 或 [短吻面型指南](../../skills/ovm-head-face/references/muzzle-short.md)。本案例记录的是整理技能前多轮迭代的阶段成果，尚未测试以单一提示词从零一次性复现整只角色。

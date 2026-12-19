@@ -57,7 +57,7 @@ description: Blender 角色、非人生物与硬表面机械的绑定、关节�
 
 ---
 
-## 3. 意图驱动路由（10 份专项参考，按需 1 跳直达）
+## 3. 意图驱动路由（按需查阅）
 
 | 当前意图 / 遇到的问题 | 专项参考文档（1 跳直达） |
 | :--- | :--- |
@@ -108,7 +108,16 @@ blender --factory-startup --disable-autoexec -b scene.blend --python-exit-code 1
 
 - **反作弊与多轮留痕底线**：
   - 绝不把静止中立帧的残差当作动态合格分，也不得用粘死关节、偷偷缩减动作幅度、换光或藏匿部件掩盖穿帮；
-  - 应用修改器、迁权或搭连杆后必须在**非静止极限姿势帧**复演并验 `0` 依赖环；**每次阶段汇报前顺手切 `OBJECT` 模式原位保存前台工程，并在交付前冷重开已保存的 `.blend` 验证驱动、依赖与动作未丢失**；
+  - 应用修改器、迁权或搭连杆后必须在**非静止极限姿势帧**复演并验 `0` 依赖环；**先检查当前窗口的未保存状态，经授权保存后再用独立进程回读，验证驱动、依赖与动作**；
   - 多轮修改用极简日志留存「版本与授权 → **重现失败姿的控制值/动作帧与视角** → 假设与对照 → 改动与回退 → 下次必测」（**跨会话续作前先确认当前模型仍对应这条记录**），并诚实写明未实测的外部运行时与残留风险角。
 - **底座与建构**：环境/双 MCP、`scene_probe.py` 与 `view_studio.py` 见 [ovm-core](../ovm-core/SKILL.md)；原生四边面拓扑与 `cage.py` 见 [ovm-poly-topology](../ovm-poly-topology/SKILL.md)；有机头面与躯干服装分别见 [ovm-head-face](../ovm-head-face/SKILL.md) 与 [ovm-body-wardrobe](../ovm-body-wardrobe/SKILL.md)；硬表面装甲/武器见 [ovm-hardsurface](../ovm-hardsurface/SKILL.md)。
 - **LookDev 与双验收**：材质、着色、单网格眼槽序与穹顶法线见 [ovm-lookdev](../ovm-lookdev/SKILL.md)；灰泥形体与审美视觉复核见 [ovm-review-aesthetic](../ovm-review-aesthetic/SKILL.md)；单帧拓扑、贴图与多帧动态技术门禁（含 `pose_audit.py`）见 [ovm-review-tech](../ovm-review-tech/SKILL.md)。
+
+## 按症状选试姿
+
+| 用户看到的现象 | 先试什么 | 具体做法 |
+| --- | --- | --- |
+| 趾行腿一弯就像软管，或下蹲时小腿多一截 | 固定大腿弯膝，再保持膝角改变飞节角度，最后双脚着地下蹲 | [膝前、膝窝和飞节分开查](references/digitigrade-knee.md) |
+| 握爪僵硬，指垫压下去没反应或松开还留坑 | 手离开身体做同一手势，再逐指接触、滚腕、松开 | [掌弧与接触挤压](references/deformation-and-psd.md#手势和接触挤压) |
+| 兽人笑起来只有嘴在动 | 固定头部，分开试张口、提颊、笑眼，再看半程 | [短吻的笑容](../ovm-head-face/references/muzzle-short.md#笑起来只有嘴在动) |
+| 低腕抬肘时肩线塌陷，或道具离身 | 保持腕部接触，单独移动肘部目标，再套回衣物 | [持物和还原](references/interaction-and-handoffs.md#贴身持物与还原) |

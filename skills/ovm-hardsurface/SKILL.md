@@ -1,6 +1,6 @@
 ---
 name: ovm-hardsurface
-description: Hard-surface modeling, curved carapace armor, mechanical props/weapons, stylized chunky gear, ornate/baroque relief, OpenVDB SDF organic overlays, and optional isolated Python CAD (build123d) in Blender. Covers bevel scale semiotics, normal physics, multi-engine routing, and deterministic native scripts.
+description: Photo-guided instruments, functional assemblies, hard-surface modeling, curved carapace armor, mechanical props/weapons, stylized chunky gear, ornate/baroque relief, OpenVDB SDF organic overlays, and optional isolated Python CAD (build123d) in Blender. Covers bevel scale semiotics, normal physics, multi-engine routing, and deterministic native scripts.
 ---
 
 # 硬表面、曲面装甲、装饰浮雕与参数化 CAD（`ovm-hardsurface`）
@@ -97,3 +97,5 @@ description: Hard-surface modeling, curved carapace armor, mechanical props/weap
 - [references/stylized-and-ornate-relief.md](references/stylized-and-ornate-relief.md) — 倒角尺度心理学、工业 vs 潮玩六维对照、宽卡线 SubD 与晶格卡通塑形、硬芯先行四轨混搭、5 点尖脊巴洛克雕花、Blender 5.3 原生 OpenVDB SDF 滴液、贴花/浮件与透明特效件。
 - [references/cad-build123d-bridge.md](references/cad-build123d-bridge.md) — `build123d` 胜负硬边界、跨平台非强制 `uv` 隔离 Python 环境配置、`.glb`/`.stl`/`.step` 桥接、双阶段倒角与下游三角网治理。
 - [scripts/hardsurface_ops.py](scripts/hardsurface_ops.py) — 零依赖原生建模积木（硬表面与多件装配审计脚本 `check_hardsurface.py` 路由至 `ovm-review-tech`）。
+
+- [实拍道具与功能装配](references/photo-prop.md) — 多视图校准、连续曲壳、成排零件与弦路、源件和角色实例的分工。

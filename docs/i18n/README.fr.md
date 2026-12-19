@@ -75,9 +75,11 @@ Analyse complète dans l'[étude de cas Snow](../../examples/snow/README.md) et 
 
 Comment Snow est-elle sortie de sa planche de concept 2D ? Nous consignons ici chaque retouche quotidienne, les pistes essayées puis abandonnées, ainsi que les captures les plus utiles en cours de modélisation.
 
-**[2026-12-17 · Snow voulait juste se mettre sur la pointe des pattes — pourquoi s'est-elle accroupie ?](../../proj/snow/2026-12-17/README.md)**
+**[2026-12-19 · Snow, rapproche un peu la guitare](../../proj/snow/2026-12-19/README.md)**
 
-La dernière fois, la caméra s'arrêtait au col ; cette fois, on découvre enfin Snow du bout des oreilles jusqu'aux coussinets. Nous avons laissé l'avant-pied en place pour repositionner les genoux et les jarrets. Puis nous avons donné un peu de galbe aux cuisses — et dès qu'une jambe s'est levée, le short de sport a eu son mot à dire.
+Poignet bas, coude levé, l’épaule s’affaissait. De profil, on a découvert près de deux centimètres entre la guitare et la poche du sweat.
+
+[12-18 · Essayage du sweat](../../proj/snow/2026-12-18/README.md) · [Construire une guitare en suivant une corde](../../proj/snow/2026-12-18/README.md#顺着一根弦做一把琴) · [De la pose debout au jeu](../../docs/lessons.md#从站姿到演奏)
 
 [Parcourir tout le journal →](../../proj/snow/README.md)
 
@@ -285,7 +287,7 @@ flowchart LR
 | [**`ovm-contribute`**](../../skills/ovm-contribute/SKILL.md) | **Contribution amont** : après accord explicite, anonymise vos pièges terrain et percées esthétiques en brouillons d'Issue/PR | [Lignes rouges d'anonymisation](../../skills/ovm-contribute/references/research-and-sanitization.md), [guide Issue/PR](../../skills/ovm-contribute/references/issue-and-pr-playbook.md) |
 
 > [!NOTE]
-> **Couverture actuelle & langue des skills** : L'expérience terrain approfondie provient de la modélisation d'un personnage kemono félin bipède (le cas Snow a été itéré par **Astra 6.3** sous Blender 5.4.0 Alpha) ainsi que de multiples sessions en direct de retouche, coiffure et transposition de style ; les autres guides (multi-espèces, hard-surface/CAD, fabrication physique et pipelines compagnons) synthétisent des ressources métiers publiques et des vérifications open-source — vos retours sur projets réels et PR sont les bienvenus. Les fichiers de skills sont rédigés en chinois, que les Coding Agents modernes lisent sans effort même lorsque vous promptez en français. Tous les scripts reposent uniquement sur `bpy`/`bmesh` et la bibliothèque standard Python ; aucun service d'inférence hébergé n'est inclus.
+> **Couverture actuelle & langue des skills** : L'expérience terrain approfondie provient de la modélisation d'un personnage kemono félin bipède (le cas Snow a été itéré par **Astra 6.3** sous Blender 5.4.0 Alpha) ainsi que de la modélisation de la S561, de la pose de jeu et de multiples sessions en direct de retouche, coiffure et transposition de style ; les autres guides (multi-espèces, CAO de précision, fabrication physique et pipelines compagnons) synthétisent des ressources métiers publiques et des vérifications open-source — vos retours sur projets réels et PR sont les bienvenus. Les fichiers de skills sont rédigés en chinois, que les Coding Agents modernes lisent sans effort même lorsque vous promptez en français. Tous les scripts reposent uniquement sur `bpy`/`bmesh` et la bibliothèque standard Python ; aucun service d'inférence hébergé n'est inclus.
 
 ---
 

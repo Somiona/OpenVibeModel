@@ -10,6 +10,10 @@ Features:
   Workbench/EEVEE render when headless or when GPU readback is degraded).
 - Linked-mesh-safe `parts_color` ID pass (temporarily copies `ob.data` when
   `ob.data.users > 1` so `Alt+D` linked duplicates never cross-contaminate).
+- Cross-round framing lock (`--lock <prev_meta.json>`) and multi-frame capture
+  (`--frames 1,61,150`) for pixel-exact same-camera before/after comparison,
+  with automatic guards against timeline camera markers, VSE, compositing, and
+  render border hijacking (all restored cleanly on exit).
 - Auto-adapts EEVEE engine name (`BLENDER_EEVEE` on 5.0+ vs `BLENDER_EEVEE_NEXT`
   on 4.2-4.x) and stitches contact sheets with zero `PIL`/`ffmpeg` dependency.
 - Side-by-side `--ref` compositing (PNG/JPG/WEBP via native `bpy.data.images.load`)
@@ -547,12 +551,43 @@ def _effective_render_visible_names(view_layer):
     return names
 
 
+def _fit_from_locked_entry(entry, view_name, *, res_x, res_y):
+    """Reconstruct exact camera transform and clip/ortho parameters from a prior view report."""
+    cam_loc = Vector(entry["camera_location"])
+    look_at = Vector(entry["look_at"])
+    cam_vec = cam_loc - look_at
+    dist = max(float(cam_vec.length), 1e-4)
+    cam_dir = cam_vec / dist
+    world_up = VIEW_DIRECTIONS[view_name][1]
+    right, up, cam_z = build_camera_basis(cam_dir, world_up)
+    rot_mat = Matrix((
+        (right.x, up.x, cam_z.x, 0.0),
+        (right.y, up.y, cam_z.y, 0.0),
+        (right.z, up.z, cam_z.z, 0.0),
+        (0.0, 0.0, 0.0, 1.0),
+    ))
+    cam_matrix = Matrix.Translation(cam_loc) @ rot_mat
+    return {
+        "matrix_world": cam_matrix,
+        "location": [round(float(v), 5) for v in cam_loc],
+        "look_at": [round(float(v), 5) for v in look_at],
+        "distance": round(float(entry.get("distance", dist)), 5),
+        "ortho_scale": entry.get("ortho_scale"),
+        "clip_start": float(entry.get("clip_start", max(1e-4, dist * 0.01))),
+        "clip_end": float(entry.get("clip_end", max(100.0, dist * 20.0))),
+        "in_frame_ratio": None,
+        "min_margin_px": None,
+    }
+
+
 def render_studio(
     *,
     object_names=None,
     lens_arg="120mm",
     mode="clay",
     views=("front", "three_quarter", "side", "back"),
+    frames=None,
+    lock_path=None,
     res_x=512,
     res_y=512,
     margin=1.15,
@@ -566,6 +601,22 @@ def render_studio(
     for ref_p in resolved_refs:
         if not ref_p.is_file():
             raise FileNotFoundError(f"Reference image not found: {ref_p}")
+
+    locked_views = {}
+    locked_lens_mode = None
+    locked_lens_mm = None
+    resolved_lock = None
+    if lock_path:
+        resolved_lock = Path(lock_path).resolve()
+        if not resolved_lock.is_file():
+            raise FileNotFoundError(f"Lock report not found: {resolved_lock}")
+        prev_meta = json.loads(resolved_lock.read_text(encoding="utf-8"))
+        locked_lens_mode = prev_meta.get("lens_mode")
+        locked_lens_mm = prev_meta.get("lens_mm")
+        for ve in prev_meta.get("views", []):
+            vname = ve.get("view")
+            if vname and vname not in locked_views:
+                locked_views[vname] = ve
 
     ctx = bpy.context
     scene = ctx.scene
@@ -600,36 +651,45 @@ def render_studio(
     if not targets:
         raise ValueError(f"No mesh objects to frame (visibility={resolved_vis})")
 
-    pts = sample_world_points(targets, graph)
-    if len(pts) == 0:
-        raise ValueError("Target meshes contain zero evaluated vertices")
-
     lens_mode, lens_mm = parse_lens(lens_arg)
+    if locked_lens_mode:
+        lens_mode = locked_lens_mode
+        if locked_lens_mode == "PERSP" and locked_lens_mm is not None:
+            lens_mm = float(locked_lens_mm)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # Snapshot scene render & shading settings so the user's file is never left dirty.
+    # Snapshot scene render, frame, marker & shading settings so the user's file is never left dirty.
     r = scene.render
     sh = scene.display.shading
     vs = scene.view_settings
+    saved_marker_cams = [(m, m.camera) for m in scene.timeline_markers if m.camera is not None]
     saved_state = {
         "engine": r.engine,
         "res_x": r.resolution_x,
         "res_y": r.resolution_y,
         "res_pct": r.resolution_percentage,
+        "use_compositing": r.use_compositing,
+        "use_sequencer": r.use_sequencer,
+        "use_border": r.use_border,
         "file_format": r.image_settings.file_format,
         "color_mode": r.image_settings.color_mode,
         "filepath": r.filepath,
         "camera": scene.camera,
+        "frame_current": scene.frame_current,
         "light": sh.light,
         "color_type": sh.color_type,
         "studio_light": sh.studio_light,
         "single_color": tuple(sh.single_color),
         "show_cavity": sh.show_cavity,
+        "show_shadows": sh.show_shadows,
         "show_object_outline": sh.show_object_outline,
         "bg_type": sh.background_type,
         "bg_color": tuple(sh.background_color),
         "view_transform": vs.view_transform,
     }
+
+    explicit_frames = list(dict.fromkeys(int(f) for f in frames)) if frames else None
+    capture_frames = explicit_frames if explicit_frames is not None else [scene.frame_current]
 
     cam_data = bpy.data.cameras.new("_ovm_studio_cam")
     cam_obj = bpy.data.objects.new("_ovm_studio_cam", cam_data)
@@ -640,6 +700,26 @@ def render_studio(
     parts_legend = None
 
     try:
+        # Clear timeline camera markers & hijacking render switches (restored cleanly in finally).
+        for m, _orig_cam in saved_marker_cams:
+            m.camera = None
+        r.use_compositing = False
+        r.use_sequencer = False
+        r.use_border = False
+
+        # Compute union evaluated vertices across capture_frames for consistent framing.
+        pts_chunks = []
+        for f in capture_frames:
+            if explicit_frames is not None:
+                scene.frame_set(f)
+                graph.update()
+            chunk = sample_world_points(targets, graph)
+            if len(chunk) > 0:
+                pts_chunks.append(chunk)
+        if not pts_chunks:
+            raise ValueError("Target meshes contain zero evaluated vertices")
+        pts = np.vstack(pts_chunks) if len(pts_chunks) > 1 else pts_chunks[0]
+
         r.resolution_x = res_x
         r.resolution_y = res_y
         r.resolution_percentage = 100
@@ -669,18 +749,21 @@ def render_studio(
                 sh.color_type = "SINGLE"
                 sh.single_color = (0.64, 0.62, 0.60)
                 sh.show_cavity = True
+                sh.show_shadows = True
             elif mode == "silhouette":
                 sh.light = "FLAT"
                 sh.color_type = "SINGLE"
                 sh.single_color = (0.0, 0.0, 0.0)
                 sh.background_color = (0.94, 0.94, 0.94)
                 sh.show_cavity = False
+                sh.show_shadows = False
                 if "Standard" in [e.identifier for e in vs.bl_rna.properties["view_transform"].enum_items]:
                     vs.view_transform = "Standard"
             elif mode == "flat":
                 sh.light = "FLAT"
                 sh.color_type = "MATERIAL"
                 sh.show_cavity = False
+                sh.show_shadows = False
             elif mode == "red_gloss":
                 matcap = pick_studio_light(("metal_carpaint.exr", "hard_surface_red.exr", "red_wax.exr"), "MATCAP")
                 sh.light = "MATCAP" if matcap else "STUDIO"
@@ -689,10 +772,12 @@ def render_studio(
                 sh.color_type = "SINGLE"
                 sh.single_color = (0.8, 0.8, 0.8)
                 sh.show_cavity = False
+                sh.show_shadows = False
             elif mode == "parts_color":
                 sh.light = "STUDIO"
                 sh.color_type = "MATERIAL"
                 sh.show_cavity = True
+                sh.show_shadows = True
                 parts_guard = PartsColorGuard(targets)
                 parts_legend = parts_guard.__enter__()
             elif mode == "wireframe":
@@ -700,6 +785,7 @@ def render_studio(
                 sh.color_type = "SINGLE"
                 sh.single_color = (0.76, 0.76, 0.78)
                 sh.show_cavity = False
+                sh.show_shadows = False
                 sh.show_object_outline = True
                 # Create lightweight black wireframe overlays so headless Workbench shows clean cage lines.
                 wire_mat = bpy.data.materials.new("_ovm_wire_black")
@@ -730,55 +816,77 @@ def render_studio(
             healthy, probe_note = probe_gpu_offscreen_health()
             use_offscreen = healthy
 
-        rendered_paths = []
-        view_reports = []
+        # Precompute per-view camera fits (locked or freshly fitted across all capture_frames).
+        view_fits = {}
         for view_name in views:
             if view_name not in VIEW_DIRECTIONS:
                 raise ValueError(f"Unknown view '{view_name}'. Valid: {sorted(VIEW_DIRECTIONS)}")
-            cam_dir, world_up = VIEW_DIRECTIONS[view_name]
-            fit = fit_camera_ndc(
-                pts, cam_dir, world_up,
-                lens_mode=lens_mode, lens_mm=lens_mm,
-                res_x=res_x, res_y=res_y, margin=margin,
-            )
-            cam_obj.matrix_world = fit["matrix_world"]
-            cam_data.clip_start = fit["clip_start"]
-            cam_data.clip_end = fit["clip_end"]
-            if fit["ortho_scale"] is not None:
-                cam_data.ortho_scale = fit["ortho_scale"]
-            ctx.view_layer.update()
+            if view_name in locked_views:
+                view_fits[view_name] = _fit_from_locked_entry(
+                    locked_views[view_name], view_name, res_x=res_x, res_y=res_y,
+                )
+            else:
+                cam_dir, world_up = VIEW_DIRECTIONS[view_name]
+                view_fits[view_name] = fit_camera_ndc(
+                    pts, cam_dir, world_up,
+                    lens_mode=lens_mode, lens_mm=lens_mm,
+                    res_x=res_x, res_y=res_y, margin=margin,
+                )
 
-            out_img = (out_dir / f"{mode}_{view_name}.png").resolve()
-            actual_backend = "render"
-            if use_offscreen:
-                ok, actual_backend = _try_offscreen_capture(cam_obj, out_img, res_x, res_y)
-                if not ok:
-                    use_offscreen = False
-            if not use_offscreen:
-                r.filepath = str(out_img)
-                if backend == "opengl" and not bpy.app.background:
-                    bpy.ops.render.opengl(write_still=True)
-                    actual_backend = "render_opengl"
-                else:
-                    bpy.ops.render.render(write_still=True)
-                    actual_backend = f"render:{r.engine}"
+        rendered_paths = []
+        view_reports = []
+        for f in capture_frames:
+            if explicit_frames is not None:
+                scene.frame_set(f)
+                scene.camera = cam_obj
+            for view_name in views:
+                fit = view_fits[view_name]
+                cam_obj.matrix_world = fit["matrix_world"]
+                cam_data.clip_start = fit["clip_start"]
+                cam_data.clip_end = fit["clip_end"]
+                if fit["ortho_scale"] is not None:
+                    cam_data.ortho_scale = fit["ortho_scale"]
+                ctx.view_layer.update()
 
-            size_bytes = out_img.stat().st_size if out_img.exists() else 0
-            likely_empty = size_bytes < 1500 or fit["in_frame_ratio"] < 0.05
-            rendered_paths.append(out_img)
-            view_reports.append({
-                "view": view_name,
-                "path": str(out_img),
-                "bytes": size_bytes,
-                "backend": actual_backend,
-                "camera_location": fit["location"],
-                "look_at": fit["look_at"],
-                "distance": fit["distance"],
-                "ortho_scale": fit["ortho_scale"],
-                "in_frame_ratio": fit["in_frame_ratio"],
-                "min_margin_px": fit["min_margin_px"],
-                "likely_empty_frame": likely_empty,
-            })
+                fname = f"{mode}_f{f:04d}_{view_name}.png" if explicit_frames is not None else f"{mode}_{view_name}.png"
+                out_img = (out_dir / fname).resolve()
+                actual_backend = "render"
+                if use_offscreen:
+                    ok, actual_backend = _try_offscreen_capture(cam_obj, out_img, res_x, res_y)
+                    if not ok:
+                        use_offscreen = False
+                if not use_offscreen:
+                    r.filepath = str(out_img)
+                    if backend == "opengl" and not bpy.app.background:
+                        bpy.ops.render.opengl(write_still=True)
+                        actual_backend = "render_opengl"
+                    else:
+                        bpy.ops.render.render(write_still=True)
+                        actual_backend = f"render:{r.engine}"
+
+                size_bytes = out_img.stat().st_size if out_img.exists() else 0
+                in_frame_ratio = fit["in_frame_ratio"]
+                likely_empty = size_bytes < 1500 or (in_frame_ratio is not None and in_frame_ratio < 0.05)
+                rendered_paths.append(out_img)
+                entry = {
+                    "view": view_name,
+                    "path": str(out_img),
+                    "bytes": size_bytes,
+                    "backend": actual_backend,
+                    "locked": view_name in locked_views,
+                    "camera_location": fit["location"],
+                    "look_at": fit["look_at"],
+                    "distance": fit["distance"],
+                    "ortho_scale": fit["ortho_scale"],
+                    "clip_start": round(float(fit["clip_start"]), 6),
+                    "clip_end": round(float(fit["clip_end"]), 4),
+                    "in_frame_ratio": in_frame_ratio,
+                    "min_margin_px": fit["min_margin_px"],
+                    "likely_empty_frame": likely_empty,
+                }
+                if explicit_frames is not None:
+                    entry["frame"] = f
+                view_reports.append(entry)
 
         sheet_info = None
         if contact_sheet:
@@ -796,6 +904,9 @@ def render_studio(
             "lens_mode": lens_mode,
             "lens_mm": lens_mm if lens_mode == "PERSP" else None,
             "resolution": [res_x, res_y],
+            "frames": capture_frames,
+            "locked_from": str(resolved_lock) if resolved_lock else None,
+            "cleared_camera_markers": len(saved_marker_cams),
             "offscreen_probe": probe_note,
             "visibility_mode": resolved_vis,
             "viewport_hidden_render_visible_count": vp_hidden_ren_vis_count,
@@ -819,11 +930,17 @@ def render_studio(
             bpy.data.materials.remove(mat)
         bpy.data.objects.remove(cam_obj, do_unlink=True)
         bpy.data.cameras.remove(cam_data)
+        for m, orig_cam in saved_marker_cams:
+            m.camera = orig_cam
         # Restore exact prior scene state.
+        scene.frame_set(saved_state["frame_current"])
         r.engine = saved_state["engine"]
         r.resolution_x = saved_state["res_x"]
         r.resolution_y = saved_state["res_y"]
         r.resolution_percentage = saved_state["res_pct"]
+        r.use_compositing = saved_state["use_compositing"]
+        r.use_sequencer = saved_state["use_sequencer"]
+        r.use_border = saved_state["use_border"]
         r.image_settings.file_format = saved_state["file_format"]
         r.image_settings.color_mode = saved_state["color_mode"]
         r.filepath = saved_state["filepath"]
@@ -833,6 +950,7 @@ def render_studio(
         sh.studio_light = saved_state["studio_light"]
         sh.single_color = saved_state["single_color"]
         sh.show_cavity = saved_state["show_cavity"]
+        sh.show_shadows = saved_state["show_shadows"]
         sh.show_object_outline = saved_state["show_object_outline"]
         sh.background_type = saved_state["bg_type"]
         sh.background_color = saved_state["bg_color"]
@@ -850,6 +968,9 @@ def main(argv):
                         help="Mesh framing filter: auto (render in background, viewport in GUI), viewport, render, or all.")
     parser.add_argument("--views", default="front,three_quarter,side,back",
                         help="Comma-separated views (front,three_quarter,side,back,left,top,back_three_quarter,...).")
+    parser.add_argument("--frames", help="Optional comma-separated animation frame numbers (e.g. 1,61,150).")
+    parser.add_argument("--lock", type=Path,
+                        help="Reuse exact camera framing & scale from a prior view_studio --out JSON report.")
     parser.add_argument("--res", default="512x512", help="Resolution WxH or square integer (e.g. 512 or 640x480).")
     parser.add_argument("--margin", type=float, default=1.15, help="Framing margin factor (>1.0).")
     parser.add_argument("--out-dir", type=Path, default=Path("work/views"), help="Directory for rendered PNGs.")
@@ -871,12 +992,15 @@ def main(argv):
     else:
         rx = ry = int(args.res)
     views = [v.strip() for v in args.views.split(",") if v.strip()]
+    frames = [int(f.strip()) for f in args.frames.split(",") if f.strip()] if args.frames else None
 
     report = render_studio(
         object_names=args.object,
         lens_arg=args.lens,
         mode=args.mode,
         views=views,
+        frames=frames,
+        lock_path=args.lock,
         res_x=rx,
         res_y=ry,
         margin=args.margin,
@@ -904,8 +1028,12 @@ def main(argv):
         print(f"  WARN: {report['ref_warning']}")
     for v in report["views"][:6]:
         flag = " EMPTY_WARN!" if v["likely_empty_frame"] else ""
-        print(f"  [{v['view']}] {v['bytes']}B in_frame={v['in_frame_ratio']*100:.1f}% "
-              f"margin={v['min_margin_px']:.1f}px -> {v['path']}{flag}")
+        f_tag = f"f{v['frame']}:" if "frame" in v else ""
+        if v["in_frame_ratio"] is not None:
+            metric = f"in_frame={v['in_frame_ratio']*100:.1f}% margin={v['min_margin_px']:.1f}px"
+        else:
+            metric = "locked=true"
+        print(f"  [{f_tag}{v['view']}] {v['bytes']}B {metric} -> {v['path']}{flag}")
 
 
 if __name__ == "__main__":

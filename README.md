@@ -75,9 +75,11 @@
 
 Snow 是怎么从设定图里走出来的？我们把每天给 Snow 改过的细节、试过又推翻的想法，连同建模时最有用的几张图，都记在这里。
 
-**[2026-12-17 · Snow 只想踮个脚，怎么就蹲下了？](proj/snow/2026-12-17/README.md)**
+**[2026-12-19 · Snow，把琴抱近一点](proj/snow/2026-12-19/README.md)**
 
-上回镜头停在衣领，这回终于能看见 Snow 从耳尖到脚底的样子。我们把前掌留在原地，重新安排膝盖和飞节的位置。最后给大腿添了些弧度，一抬腿，运动短裤又提了个意见。
+手腕低、肘抬高，肩线怎么保住？把镜头转到侧面，卫衣前袋和琴背之间还有将近两厘米。
+
+[12-18 · 试穿日常装](proj/snow/2026-12-18/README.md) · [顺着一根弦做一把琴](proj/snow/2026-12-18/README.md#顺着一根弦做一把琴) · [从站姿到演奏](docs/lessons.md#从站姿到演奏)
 
 [翻阅全部日记 →](proj/snow/README.md)
 
@@ -285,7 +287,7 @@ flowchart LR
 | [**`ovm-contribute`**](skills/ovm-contribute/SKILL.md) | **上游经验回馈**：经用户明确许可后脱敏沉淀真实踩坑与审美突破为 Issue/PR | [脱敏与隐私红线](skills/ovm-contribute/references/research-and-sanitization.md)、[Issue/PR 剧本](skills/ovm-contribute/references/issue-and-pr-playbook.md) |
 
 > [!NOTE]
-> **当前覆盖范围**：一线深度实测经验来自双足猫科兽人（Snow 案例由 **Astra 6.3** 在 Blender 5.4.0 Alpha 下迭代打磨）以及多轮实时前台改模 / 发型 / 跨风格实测；其余跨物种、硬表面/CAD、物理制造与伴生管线综合了一手行业公开资料与开源生态验证，欢迎用更多真实项目持续校验和回馈。脚本只依赖标准 `bpy`/`bmesh` 与 Python 标准库，仓库本身不包含任何模型推理服务。
+> **当前覆盖范围**：一线深度实测经验来自双足猫科兽人（Snow 案例由 **Astra 6.3** 在 Blender 5.4.0 Alpha 下迭代打磨）、[S561 实拍建模与演奏试摆](proj/snow/2026-12-19/README.md)以及多轮实时前台改模 / 发型 / 跨风格实测；其余跨物种、精密 CAD、物理制造与伴生管线综合了一手行业公开资料与开源生态验证，欢迎用更多真实项目持续校验和回馈。脚本只依赖标准 `bpy`/`bmesh` 与 Python 标准库，仓库本身不包含任何模型推理服务。
 
 ---
 
